@@ -115,7 +115,36 @@
 5. **拿冷启动首问数字做对比**：会低估 2–3 倍。
 6. **同时开视觉、长上下文、MTP、DFlash2**：一次只改一个变量。
 
-## 6. 下一步（按性价比）
+## 6. 与外部 8 GB 方案对照
+
+| 来源 | 硬件 | 引擎 / 量化 | 公开结果 | 与本机对比 |
+|---|---|---|---|---|
+| **wiseaser/qwen4-35b-on-8gb-vram-80toks** | RTX 3060 8 GB · i5-12490F · 32 GB DDR4-3200 · Windows | Strata 0.1.74 · `UD-IQ4_XS` · 128K · int8 KV · MTP2 | 自然文本 68.9–72.9 tok/s；结构化 87.1；prefill 1483 @15K、1304 @100K；峰值 6943–7003 MiB | 本机 Q3 + Strata 1.7 Vulkan + 32K MTP2：短 58.4、24K 长生成 54.1；**同量级，低 15–25%** |
+| 调研 A04：4060 Ti 8GB + 32GB + Win11 | 同卡、i5-14600KF | Strata 1.5.2 · `UD-IQ4_XS` · 32K/64K · q8 KV · MTP off | 32K 62.7、64K 53.7 tok/s；prefill 1486 | 本机 32K MTP2 长生成 54.1；**接近 64K 那条**，低于 32K 62.7 |
+| 调研 A04：4060 8GB + 59GB RAM + Ubuntu | 非 Ti，OCuLink x4 | Strata q4_lite · `UD-Q4_K_XL` · 64K · int8 KV | 51.3–55.1 tok/s；prefill 1396–1551 | 本机 54.1；**基本持平** |
+| 调研 A04：4060 Laptop 8GB + 32GB | 笔记本 | Basalt Ada · `UD-IQ3_XXS` + Q8 MTP · 128K | 4K 65.0、130K 50.5 tok/s | 本机 32K 54.1；**同一档位** |
+| 调研 A04：4070 Laptop 8GB + 16GB | 笔记本，内存更小 | llama.cpp · `UD-IQ2_S` + Q8 Engram · 32K Q8 KV | 36.2–42.1 tok/s | 本机 Q3 + llama 16K 50.3；**本机更高** |
+
+### 为什么本机没有到 70 tok/s
+
+1. **量化不同**：wiseaser 用 `IQ4_XS`（质量更高、但文件更大），本机用 `Q3_K_XL`；两者不是同一速度口径。
+2. **上下文不同**：他们主打 128K，本机 32K；KV 越小、留给专家的显存越多，decode 越高。
+3. **校准**：他们跑过 Strata 校准/专门配方；本机是未校准默认参数。
+4. **CPU 不同**：7800X3D 的 3D 缓存对 MoE 专家读取通常有利，但本机是 Vulkan 后端，不是 CUDA；两者调度不同。
+5. **样本不同**：他们的 87.1 是高度重复的结构化输出（草稿接受率 99%），自然文本是 68.9–72.9；本机 57.2 是普通中文长生成。
+
+> 结论：本机的 54–58 tok/s **不是配置失败**，而是“Q3 + 32K + 未校准 Vulkan”的合理区间。
+> 想往 65–70 冲，下一步是 **IQ4_XS + Strata calibrate + 更大上下文**，但 IQ4 主体更大，可能需要牺牲上下文或缓存。
+
+### 可借鉴的他人配置
+
+- **`--ple-io mmap`**（wiseaser）：Windows 上必须；本机 Strata 默认 mmap，llama.cpp 用 `--load-mode mmap --lazy-mode on`。
+- **`--expert-cache auto`**：让引擎按空闲显存自动分专家缓存；本机 Vulkan 默认就是这么做的（日志里的 “experts on the GPU”）。
+- **`--vram-reserve-mib 384`**：本机用 `--vram-margin 384`，同一思路。
+- **`--spec 2`**：本机 MTP2，实测有效。
+- **`--prefill auto`**：本机让 Strata 默认/校准决定 chunk，llama.cpp 用固定值。
+
+## 7. 下一步（按性价比）
 
 1. **Strata calibrate**：官方校准 chunk/MTP/短 prompt 阈值，可能再提 5–15%；本机还没跑。
 2. **IQ4_XS 质量升级**：第二分片与 Q3 相同，只需再下 19.1 GB 第一片；值得做 Q3 vs IQ4 同机 A/B。
