@@ -1,5 +1,7 @@
 # local_model · 本地模型部署岁月史书
 
+> GitHub: <https://github.com/zkkk9555/local_model>
+>
 > 一台 **RTX 4060 Ti 8 GB** 的 Windows 机器，从 2026 年开始，每次模型换代就在这里加一个版本：
 > 当时电脑是什么样、跑了什么模型、用什么引擎、能开多大上下文、实际多快、踩了哪些坑。
 >
