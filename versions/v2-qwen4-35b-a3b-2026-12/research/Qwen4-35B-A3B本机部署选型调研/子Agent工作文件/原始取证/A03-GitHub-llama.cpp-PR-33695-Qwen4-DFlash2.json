@@ -1,0 +1,9 @@
+{
+  "number": 33695,
+  "title": "qwen4 : Qwen4-35B-A3B - add DFlash2 support and a conversion path",
+  "state": "open",
+  "created_at": "2026-12-04T14:05:59Z",
+  "updated_at": "2026-12-07T15:11:32Z",
+  "html_url": "https://github.com/ggml-org/llama.cpp/pull/33695",
+  "body": "## Overview\n\nUse the Qwen4 tokenizer during draft export and capture the mixed attention inputs expected by the Qwen4-35B-A3B drafter. Document conversion from the published Safetensors checkpoint with the in-tree converter.\n\nAdded tests to catch regressions.\n\nThe capture follows winjw7/llama.cpp@eba0494.\n\n## Additional information\n\nTested on Qwen4-35B-A3B Unsloth UD-Q6_K with the Q8 embedding table, [RadixArk’s Q8 DFlash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2\n) draft at depth 5, and F16 KV \n\nImpact: On two 192-token probes with depth of 5, DFlash2 delivered 1.35× aggregate decode throughput.\n\nIn the code test, Qwen4 accepted 87% of the guesses, so generation more than doubled from 199 to 428 tokens/sec. In the prose test, it accepted 17%, and the extra work made generation slightly slower, from 200 to 196 tokens/sec.\n\n## Requirements\n\n- I have read and agree with the [contributing guidelines](https://github.com/ggml-org/llama.cpp/blob/master/CONTRIBUTING.md)\n- AI usage disclosure: Yes, debugging the crash in using DFlash2 image with Qwen4"
+}

@@ -1,0 +1,3672 @@
+ <!DOCTYPE html>
+		<html
+			class="layout layout-holy-grail   show-table-of-contents conceptual show-breadcrumb default-focus"
+			lang="en-us"
+			dir="ltr"
+			data-authenticated="false"
+			data-auth-status-determined="false"
+			data-target="docs"
+			x-ms-format-detection="none"
+		>
+			
+		<head>
+			<title>Release Notes for WSL | Microsoft Learn</title>
+			<meta charset="utf-8" />
+			<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<meta name="color-scheme" content="light dark" />
+
+			<meta name="description" content="Read release notes for the Windows Subsystem for Linux. These release notes include fixed issues and are updated weekly." />
+			<link rel="canonical" href="https://learn.microsoft.com/en-us/windows/wsl/release-notes" /> 
+
+			<!-- Non-customizable open graph and sharing-related metadata -->
+			<meta name="twitter:card" content="summary_large_image" />
+			<meta name="twitter:site" content="@MicrosoftLearn" />
+			<meta property="og:type" content="website" />
+			<meta property="og:image:alt" content="Microsoft Learn" />
+			<meta property="og:image" content="https://learn.microsoft.com/en-us/media/open-graph-image.png" />
+			<!-- Page specific open graph and sharing-related metadata -->
+			<meta property="og:title" content="Release Notes for WSL" />
+			<meta property="og:url" content="https://learn.microsoft.com/en-us/windows/wsl/release-notes" />
+			<meta property="og:description" content="Read release notes for the Windows Subsystem for Linux. These release notes include fixed issues and are updated weekly." />
+			<meta name="platform_id" content="90584b6b-cd8e-4740-77f2-6916393d8a65" /> <meta name="scope" content="WSL" />
+			<meta name="locale" content="en-us" />
+			 
+			<meta name="uhfHeaderId" content="MSDocsHeader-Windows-DevTools" />
+
+			<meta name="page_type" content="conceptual" />
+
+			<!--page specific meta tags-->
+			
+
+			<!-- custom meta tags -->
+			
+		<meta name="breadcrumb_path" content="/windows/wsl/breadcrumb/toc.json" />
+	
+		<meta name="recommendations" content="true" />
+	
+		<meta name="feedback_product_url" content="https://github.com/microsoft/WSL/issues" />
+	
+		<meta name="feedback_system" content="OpenSource" />
+	
+		<meta name="ms.service" content="dev-environment" />
+	
+		<meta name="ms.subservice" content="windows-subsystem-for-linux" />
+	
+		<meta name="author" content="benhillis" />
+	
+		<meta name="ms.author" content="jken" />
+	
+		<meta name="ms.reviewer" content="crloewen" />
+	
+		<meta name="adobe-target" content="true" />
+	
+		<meta name="keywords" content="release notes, wsl, windows, windows subsystem for linux, windowssubsystem, ubuntu" />
+	
+		<meta name="ms.date" content="2021-09-27T00:00:00Z" />
+	
+		<meta name="ms.topic" content="release-notes" />
+	
+		<meta name="document_id" content="2faa612c-2d90-b3c4-0f01-e5d23c42bc04" />
+	
+		<meta name="document_version_independent_id" content="3ed15eb4-f9d4-ae63-c0e6-354674e301b2" />
+	
+		<meta name="updated_at" content="2026-06-02T16:58:00Z" />
+	
+		<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/WSL/blob/live/WSL/release-notes.md" />
+	
+		<meta name="gitcommit" content="https://github.com/MicrosoftDocs/WSL/blob/7b28cc1ee9b8ff672ada5e1c6c326d3573d703e5/WSL/release-notes.md" />
+	
+		<meta name="git_commit_id" content="7b28cc1ee9b8ff672ada5e1c6c326d3573d703e5" />
+	
+		<meta name="site_name" content="Docs" />
+	
+		<meta name="depot_name" content="WS.wsl" />
+	
+		<meta name="schema" content="Conceptual" />
+	
+		<meta name="toc_rel" content="toc.json" />
+	
+		<meta name="pdf_url_template" content="https://learn.microsoft.com/pdfstore/en-us/WS.wsl/{branchName}{pdfName}" />
+	
+		<meta name="feedback_help_link_type" content="" />
+	
+		<meta name="feedback_help_link_url" content="" />
+	
+		<meta name="word_count" content="12626" />
+	
+		<meta name="asset_id" content="release-notes" />
+	
+		<meta name="moniker_range_name" content="" />
+	
+		<meta name="item_type" content="Content" />
+	
+		<meta name="source_path" content="WSL/release-notes.md" />
+	
+		<meta name="previous_tlsh_hash" content="7FE74573E94ED321EFD24A2A747BFB5695F088D8EFF59F98223AA1D791593E790E114AA1A72375AD3232049301D5332B1393DF3AC17833A7512058FC824C7A53927D27BAED" />
+	
+		<meta name="github_feedback_content_git_url" content="https://github.com/MicrosoftDocs/wsl/blob/main/WSL/release-notes.md" />
+	
+		<meta name="markdown_url" content="https://learn.microsoft.com/en-us/windows/wsl/release-notes?accept=text/markdown" />
+	 
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/9bdc1705-9b40-49d6-8377-caa0b71fda66" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/bcbcbad5-4208-4783-8035-8481272c98b8" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/686ed158-d915-41e9-9760-efa46ba88f6d" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/43b2e5aa-8a6d-4de2-a252-692232e5edc8" data-source="generated" />
+	
+
+			<!-- Apply persisted/system theme before first paint to prevent wrong-theme flash when scripts are deferred. -->
+			<script id="theme-preference">
+				(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var theme = /^(light|dark|high-contrast)$/.test(stored)
+					? stored
+					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.classList.add('theme-' + theme);
+			} catch (e) {}
+		})();;
+			</script>
+
+			<script id="atlas-layout-preferences">
+				(function () {
+			try {
+				var state = JSON.parse(localStorage.getItem('atlas-layout-preferences') || '{}');
+				var view = state["docs-layout-persistence"] || {};
+				var excludesKey = "";
+				var blocked = {};
+				if (excludesKey) {
+					var exclusions = JSON.parse(localStorage.getItem('atlas-layout-exclusions') || '{}');
+					if (Object.prototype.hasOwnProperty.call(exclusions, excludesKey)) {
+						var scoped = exclusions[excludesKey];
+						if (scoped) {
+							if (typeof scoped === 'object') blocked = scoped;
+						}
+					}
+				}
+				var html = document.documentElement;
+				for (var c in view) {
+					if (Object.prototype.hasOwnProperty.call(blocked, c)) continue;
+					if (view[c]) html.classList.add(c);
+					else html.classList.remove(c);
+				}
+			} catch (e) {}
+		})();;
+			</script>
+
+			<!-- assets and js globals -->
+			
+			<link rel="stylesheet" href="/static/assets/0.4.03622.8401-77f07d86/styles/site.css" />
+			
+			<script src="https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js"></script>
+			<!-- Keep this URL in sync with oneDSScriptSelector in instrumentation/one-ds.ts. -->
+			<script async src="https://js.monitor.azure.com/scripts/c/ms.jsll-4.min.js"></script>
+
+			<!-- msdocs global object -->
+			<script id="msdocs-script">
+		var msDocs = {
+  "environment": {
+    "accessLevel": "online",
+    "azurePortalHostname": "portal.azure.com",
+    "reviewFeatures": false,
+    "supportLevel": "production",
+    "systemContent": true,
+    "siteName": "learn",
+    "legacyHosting": false
+  },
+  "data": {
+    "contentLocale": "en-us",
+    "contentDir": "ltr",
+    "userLocale": "en-us",
+    "userDir": "ltr",
+    "pageTemplate": "Conceptual",
+    "layoutStateStorageKey": "docs-layout-persistence",
+    "brand": "",
+    "context": {},
+    "standardFeedback": false,
+    "showFeedbackReport": false,
+    "feedbackHelpLinkType": "",
+    "feedbackHelpLinkUrl": "",
+    "feedbackSystem": "OpenSource",
+    "feedbackGitHubRepo": "",
+    "feedbackProductUrl": "https://github.com/microsoft/WSL/issues",
+    "extendBreadcrumb": false,
+    "isEditDisplayable": true,
+    "isPrivateUnauthorized": false,
+    "hideViewSource": false,
+    "isPermissioned": false,
+    "hasRecommendations": true,
+    "openSourceFeedbackIssueUrl": "https://github.com/MicrosoftDocs/wsl/issues/new?template=doc-issue.yml",
+    "openSourceFeedbackIssueTitle": "",
+    "openSourceFeedbackIssueLabels": "needs-triage"
+  },
+  "functions": {}
+};;
+	</script>
+
+			<!-- base scripts, msdocs global should be before this -->
+			<script
+				src="/static/assets/0.4.03622.8401-77f07d86/scripts/en-us/index-docs.js"
+				async
+			></script>
+			
+
+			<!-- json-ld -->
+			
+		</head>
+	
+			<body
+				id="body"
+				data-bi-name="body"
+				class="layout-body "
+				lang="en-us"
+				dir="ltr"
+			>
+				<header class="layout-body-header background-color-body-medium">
+		<div class="header-holder has-default-focus">
+			
+		<a
+			href="#main"
+			
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			
+		>
+			Skip to main content
+		</a>
+	
+		<a
+			href="#"
+			data-skip-to-ask-learn
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			hidden
+		>
+			Skip to Ask Learn chat experience
+		</a>
+	
+
+			<div hidden id="cookie-consent-holder" data-test-id="cookie-consent-container"></div>
+			<!-- Unsupported browser warning -->
+			<div
+				id="unsupported-browser"
+				style="background-color: white; color: black; padding: 16px; border-bottom: 1px solid grey;"
+				hidden
+			>
+				<div style="max-width: 800px; margin: 0 auto;">
+					<p style="font-size: 24px">This browser is no longer supported.</p>
+					<p style="font-size: 16px; margin-top: 16px;">
+						Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+					</p>
+					<div style="margin-top: 12px;">
+						<a
+							href="https://go.microsoft.com/fwlink/p/?LinkID=2092881 "
+							style="background-color: #0078d4; border: 1px solid #0078d4; color: white; padding: 6px 12px; border-radius: 2px; display: inline-block;"
+						>
+							Download Microsoft Edge
+						</a>
+						<a
+							href="https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge"
+							style="background-color: white; padding: 6px 12px; border: 1px solid #505050; color: #171717; border-radius: 2px; display: inline-block;"
+						>
+							More info about Internet Explorer and Microsoft Edge
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- site header -->
+			<div
+				id="ms--site-header"
+				data-test-id="site-header-wrapper"
+				itemscope="itemscope"
+				itemtype="http://schema.org/Organization"
+			>
+				<div
+					id="ms--mobile-nav"
+					class="site-header display-none-tablet padding-inline-none gap-none"
+					data-bi-name="mobile-header"
+					data-test-id="mobile-header"
+				></div>
+				<div
+					id="ms--primary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L1-header"
+					data-test-id="primary-header"
+				></div>
+				<div
+					id="ms--secondary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L2-header"
+					data-test-id="secondary-header"
+					
+				></div>
+			</div>
+			
+		<!-- banner -->
+		<div data-banner>
+			<div id="disclaimer-holder"></div>
+			
+		</div>
+		<!-- banner end -->
+	
+		</div>
+	</header>
+				 <section
+					id="layout-body-menu"
+					class="layout-body-menu border-right display-flex background-color-body-medium"
+					data-bi-name="menu"
+			  >
+					
+		<div
+			id="left-container"
+			class="left-container display-none padding-none display-block-tablet width-full display-none-until-layout-restored"
+			data-toc-container="true"
+		>
+			<div
+				id="ms--toc-content"
+				class="padding-left-sm padding-right-none padding-bottom-sm height-full"
+			>
+				<nav
+					id="affixed-left-container"
+					class="margin-top-xxs-tablet position-sticky display-flex flex-direction-column width-full"
+					aria-label="Primary"
+					data-bi-name="left-toc"
+					role="navigation"
+				>
+					<div
+						id="ms--collapsible-toc-header"
+						class="display-flex flex-direction-row-reverse justify-content-center align-items-center margin-bottom-xxs margin-right-xxs"
+					>
+						<button
+							type="button"
+							class="button button-clear button-sm inner-focus"
+							data-collapsible-toc-toggle
+							aria-expanded="true"
+							hidden
+							aria-controls="ms--toc-content"
+							aria-label="Table of contents"
+						>
+							<span class="icon icon-mirrored-rtl" aria-hidden="true">
+								<span
+									class="docon docon-panel-left-contract display-none-layout-menu-collapsed"
+								></span>
+								<span
+									class="docon docon-panel-left-expand display-none display-inline-layout-menu-collapsed"
+								></span>
+							</span>
+						</button>
+						<div
+							id="ms--collapsible-toc-moniker-slot"
+							class="flex-grow-1 display-none-layout-menu-collapsed"
+						></div>
+					</div>
+				</nav>
+			</div>
+		</div>
+	
+			  </section>
+
+				<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			
+			href="https://github.com/MicrosoftDocs/wsl/blob/main/WSL/release-notes.md"
+			data-original_content_git_url="https://github.com/MicrosoftDocs/WSL/blob/live/WSL/release-notes.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/WSL/release-notes.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="release-notes-for-windows-subsystem-for-linux">Release Notes for Windows Subsystem for Linux</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><h2 id="build-21364">Build 21364</h2>
+<p>For general Windows information on build 21364 visit the <a href="https://blogs.windows.com/windows-insider/2021/04/21/announcing-windows-10-insider-preview-build-21364/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>GUI apps are now available! For more information see <a href="https://devblogs.microsoft.com/commandline/the-initial-preview-of-gui-app-support-is-now-available-for-the-windows-subsystem-for-linux-2/" data-linktype="external">this blog post</a>.</li>
+<li>Resolve error when accessing files via \\wsl.localhost\.</li>
+<li>Fix potential deadlock in LxssManager service.</li>
+</ul>
+<h2 id="build-21354">Build 21354</h2>
+<p>For general Windows information on build 21354 visit the <a href="https://blogs.windows.com/windows-insider/2021/04/07/announcing-windows-10-insider-preview-build-21354/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Switch the \wsl prefix to \wsl.localhost to avoid issues when there is a machine on the network named "wsl". \wsl$ will continue to work.</li>
+<li>Enable Linux quick access icon for wow processes.</li>
+<li>Update issue where version 2 was always being passed via wslapi RegisterDistribution.</li>
+<li>Change the fmask of the /usr/lib/wsl/lib directory to 222 so files are marked as executable [GH 3847]</li>
+<li>Fix wsl service crash if Virtual Machine Platform is not enabled.</li>
+</ul>
+<h2 id="build-21286">Build 21286</h2>
+<p>For general Windows information on build 21286 visit the <a href="https://blogs.windows.com/windows-insider/2021/01/06/announcing-windows-10-insider-preview-build-21286/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Introduce wsl.exe --cd command to set current working directory of a command.</li>
+<li>Improve mapping of NTSTATUS to Linux error codes. [GH 6063]</li>
+<li>Improve wsl.exe --mount error reporting.</li>
+<li>Added an option to /etc/wsl.conf to enable start up commands:</li>
+</ul>
+<pre><code class="lang-console">[boot]
+command=&lt;string&gt;
+</code></pre>
+<h2 id="build-20226">Build 20226</h2>
+<p>For general Windows information on build 20226 visit the <a href="https://blogs.windows.com/windows-insider/2020/09/30/announcing-windows-10-insider-preview-build-20226/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Fix crash in LxssManager service. [GH 5902]</li>
+</ul>
+<h2 id="build-20211">Build 20211</h2>
+<p>For general Windows information on build 20211 visit the <a href="https://blogs.windows.com/windows-insider/2020/09/10/announcing-windows-10-insider-preview-build-20211/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Introduce <code>wsl.exe --mount</code> for mounting physical or virtual disks. For more information see <a href="https://devblogs.microsoft.com/commandline/access-linux-filesystems-in-windows-and-wsl-2/" data-linktype="external">Access Linux filesystems in Windows and WSL 2</a>.</li>
+<li>Fix crash in LxssManager service when checking if the VM is idle. [GH 5768]</li>
+<li>Support for compressed VHD files. [GH 4103]</li>
+<li>Ensure that Linux user mode libs installed to c:\windows\system32\lxss\lib are preserved across OS upgrade. [GH 5848]</li>
+<li>Added the ability to list available distributions that can be installed with <code>wsl --install --list-distributions</code>.</li>
+<li>WSL instances are now terminated when the user logs off.</li>
+</ul>
+<h2 id="build-20190">Build 20190</h2>
+<p>For general Windows information on build 20190 visit the <a href="https://blogs.windows.com/windowsexperience/2020/08/12/announcing-windows-10-insider-preview-build-20190/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Fix bug preventing WSL1 instances from launching. [GH 5633]</li>
+<li>Fix hang when redirecting Windows process output. [GH 5648]</li>
+<li>Add %userprofile%\.wslconfig option to control the VM idle timeout (wsl2.vmIdleTimeout=&lt;time_in_ms&gt;).</li>
+<li>Support launching app execution aliases from WSL.</li>
+<li>Added support for installing the WSL2 kernel and distributions to wsl.exe --install.</li>
+</ul>
+<h2 id="build-20175">Build 20175</h2>
+<p>For general Windows information on build 20175 visit the <a href="https://blogs.windows.com/windowsexperience/2020/07/22/announcing-windows-10-insider-preview-build-20175/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Adjust default memory assignment of WSL2 VM to be 50% of host memory or 8GB, whichever is less [GH 4166].</li>
+<li>Change \\wsl$ prefix to \\wsl to support URI parsing. The old \\wsl$ path is still supported.</li>
+<li>Enable nested virtualization for WSL2 by default on amd64. You can disable this via %userprofile%\.wslconfig ([wsl2] nestedVirtualization=false).</li>
+<li>Make wsl.exe --update demand start Microsoft Update.</li>
+<li>Support renaming over a read-only file in DrvFs.</li>
+<li>Ensure error messages are always printed in the correct codepage.</li>
+</ul>
+<h2 id="build-20150">Build 20150</h2>
+<p>For general Windows information on build 20150 visit the <a href="https://blogs.windows.com/windowsexperience/2020/06/17/announcing-windows-10-insider-preview-build-20150/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>WSL2 GPU compute see <a href="https://blogs.windows.com/windowsexperience/2020/06/17/announcing-windows-10-insider-preview-build-20150/" data-linktype="external">Windows blog</a> for more information.</li>
+<li>Introduce wsl.exe --install command line option to easily set up WSL.</li>
+<li>Introduce wsl.exe --update command line option to manage updates to the WSL2 kernel.</li>
+<li>Set WSL2 as the default.</li>
+<li>Increase WSL2 vm graceful shutdown timeout.</li>
+<li>Fix virtio-9p race condition when mapping device memory.</li>
+<li>Don't run an elevated 9p server if UAC is disabled.</li>
+</ul>
+<h2 id="build-19640">Build 19640</h2>
+<p>For general Windows information on build 19640 visit the <a href="https://blogs.windows.com/windowsexperience/2020/06/03/announcing-windows-10-insider-preview-build-19640/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Stability improvements for virtio-9p (drvfs).</li>
+</ul>
+<h2 id="build-19555">Build 19555</h2>
+<p>For general Windows information on build 19555 visit the <a href="https://blogs.windows.com/windowsexperience/2020/01/30/announcing-windows-10-insider-preview-build-19555/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Use a memory cgroup to limit the amount of memory used by install and conversion operations [GH 4669]</li>
+<li>Make wsl.exe present when the Windows Subsystem for Linux optional component is not enabled to improve feature discoverability.</li>
+<li>Change wsl.exe to print help text if the WSL optional component is not installed</li>
+<li>Fix race condition when creating instances</li>
+<li>Create wslclient.dll that contains all command line functionality</li>
+<li>Prevent crash during LxssManagerUser service stop</li>
+<li>Fix wslapi.dll fast fail when distroName parameter is NULL</li>
+</ul>
+<h2 id="build-19041">Build 19041</h2>
+<p>For general Windows information on build 19041 visit the <a href="https://blogs.windows.com/windowsexperience/2019/12/10/announcing-windows-10-insider-preview-build-19041/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Clear the signal mask before launching the processes</li>
+<li>[WSL2] Update Linux kernel to 4.19.84</li>
+<li>Handle creation of /etc/resolv.conf symlink when the symlink is non-relative</li>
+</ul>
+<h2 id="build-19028">Build 19028</h2>
+<p>For general Windows information on build 19028 visit the <a href="https://blogs.windows.com/windowsexperience/2019/11/19/announcing-windows-10-insider-preview-build-19028/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Update Linux kernel to 4.19.81</li>
+<li>[WSL2] Change the default permission of /dev/net/tun to 0666 [GH 4629]</li>
+<li>[WSL2] Tweak default amount of memory assigned to Linux VM to be 80% of host memory</li>
+<li>[WSL2] fix interop server to handle requests with a timeout so bad callers cannot hang the server</li>
+</ul>
+<h2 id="build-19018">Build 19018</h2>
+<p>For general Windows information on build 19018 visit the <a href="https://blogs.windows.com/windowsexperience/2019/11/05/announcing-windows-10-insider-preview-build-19018/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Use cache=mmap as the default for 9p mounts to fix dotnet apps</li>
+<li>[WSL2] Fixes for localhost relay [GH 4340]</li>
+<li>[WSL2] Introduce a cross-distro shared tmpfs mount for sharing state between distros</li>
+<li>Fix restoring persistent network drive for \\wsl$</li>
+</ul>
+<h2 id="build-19013">Build 19013</h2>
+<p>For general Windows information on build 19013 visit the <a href="https://blogs.windows.com/windowsexperience/2019/10/29/announcing-windows-10-insider-preview-build-19013/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Improve memory performance of WSL utility VM. Memory that is no longer in use will be freed back to the host.</li>
+<li>[WSL2] Update kernel version to 4.19.79. (add CONFIG_HIGH_RES_TIMERS, CONFIG_TASK_XACCT, CONFIG_TASK_IO_ACCOUNTING, CONFIG_SCHED_HRTICK, and CONFIG_BRIDGE_VLAN_FILTERING).</li>
+<li>[WSL2] Fix input relay to handle cases where stdin is a pipe handle that is not closed [GH 4424]</li>
+<li>Make the check for \\wsl$ case-insensitive.</li>
+</ul>
+<pre><code class="lang-console">[wsl2]
+pageReporting = &lt;bool&gt;    # Enable or disable the free memory page reporting feature (default true).
+idleThreshold = &lt;integer&gt; # Set the idle threshold for memory compaction, 0 disables the feature (default 1).
+</code></pre>
+<h2 id="build-19002">Build 19002</h2>
+<p>For general Windows information on build 19002 visit the <a href="https://blogs.windows.com/windowsexperience/2019/10/17/announcing-windows-10-insider-preview-build-19002/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL] Fix issue with handling of some Unicode characters: <a href="https://github.com/microsoft/terminal/issues/2770" data-linktype="external">https://github.com/microsoft/terminal/issues/2770</a></li>
+<li>[WSL] Fix rare cases where distros could be unregistered if launched immediately after a build-to-build upgrade.</li>
+<li>[WSL] Fix minor issue with wsl.exe --shutdown where instance idle timers were not cancelled.</li>
+</ul>
+<h2 id="build-18995">Build 18995</h2>
+<p>For general Windows information on build 18995 visit the <a href="https://blogs.windows.com/windowsexperience/2019/10/03/announcing-windows-10-insider-preview-build-18995/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Fix an issue where DrvFs mounts stopped working after an operation was interrupted (e.g. ctrl-c) [GH 4377]</li>
+<li>[WSL2] Fix handling of very large hvsocket messages [GH 4105]</li>
+<li>[WSL2] Fix issue with interop when stdin is a file [GH 4475]</li>
+<li>[WSL2] Fix service crash when unexpected network state is encountered [GH 4474]</li>
+<li>[WSL2] Query the distro name from the interop server if the current process does not have the environment variable</li>
+<li>[WSL2] Fix issue with interop whe stdin is a file</li>
+<li>[WSL2] Update Linux kernel version to 4.19.72</li>
+<li>[WSL2] Add ability to specify additional kernel command line parameters via .wslconfig</li>
+</ul>
+<pre><code>[wsl2]
+kernelCommandLine = &lt;string&gt; # Additional kernel command line arguments
+</code></pre>
+<h2 id="build-18990">Build 18990</h2>
+<p>For general Windows information on build 18990 visit the <a href="https://blogs.windows.com/windowsexperience/2019/09/24/announcing-windows-10-insider-preview-build-18990/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Improve the performance for directory listings in \\wsl$</li>
+<li>[WSL2] Inject additional boot entropy [GH 4416]</li>
+<li>[WSL2] Fix for Windows interop when using su / sudo [GH 4465]</li>
+</ul>
+<h2 id="build-18980">Build 18980</h2>
+<p>For general Windows information on build 18980 visit the <a href="https://blogs.windows.com/windowsexperience/2019/09/11/announcing-windows-10-insider-preview-build-18980/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>Fix reading symlinks that deny FILE_READ_DATA. This includes all the symlinks Windows creates for backwards compatibility such as "C:\Document and Settings" and a bunch of symlinks in the user profile directory</li>
+<li>Make unexpected filesystem state non-fatal [GH 4334, 4305]</li>
+<li>[WSL2] Add support for arm64 if your CPU / firmware supports virtualization</li>
+<li>[WSL2] Allow unprivileged users to view kernel log</li>
+<li>[WSL2] Fix output relay when stdout / stderr sockets have been closed [GH 4375]</li>
+<li>[WSL2] Support battery and AC adapter passthrough</li>
+<li>[WSL2] Update Linux kernel to 4.19.67</li>
+<li>Add the ability to set default username in /etc/wsl.conf:</li>
+</ul>
+<pre><code>[user]
+default=&lt;string&gt;
+</code></pre>
+<h2 id="build-18975">Build 18975</h2>
+<p>For general Windows information on build 18975 visit the <a href="https://blogs.windows.com/windowsexperience/2019/09/06/announcing-windows-10-insider-preview-build-18975/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Fixed a number of localhost reliability issues [GH 4340]</li>
+</ul>
+<h2 id="build-18970">Build 18970</h2>
+<p>For general Windows information on build 18970 visit the <a href="https://blogs.windows.com/windowsexperience/2019/08/29/announcing-windows-10-insider-preview-build-18970/" data-linktype="external">Windows blog</a>.</p>
+<ul>
+<li>[WSL2] Sync time with host time when system resumes from sleep state [GH 4245]</li>
+<li>[WSL2] Create NT symlinks on the Windows volumes when possible.</li>
+<li>[WSL2] Create distros in UTS, IPC, PID, and Mount namespaces.</li>
+<li>[WSL2] Fix localhost port relay when server binds to localhost directly [GH 4353]</li>
+<li>[WSL2] Fix interop when output is redirected [GH 4337]</li>
+<li>[WSL2] Support translating absolute NT symlinks.</li>
+<li>[WSL2] Update kernel to 4.19.59</li>
+<li>[WSL2] Properly set subnet mask for eth0.</li>
+<li>[WSL2] Change logic to break out of console worker loop when exit event is signaled.</li>
+<li>[WSL2] Eject distribution vhd when the distro is not running.</li>
+<li>[WSL2] Fix config parsing library to correctly handle empty values.</li>
+<li>[WSL2] Support Docker Desktop by creating cross distro mounts. A distro can opt-in to this behavior by adding the following line to the /etc/wsl.conf file:</li>
+</ul>
+<pre><code>[automount]
+crossDistro = true
+</code></pre>
+<h2 id="build-18945">Build 18945</h2>
+<p>For general Windows information on build 18945 visit the <a href="https://blogs.windows.com/windowsexperience/2019/07/26/announcing-windows-10-insider-preview-build-18945/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl">WSL</h3>
+<ul>
+<li>[WSL2] Allow listening tcp sockets in WSL2 to be accessible from the host by using localhost:port</li>
+<li>[WSL2] Fixes for install / conversion failures and additional diagnostics to track down future issues [GH 4105]</li>
+<li>[WSL2] Improve diagnosability of WSL2 network issues</li>
+<li>[WSL2] Update kernel version to 4.19.55</li>
+<li>[WSL2] Update kernel with config options required for docker [GH 4165]</li>
+<li>[WSL2] Increase the number of CPUs assigned to the lightweight utility VM to be the same as the host (was previously capped at 8 by CONFIG_NR_CPUS in the kernel config) [GH 4137]</li>
+<li>[WSL2] Create a swap file for the WSL2 lightweight VM</li>
+<li>[WSL2] Allow user mounts to be visible via \\wsl$\distro (for example sshfs) [GH 4172]</li>
+<li>[WSL2] Improve 9p filesystem performance</li>
+<li>[WSL2] Ensure vhd ACL does not grow unbounded [GH 4126]</li>
+<li>[WSL2] Update kernel config to support squashfs and xt_conntrack [GH 4107, 4123]</li>
+<li>[WSL2] Fix for interop.enabled /etc/wsl.conf option [GH 4140]</li>
+<li>[WSL2] Return ENOTSUP if the file system does not support EAs</li>
+<li>[WSL2] Fix CopyFile hang with \\wsl$</li>
+<li>Switch default umask to 0022 and add filesystem.umask setting to /etc/wsl.conf</li>
+<li>Fix wslpath to properly resolve symlinks, this was regressed in 19h1 [GH 4078]</li>
+<li>Introduce %UserProfile%\.wslconfig file for tweaking WSL2 settings</li>
+</ul>
+<pre><code>[wsl2]
+kernel=&lt;path&gt;              # An absolute Windows path to a custom Linux kernel.
+memory=&lt;size&gt;              # How much memory to assign to the WSL2 VM.
+processors=&lt;number&gt;        # How many processors to assign to the WSL2 VM.
+swap=&lt;size&gt;                # How much swap space to add to the WSL2 VM. 0 for no swap file.
+swapFile=&lt;path&gt;            # An absolute Windows path to the swap vhd.
+localhostForwarding=&lt;bool&gt; # Boolean specifying if ports bound to wildcard or localhost in the WSL2 VM should be connectable from the host via localhost:port (default true).
+
+# &lt;path&gt; entries must be absolute Windows paths with escaped backslashes, for example C:\\Users\\Ben\\kernel
+# &lt;size&gt; entries must be size followed by unit, for example 8GB or 512MB
+</code></pre>
+<h2 id="build-18917">Build 18917</h2>
+<p>For general Windows information on build 18917 visit the <a href="https://blogs.windows.com/windowsexperience/2019/06/12/announcing-windows-10-insider-preview-build-18917/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-1">WSL</h3>
+<ul>
+<li>WSL 2 is now available! Please see <a href="https://devblogs.microsoft.com/commandline/wsl-2-is-now-available-in-windows-insiders/" data-linktype="external">blog</a> for more details.</li>
+<li>Fix a regression where launching Windows processes via symlinks did not work correctly [GH 3999]</li>
+<li>Add wsl.exe --list --verbose, wsl.exe --list --quiet, and wsl.exe --import --version options to wsl.exe</li>
+<li>Add wsl.exe --shutdown option</li>
+<li>Plan 9: Allow opening a directory for write to succeed</li>
+</ul>
+<h2 id="build-18890">Build 18890</h2>
+<p>For general Windows information on build 18890 visit the <a href="https://blogs.windows.com/windowsexperience/2019/05/01/announcing-windows-10-insider-preview-build-18890/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-2">WSL</h3>
+<ul>
+<li>Non-blocking socket leak [GH 2913]</li>
+<li>EOF input to terminal can block subsequent reads [GH 3421]</li>
+<li>Update resolv.conf header to refer to wsl.conf [discussed in GH 3928]</li>
+<li>Deadlock in epoll delete code [GH 3922]</li>
+<li>Handle spaces in arguments to --import and –export [GH 3932]</li>
+<li>Extending mmap'd files does not work properly [GH 3939]</li>
+<li>Fix issue with ARM64 \\wsl$ access not working properly</li>
+<li>Add better default icon for wsl.exe</li>
+</ul>
+<h2 id="build-18342">Build 18342</h2>
+<p>For general Windows information on build 18342 visit the <a href="https://blogs.windows.com/windowsexperience/2019/02/20/announcing-windows-10-insider-preview-build-18342/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-3">WSL</h3>
+<ul>
+<li>We've added the ability for users to access Linux files in a WSL distro from Windows. These files can be accessed through the command line, and also Windows apps, like file explorer, VSCode, etc. can interact with these files. Access your files by navigating to \\wsl$\&lt;distro_name&gt;, or see a list of running distributions by navigating to \\wsl$</li>
+<li>Add additional CPU info tags and fix Cpus_allowed[_list] values [GH 2234]</li>
+<li>Support exec from non-leader thread [GH 3800]</li>
+<li>Treat configuration update failures as non-fatal [GH 3785]</li>
+<li>Update binfmt to properly handle offsets [GH 3768]</li>
+<li>Enable mapping network drives for Plan 9 [GH 3854]</li>
+<li>Support Windows -&gt; Linux and Linux -&gt; Windows path translation for bind mounts</li>
+<li>Create read-only sections for mappings on files opened read-only</li>
+</ul>
+<h2 id="build-18334">Build 18334</h2>
+<p>For general Windows information on build 18334 visit the <a href="https://blogs.windows.com/windowsexperience/2019/02/08/announcing-windows-10-insider-preview-build-18334/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-4">WSL</h3>
+<ul>
+<li>Redesign the way that Windows time zone is mapped to a  Linux time zone [GH 3747]</li>
+<li>Fix memory leaks and add new string translation functions [GH 3746]</li>
+<li>SIGCONT on a threadgroup with no threads is a no-op [GH 3741]</li>
+<li>Correctly display socket and epoll file descriptors in /proc/self/fd</li>
+</ul>
+<h2 id="build-18305">Build 18305</h2>
+<p>For general Windows information on build 18305 visit the <a href="https://blogs.windows.com/windowsexperience/2018/12/19/announcing-windows-10-insider-preview-build-18305/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-5">WSL</h3>
+<ul>
+<li>pthreads lose access to files when the primary thread exits [GH 3589]</li>
+<li>TIOCSCTTY should ignore the "force" parameter unless it is required [GH 3652]</li>
+<li>wsl.exe command line improvements and addition of import / export functionality.</li>
+</ul>
+<pre><code>Usage: wsl.exe [Argument] [Options...] [CommandLine]
+
+Arguments to run Linux binaries:
+
+    If no command line is provided, wsl.exe launches the default shell.
+
+    --exec, -e &lt;CommandLine&gt;
+        Execute the specified command without using the default Linux shell.
+
+    --
+        Pass the remaining command line as is.
+
+Options:
+    --distribution, -d &lt;DistributionName&gt;
+        Run the specified distribution.
+
+    --user, -u &lt;UserName&gt;
+        Run as the specified user.
+
+Arguments to manage Windows Subsystem for Linux:
+
+    --export &lt;DistributionName&gt; &lt;FileName&gt;
+        Exports the distribution to a tar file.
+        The filename can be - for standard output.
+
+    --import &lt;DistributionName&gt; &lt;InstallLocation&gt; &lt;FileName&gt;
+        Imports the specified tar file as a new distribution.
+        The filename can be - for standard input.
+
+    --list, -l [Options]
+        Lists distributions.
+
+        Options:
+            --all
+                List all distributions, including distributions that are currently
+                being installed or uninstalled.
+
+            --running
+                List only distributions that are currently running.
+
+    -setdefault, -s &lt;DistributionName&gt;
+        Sets the distribution as the default.
+
+    --terminate, -t &lt;DistributionName&gt;
+        Terminates the distribution.
+
+    --unregister &lt;DistributionName&gt;
+        Unregisters the distribution.
+
+    --upgrade &lt;DistributionName&gt;
+        Upgrades the distribution to the WslFs file system format.
+
+    --help
+        Display usage information.
+</code></pre>
+<h2 id="build-18277">Build 18277</h2>
+<p>For general Windows information on build 18277 visit the <a href="https://blogs.windows.com/windowsexperience/2018/11/07/announcing-windows-10-insider-preview-build-18277/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-6">WSL</h3>
+<ul>
+<li>Fix "no such interface supported" error introduced in build 18272 [GH 3645]</li>
+<li>Ignore the MNT_FORCE flag for umount syscall [GH 3605]</li>
+<li>Switch WSL interop to use the official CreatePseudoConsole API</li>
+<li>Maintain no timeout value when FUTEX_WAIT restarts</li>
+</ul>
+<h2 id="build-18272">Build 18272</h2>
+<p>For general Windows information on build 18272 visit the <a href="https://blogs.windows.com/windowsexperience/2018/10/31/announcing-windows-10-insider-preview-build-18272/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-7">WSL</h3>
+<ul>
+<li><strong>WARNING:</strong> There is an issue in this build that makes WSL inoperable. When trying to launch your distribution you will see a "No such interface supported" error. The issue has been fixed and will be in next week's Insider Fast build. If you've installed this build you can roll back to the previous Windows build using "Go back to the previous version of Windows 10" in Settings-&gt;Update &amp; Security-&gt;Recovery.</li>
+</ul>
+<h2 id="build-18267">Build 18267</h2>
+<p>For general Windows information on build 18267 visit the <a href="https://blogs.windows.com/windowsexperience/2018/10/24/announcing-windows-10-insider-preview-build-18267/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-8">WSL</h3>
+<ul>
+<li>Fix issue where zombie process may not be reaped and remain indefinitely.</li>
+<li>WslRegisterDistribution hangs if error message exceeds max length [GH 3592]</li>
+<li>Allow fsync to succeed for read-only files on DrvFs [GH 3556]</li>
+<li>Ensure that /bin and /sbin directories exist before creating symlinks inside [GH 3584]</li>
+<li>Added an instance termination timeout mechanism for WSL instances. The timeout is currently set to 15 seconds, meaning the instance will terminate 15 seconds after the last WSL process exits. To terminate a distribution immediately, use:</li>
+</ul>
+<pre><code>wslconfig.exe /terminate &lt;DistributionName&gt;
+</code></pre>
+<h2 id="build-17763-1809">Build 17763 (1809)</h2>
+<p>For general Windows information on build 17763 visit the <a href="https://blogs.windows.com/windowsexperience/2018/10/02/how-to-get-the-windows-10-october-2018-update/" data-linktype="external">Windows blog</a>.</p>
+<h3 id="wsl-9">WSL</h3>
+<ul>
+<li>Setpriority syscall permission check too strict for changing same thread priority [GH 1838]</li>
+<li>Ensure that unbiased interrupt time is used for boot time to avoid returning negative values for clock_gettime(CLOCK_BOOTTIME) [GH 3434]</li>
+<li>Handle symlinks in the WSL binfmt interpreter [GH 3424]</li>
+<li>Better handling of threadgroup leader file descriptor cleanup.</li>
+<li>Switch WSL to use KeQueryInterruptTimePrecise instead of KeQueryPerformanceCounter to avoid overflow [GH 3252]</li>
+<li>Ptrace attach may cause bad return value from system calls [GH 1731]</li>
+<li>Fix several AF_UNIX related issues [GH 3371]</li>
+<li>Fix issue that could cause WSL interop to fail if the current working directory is less than 5 characters long [GH 3379]</li>
+<li>Avoid one second delay failing loopback connections to non-existent ports [GH 3286]</li>
+<li>Add /proc/sys/fs/file-max stub file [GH 2893]</li>
+<li>More accurate IPV6 scope information.</li>
+<li>PR_SET_PTRACER support [GH 3053]</li>
+<li>Pipe filesystem inadvertently clearing edge-triggered epoll event [GH 3276]</li>
+<li>Win32 executable launched via NTFS symlink doesn't respect symlink name [GH 2909]</li>
+<li>Improved zombie support [GH 1353]</li>
+<li>Add wsl.conf entries for controlling Windows interop behavior [GH 1493]
+<pre><code>  [interop]
+
+  enabled=false # enable launch of Windows binaries; default is true
+
+  appendWindowsPath=false # append Windows path to $PATH variable; default is true
+</code></pre>
+</li>
+<li>Fix for getsockname not always returning UNIX socket family type [GH 1774]</li>
+<li>Add support for TIOCSTI [GH 1863]</li>
+<li>Non-blocking sockets in the process of connecting should return EAGAIN for write attempts [GH 2846]</li>
+<li>Support interop on mounted VHDs [GH 3246, 3291]</li>
+<li>Fix permission checking issue on root folder [GH 3304]</li>
+<li>Limited support for TTY keyboard ioctls KDGKBTYPE, KDGKBMODE and KDSKBMODE.</li>
+<li>Windows UI apps should execute even when launched in the background.</li>
+<li>Add wsl -u or --user option [GH 1203]</li>
+<li>Fix WSL launch issues when fast startup is enabled [GH 2576]</li>
+<li>Unix sockets need to retain disconnected peer credentials [GH 3183]</li>
+<li>Non-blocking Unix sockets failing indefinitely with EAGAIN [GH 3191]</li>
+<li>case=off is the new default drvfs mount type [GH 2937, 3212, 3328]
+<ul>
+<li>See <a href="https://blogs.msdn.microsoft.com/commandline/2018/06/14/improved-per-directory-case-sensitivity-support-in-wsl/" data-linktype="external">blog</a> for more information.</li>
+</ul>
+</li>
+<li>Add wslconfig /terminate to stop running distributions.</li>
+<li>Fix issue with the WSL shell context menu entries that do not correctly handle paths with spaces.</li>
+<li>Expose per-directory case sensitivity as an extended attribute</li>
+<li>ARM64: Emulate cache maintenance operations. Resolve <a href="https://github.com/dotnet/core/issues/1561" data-linktype="external">dotnet issue</a>.</li>
+<li>DrvFs: only unescape characters in the private range that correspond to an escaped character.</li>
+<li>Fix off-by-one error in ELF parser interpreter length validation [GH 3154]</li>
+<li>WSL absolute timers with a time in the past do not fire [GH 3091]</li>
+<li>Ensure newly created reparse points are listed as such in the parent directory.</li>
+<li>Atomically create case sensitive directories in DrvFs.</li>
+<li>Fixed an additional issue where multithreaded operations could return ENOENT even though the file exists. [GH 2712]</li>
+<li>Fixed WSL launch failure when UMCI is enabled. [GH 3020]</li>
+<li>Add explorer context menu to launch WSL [GH 437, 603, 1836]. To use, hold shift and right-click when in an explorer window.</li>
+<li>Fix Unix socket non-blocking behavior [GH 2822, 3100]</li>
+<li>Fix hanging NETLINK command as reported in GH 2026.</li>
+<li>Add support for mount propagation flags [GH 2911].</li>
+<li>Fix issue with truncate not causing inotify events [GH 2978].</li>
+<li>Add --exec option for wsl.exe to invoke a single binary without a shell.</li>
+<li>Add --distribution option for wsl.exe to select a specific distro.</li>
+<li>Limited support for dmesg. Applications can now log to dmesg. WSL driver logs limited information to dmesg. In future, this can be extended to carry other information/diagnostics from the driver.
+<ul>
+<li>Note: dmesg is currently supported through the <code>/dev/kmsg</code> device interface. <code>syslog</code> syscall interface is not yet supported. And, so, some of the <code>dmesg</code> command line options such as <code>-S</code>, <code>-C</code> don't work.</li>
+</ul>
+</li>
+<li>Change default gid and mode of serial devices to match native [GH 3042]</li>
+<li>DrvFs now supports extended attributes.
+<ul>
+<li>Note: DrvFs has some limitations on the name of extended attributes. Some characters (like '/', ':' and '*') are not allowed, and extended attribute names are not case sensitive on DrvFs</li>
+</ul>
+</li>
+</ul>
+<h2 id="build-18252-skip-ahead">Build 18252 (Skip Ahead)</h2>
+<p>For general Windows information on build 18252 visit the <a href="https://blogs.windows.com/windowsexperience/2018/10/03/announcing-windows-10-insider-preview-build-18252/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-10">WSL</h3>
+<ul>
+<li>Move init and bsdtar binaries out of lxssmanager dll and into a separate tools folder</li>
+<li>Fix race around closing file descriptor when using CLONE_FILES</li>
+<li>Handle optional fields in /proc/pid/mountinfo when translating DrvFs paths</li>
+<li>Allow DrvFs mknod to succeed without metadata support for S_IFREG</li>
+<li>Readonly files created on DrvFs should have the readonly attribute set [GH 3411]</li>
+<li>Add /sbin/mount.drvfs helper to handle DrvFs mounting</li>
+<li>Use POSIX rename in DrvFs.</li>
+<li>Allow path translation on volumes without a volume GUID.</li>
+</ul>
+<h2 id="build-17738-fast">Build 17738 (Fast)</h2>
+<p>For general Windows information on build 17738 visit the <a href="https://blogs.windows.com/windowsexperience/2018/08/14/announcing-windows-10-insider-preview-build-17738/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-11">WSL</h3>
+<ul>
+<li>Setpriority syscall permission check too strict for changing same thread priority [GH 1838]</li>
+<li>Ensure that unbiased interrupt time is used for boot time to avoid returning negative values for clock_gettime(CLOCK_BOOTTIME) [GH 3434]</li>
+<li>Handle symlinks in the WSL binfmt interpreter [GH 3424]</li>
+<li>Better handling of threadgroup leader file descriptor cleanup.</li>
+</ul>
+<h2 id="build-17728-fast">Build 17728 (Fast)</h2>
+<p>For general Windows information on build 17728 visit the <a href="https://blogs.windows.com/windowsexperience/2018/07/31/announcing-windows-10-insider-preview-build-17728/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-12">WSL</h3>
+<ul>
+<li>Switch WSL to use KeQueryInterruptTimePrecise instead of KeQueryPerformanceCounter to avoid overflow [GH 3252]</li>
+<li>Ptrace attach may cause bad return value from system calls [GH 1731]</li>
+<li>Fix a number of AF_UNIX related issues [GH 3371]</li>
+<li>Fix issue that could cause WSL interop to fail if the current working directory is less than 5 characters long [GH 3379]</li>
+</ul>
+<h2 id="build-18204-skip-ahead">Build 18204 (Skip Ahead)</h2>
+<p>For general Windows information on build 18204 visit the <a href="https://blogs.windows.com/windowsexperience/2018/07/25/announcing-windows-10-insider-preview-build-17723-and-build-18204/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-13">WSL</h3>
+<ul>
+<li>Pipe filesystem inadvertently clearing edge-triggered epoll event [GH 3276]</li>
+<li>Win32 executable launched via NTFS symlink doesn't respect symlink name [GH 2909]</li>
+</ul>
+<h2 id="build-17723-fast">Build 17723 (Fast)</h2>
+<p>For general Windows information on build 17723 visit the <a href="https://blogs.windows.com/windowsexperience/2018/07/25/announcing-windows-10-insider-preview-build-17723-and-build-18204/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-14">WSL</h3>
+<ul>
+<li>Avoid one second delay failing loopback connections to non-existent ports [GH 3286]</li>
+<li>Add /proc/sys/fs/file-max stub file [GH 2893]</li>
+<li>More accurate IPV6 scope information.</li>
+<li>PR_SET_PTRACER support [GH 3053]</li>
+<li>Pipe filesystem inadvertently clearing edge-triggered epoll event [GH 3276]</li>
+<li>Win32 executable launched via NTFS symlink doesn't respect symlink name [GH 2909]</li>
+</ul>
+<h2 id="build-17713">Build 17713</h2>
+<p>For general Windows information on build 17713 visit the <a href="https://blogs.windows.com/windowsexperience/2018/07/11/announcing-windows-10-insider-preview-build-17713/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-15">WSL</h3>
+<ul>
+<li>Improved zombie support [GH 1353]</li>
+<li>Add wsl.conf entries for controlling Windows interop behavior [GH 1493]
+<pre><code>  [interop]
+
+  enabled=false # enable launch of Windows binaries; default is true
+
+  appendWindowsPath=false # append Windows path to $PATH variable; default is true
+</code></pre>
+</li>
+<li>Fix for getsockname not always returning UNIX socket family type [GH 1774]</li>
+<li>Add support for TIOCSTI [GH 1863]</li>
+<li>Non-blocking sockets in the process of connecting should return EAGAIN for write attempts [GH 2846]</li>
+<li>Support interop on mounted VHDs [GH 3246, 3291]</li>
+<li>Fix permission checking issue on root folder [GH 3304]</li>
+<li>Limited support for TTY keyboard ioctls KDGKBTYPE, KDGKBMODE and KDSKBMODE.</li>
+<li>Windows UI apps should execute even when launched in the background.</li>
+</ul>
+<h2 id="build-17704">Build 17704</h2>
+<p>For general Windows information on build 17704 visit the <a href="https://blogs.windows.com/windowsexperience/2018/06/27/announcing-windows-10-insider-preview-build-17704/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-16">WSL</h3>
+<ul>
+<li>Add wsl -u or --user option [GH 1203]</li>
+<li>Fix WSL launch issues when fast startup is enabled [GH 2576]</li>
+<li>Unix sockets need to retain disconnected peer credentials [GH 3183]</li>
+<li>Non-blocking Unix sockets failing indefinitely with EAGAIN [GH 3191]</li>
+<li>case=off is the new default drvfs mount type [GH 2937, 3212, 3328]
+<ul>
+<li>See <a href="https://blogs.msdn.microsoft.com/commandline/2018/06/14/improved-per-directory-case-sensitivity-support-in-wsl/" data-linktype="external">blog</a> for more information.</li>
+</ul>
+</li>
+<li>Add wslconfig /terminate to stop running distributions.</li>
+</ul>
+<h2 id="build-17692">Build 17692</h2>
+<p>For general Windows information on build 17692 visit the <a href="https://blogs.windows.com/windowsexperience/2018/06/14/announcing-windows-10-insider-preview-build-17692" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-17">WSL</h3>
+<ul>
+<li>Fix issue with the WSL shell context menu entries that do not correctly handle paths with spaces.</li>
+<li>Expose per-directory case sensitivity as an extended attribute</li>
+<li>ARM64: Emulate cache maintenance operations. Resolve <a href="https://github.com/dotnet/core/issues/1561" data-linktype="external">dotnet issue</a>.</li>
+<li>DrvFs: only unescape characters in the private range that correspond to an escaped character.</li>
+</ul>
+<h2 id="build-17686">Build 17686</h2>
+<p>For general Windows information on build 17686 visit the <a href="https://blogs.windows.com/windowsexperience/2018/06/06/announcing-windows-10-insider-preview-build-17686" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-18">WSL</h3>
+<ul>
+<li>Fix off-by-one error in ELF parser interpreter length validation [GH 3154]</li>
+<li>WSL absolute timers with a time in the past do not fire [GH 3091]</li>
+<li>Ensure newly created reparse points are listed as such in the parent directory.</li>
+<li>Atomically create case sensitive directories in DrvFs.</li>
+</ul>
+<h2 id="build-17677">Build 17677</h2>
+<p>For general Windows information on build 17677 visit the <a href="https://blogs.windows.com/windowsexperience/2018/05/24/announcing-windows-10-insider-preview-build-17677/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-19">WSL</h3>
+<ul>
+<li>Fixed an additional issue where multithreaded operations could return ENOENT even though the file exists. [GH 2712]</li>
+<li>Fixed WSL launch failure when UMCI is enabled. [GH 3020]</li>
+</ul>
+<h2 id="build-17666">Build 17666</h2>
+<p>For general Windows information on build 17666 visit the <a href="https://blogs.windows.com/windowsexperience/2018/05/09/announcing-windows-10-insider-preview-build-17666/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-20">WSL</h3>
+<h4 id="warning-there-is-an-issue-preventing-wsl-from-running-on-some-amd-chipsets-gh-3134-a-fix-is-ready-and-making-its-way-to-the-insider-build-branch">WARNING: There is an issue preventing WSL from running on some AMD chipsets [GH 3134]. A fix is ready and making its way to the Insider Build branch.</h4>
+<ul>
+<li>Add explorer context menu to launch WSL [GH 437, 603, 1836]. To use hold shift and right-click when in an explorer window.</li>
+<li>Fix unix socket non-blocking behavior [GH 2822, 3100]</li>
+<li>Fix hanging NETLINK command as reported in GH 2026.</li>
+<li>Add support for mount propagation flags [GH 2911].</li>
+<li>Fix issue with truncate not causing inotify events [GH 2978].</li>
+<li>Add --exec option for wsl.exe to invoke a single binary without a shell.</li>
+<li>Add --distribution option for wsl.exe to select a specific distro.</li>
+</ul>
+<h2 id="build-17655-skip-ahead">Build 17655 (Skip Ahead)</h2>
+<p>For general Windows information on build 17655 visit the <a href="https://blogs.windows.com/windowsexperience/2018/04/25/announcing-windows-10-insider-preview-build-17655-for-skip-ahead/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-21">WSL</h3>
+<ul>
+<li>Limited support for dmesg. Applications can now log to dmesg. WSL driver logs limited information to dmesg. In future, this can be extended to carry other information/diagnostics from the driver.
+<ul>
+<li>Note: dmesg is currently supported through the <code>/dev/kmsg</code> device interface. <code>syslog</code> sycall interface is not yet supported. And, so, some of the <code>dmesg</code> command line options such as <code>-S</code>, <code>-C</code> don't work.</li>
+</ul>
+</li>
+<li>Fixed an issue where multithreaded operations could return ENOENT even though the file exists. [GH 2712]</li>
+</ul>
+<h2 id="build-17639-skip-ahead">Build 17639 (Skip Ahead)</h2>
+<p>For general Windows information on build 17639 visit the <a href="https://blogs.windows.com/windowsexperience/2018/04/04/announcing-windows-10-insider-preview-build-17639-for-skip-ahead/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-22">WSL</h3>
+<ul>
+<li>Change default gid and mode of serial devices to match native [GH 3042]</li>
+<li>DrvFs now supports extended attributes.
+<ul>
+<li>Note: DrvFs has some limitations on the name of extended attributes. In particular, some characters (like '/', ':' and '*') are not allowed, and extended attribute names are not case sensitive on DrvFs</li>
+</ul>
+</li>
+</ul>
+<h2 id="build-17133-fast">Build 17133 (Fast)</h2>
+<p>For general Windows information on build 17133 visit the <a href="https://blogs.windows.com/windowsexperience/2018/03/27/announcing-windows-10-insider-preview-build-17133-for-fast/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-23">WSL</h3>
+<ul>
+<li>Fix for hang in WSL. [GH 3039, 3034]</li>
+</ul>
+<h2 id="build-17128-fast">Build 17128 (Fast)</h2>
+<p>For general Windows information on build 17128 visit the <a href="https://blogs.windows.com/windowsexperience/2018/03/23/announcing-windows-10-insider-preview-build-17128-for-fast/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-24">WSL</h3>
+<ul>
+<li>None</li>
+</ul>
+<h2 id="build-17627-skip-ahead">Build 17627 (Skip Ahead)</h2>
+<p>For general Windows information on build 17627 visit the <a href="https://blogs.windows.com/windowsexperience/2018/03/21/announcing-windows-10-insider-preview-build-17627-for-skip-ahead/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-25">WSL</h3>
+<ul>
+<li>Add support for the futex pi-aware operations. [GH 1006]
+<ul>
+<li>Note that priorities are not currently a supported WSL feature so there are limitations, but standard usage should be unblocked.</li>
+</ul>
+</li>
+<li>Windows firewall support for WSL processes. [GH 1852]
+<ul>
+<li>For example, to allow the WSL python process to listen on any port, use the elevated Windows cmd:
+<code>netsh.exe advfirewall firewall add rule name=wsl_python dir=in action=allow program="C:\users\&lt;username&gt;\appdata\local\packages\canonicalgrouplimited.ubuntuonwindows_79rhkp1fndgsc\localstate\rootfs\usr\bin\python2.7" enable=yes</code></li>
+<li>For additional details on how to add firewall rules, see <a href="https://support.microsoft.com/help/947709/how-to-use-the-netsh-advfirewall-firewall-context-instead-of-the-netsh" data-linktype="external">link</a></li>
+</ul>
+</li>
+<li>Respect user's default shell when using wsl.exe. [GH 2372]</li>
+<li>Report all network interfaces as ethernet. [GH 2996]</li>
+<li>Better handling of corrupt /etc/passwd file. [GH 3001]</li>
+</ul>
+<h3 id="console">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17618-skip-ahead">Build 17618 (Skip Ahead)</h2>
+<p>For general Windows information on build 17618 visit the <a href="https://blogs.windows.com/windowsexperience/2018/03/07/announcing-windows-10-insider-preview-build-17618-skip-ahead/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-26">WSL</h3>
+<ul>
+<li>Introduce pseudoconsole functionality for NT interop [GH 988, 1366, 1433, 1542, 2370, 2406].</li>
+<li>The legacy install mechanism (lxrun.exe) has been deprecated. The supported mechanism for installing distributions is through the Microsoft Store.</li>
+</ul>
+<h3 id="console-1">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-1">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17110">Build 17110</h2>
+<p>For general Windows information on build 17110 visit the <a href="https://blogs.windows.com/windowsexperience/2018/02/27/announcing-windows-10-insider-preview-build-17110-fast/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-27">WSL</h3>
+<ul>
+<li>Allow /init to be terminated from Windows [GH 2928].</li>
+<li>DrvFs now uses per-directory case sensitivity by default (equivalent to the "case=dir" mount option).
+<ul>
+<li>Using "case=force" (the old behavior) requires setting a registry key. Run the following command to enable "case=force" if you need to use it: reg add HKLM\SYSTEM\CurrentControlSet\Services\lxss /v DrvFsAllowForceCaseSensitivity /t REG_DWORD /d 1</li>
+<li>If you have existing directories created with WSL in older version of Windows which need to be case sensitive, use fsutil.exe to mark them as case sensitive: fsutil.exe file setcasesensitiveinfo <code>&lt;path&gt;</code> enable</li>
+</ul>
+</li>
+<li>NULL terminate strings returned from the uname syscall.</li>
+</ul>
+<h3 id="console-2">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-2">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17107">Build 17107</h2>
+<p>For general Windows information on build 17107 visit the <a href="https://blogs.windows.com/windowsexperience/2018/02/23/announcing-windows-10-insider-preview-build-17107-fast-ring/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-28">WSL</h3>
+<ul>
+<li>Support TCSETSF and TCSETSW on master pty endpoints [GH 2552].</li>
+<li>Starting simultaneous interop processes can result in EINVAL [GH 2813].</li>
+<li>Fix PTRACE_ATTACH to show proper tracing status in /proc/pid/status.</li>
+<li>Fix race where short-lived processes cloned with both the CLEARTID and SETTID flags could exit without clearing the TID address.</li>
+<li>Display a message when upgrading the Linux file system directories
+when moving from a pre-17093 build. For more details on the 17093 file system changes, see the release notes for <a href="https://github.com/MicrosoftDocs/WSL/blob/live/WSL/release-notes.md#build-17093" data-linktype="external">17093</a>.</li>
+</ul>
+<h3 id="console-3">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-3">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17101">Build 17101</h2>
+<p>For general Windows information on build 17101 visit the <a href="https://blogs.windows.com/windowsexperience/2018/02/14/announcing-windows-10-insider-preview-build-17101-fast-build-17604-skip-ahead/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-29">WSL</h3>
+<ul>
+<li>Support for signalfd. [GH 129]</li>
+<li>Support file-names containing illegal NTFS characters by encoding them as private Unicode characters. [GH 1514]</li>
+<li>Auto mount will fallback to read-only when write is not supported. [GH 2603]</li>
+<li>Allow pasting of Unicode surrogate pairs (like emoji characters). [GH 2765]</li>
+<li>Pseudo-files in /proc and /sys should return read and write ready from select, poll, epoll, et al. [GH 2838]</li>
+<li>Fix issue that could cause service to go into infinite loop when the registry has been tampered with or is corrupt.</li>
+<li>Fix netlink messages to work with newer (upstream 4.14) version of iproute2.</li>
+</ul>
+<h3 id="console-4">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-4">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17093">Build 17093</h2>
+<p>For general Windows information on build 17093 visit the <a href="https://blogs.windows.com/windowsexperience/2018/02/07/announcing-windows-10-insider-preview-build-17093-pc/" data-linktype="external">Windows Blog</a>.</p>
+<h4 id="important">Important:</h4>
+<p>When starting WSL for the first time after upgrading to this build, it needs to perform some work upgrading the Linux file system directories. This may take up to several minutes, so WSL may appear to start slowly. This should only happen once for each distribution you have installed from the store.</p>
+<ul>
+<li>Improved case sensitivity support in DrvFs.
+<ul>
+<li>DrvFs now supports per-directory case sensitivity. This is a new flag that can be set on directories to indicate all operations in those directories should be treated as case sensitive, which allows even Windows applications to correctly open files that differ only by case.</li>
+<li>DrvFs has new mount options controlling case sensitivity on a per-directory basis
+<ul>
+<li>case=force: all directories are treated as case sensitive (except for the drive root). New directories created with WSL are marked as case sensitive. This is the legacy behavior except for marking new directories case sensitive.</li>
+<li>case=dir: only directories with the per-directory case sensitivity flag are treated as case sensitive; other directories are case insensitive. New directories created with WSL are marked as case sensitive.</li>
+<li>case=off: only directories with the per-directory case sensitivity flag are treated as case sensitive; other directories are case insensitive. New directories created with WSL are marked as case insensitive.</li>
+</ul>
+</li>
+<li>Note: directories created by WSL in previous releases do not have this flag set, so will not be treated as case sensitive if you use the "case=dir" option. A way to set this flag on existing directories is coming soon.</li>
+<li>Example of mounting with these options (for existing drives, you must first unmount before you can mount with different options): sudo mount -t drvfs C: /mnt/c -o case=dir</li>
+<li>For now, case=force is still the default option. This will be changed to case=dir in the future.</li>
+</ul>
+</li>
+<li>You can now use forward slashes in Windows paths when mounting DrvFs, e.g.: sudo mount -t drvfs //server/share /mnt/share</li>
+<li>WSL now processes the /etc/fstab file during instance start [GH 2636].
+<ul>
+<li>This is done prior to automatically mounting DrvFs drives; any drives that were already mounted by fstab will not be remounted automatically, allowing you to change the mount point for specific drives.</li>
+<li>This behavior can be turned off using wsl.conf.</li>
+</ul>
+</li>
+<li>The mount, mountinfo and mountstats files in /proc properly escape special characters like backslashes and spaces [GH 2799]</li>
+<li>Special files created with DrvFs such as WSL symbolic links, or fifos and sockets when metadata is enabled, can now be copied and moved from Windows.</li>
+</ul>
+<h4 id="wsl-is-more-configurable-with-wslconf">WSL is more configurable with wsl.conf</h4>
+<p>We added a method for you to automatically configure certain functionality in WSL that will be applied every time you launch the subsystem. This includes automount options and network configuration. Learn more about it in our blog post at: <a href="https://aka.ms/wslconf" data-linktype="external">https://aka.ms/wslconf</a></p>
+<h4 id="af_unix-allows-socket-connections-between-linux-processes-on-wsl-and-windows-native-processes">AF_UNIX allows socket connections between Linux processes on WSL and Windows native processes</h4>
+<p>WSL and Windows applications can now communicate with each other over Unix sockets. Imagine you want to run a service in Windows and make it available to both Windows and WSL apps. Now, that's possible with Unix sockets. Read more in our blog post at <a href="https://aka.ms/afunixinterop" data-linktype="external">https://aka.ms/afunixinterop</a></p>
+<h3 id="wsl-30">WSL</h3>
+<ul>
+<li>Support mmap() with MAP_NORESERVE [GH 121, 2784]</li>
+<li>Support CLONE_PTRACE and CLONE_UNTRACED [GH 121, 2781]</li>
+<li>Handle non-SIGCHLD termination signal in clone [GH 121, 2781]</li>
+<li>Stub /proc/sys/fs/inotify/max_user_instances and /proc/sys/fs/inotify/max_user_watches [GH 1705]</li>
+<li>Error loading ELF binaries that contain load headers with non-zero offsets [GH 1884]</li>
+<li>Zero out trailing page bytes when loading images.</li>
+<li>Reduce cases where execve silently terminates process</li>
+</ul>
+<h3 id="console-5">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-5">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17083">Build 17083</h2>
+<p>For general Windows information on build 17083 visit the <a href="https://blogs.windows.com/windowsexperience/2018/01/24/announcing-windows-10-insider-preview-build-17083-for-pc/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-31">WSL</h3>
+<ul>
+<li>Fixed bugcheck related to epoll [GH 2798, 2801, 2857]</li>
+<li>Fixed hangs when turning off ASLR [GH 1185, 2870]</li>
+<li>Ensure mmap operations appear atomic [GH 2732]</li>
+</ul>
+<h3 id="console-6">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-6">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17074">Build 17074</h2>
+<p>For general Windows information on build 17074 visit the <a href="https://blogs.windows.com/windowsexperience/2018/01/11/announcing-windows-10-insider-preview-build-17074-pc/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-32">WSL</h3>
+<ul>
+<li>Fixed storage format of DrvFs metadata [GH 2777] <br>
+<strong>Important:</strong> DrvFs metadata created before this build will show up incorrectly or not at all. To fix affected files, use chmod and chown to re-apply the metadata.</li>
+<li>Fixed issue with multiple signals and restartable syscalls.</li>
+</ul>
+<h3 id="console-7">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-7">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17063">Build 17063</h2>
+<p>For general Windows information on build 17063 visit the <a href="https://blogs.windows.com/windowsexperience/2017/12/19/announcing-windows-10-insider-preview-build-17063-pc/" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="wsl-33">WSL</h3>
+<ul>
+<li><p>DrvFs supports additional Linux metadata. This allows setting the owner and mode of files using chmod/chown, and also the creation of special files such as fifos, unix sockets and device files. This is disabled by default for now since it's still experimental.
+<strong>Note:</strong>  We fixed a bug in the metadata format used by DrvFs. While metadata works on this build for experimentation, future builds will not correctly read metadata created by this build.  You might need to manually update owner for modified files and devices with a custom device ID will have to be recreated.</p>
+<p>To enable, mount DrvFs with the metadata option (to enable it on an existing mount, you must first unmount it):</p>
+<pre><code class="lang-bash">mount -t drvfs C: /mnt/c -o metadata
+</code></pre>
+<p>Linux permissions are added as additional metadata to the file; they do not affect the Windows permissions.  Remember, editing a file using a Windows editor may remove the metadata. In this case, the file will revert to its default permissions.</p>
+</li>
+<li><p>Added mount options to DrvFs to control files without metadata.</p>
+<ul>
+<li>uid: the user ID used for the owner of all files.</li>
+<li>gid: the group ID used for the owner of all files.</li>
+<li>umask: an octal mask of permissions to exclude for all files and directories.</li>
+<li>fmask: an octal mask of permissions to exclude for all regular files.</li>
+<li>dmask: an octal mask of permissions to exclude for all directories.</li>
+</ul>
+<p>For example:</p>
+<pre><code>mount -t drvfs C: /mnt/c -o uid=1000,gid=1000,umask=22,fmask=111
+</code></pre>
+<p>Combine with the metadata option to specify default permissions for files without metadata.</p>
+</li>
+<li><p>Introduced a new environment variable, <code>WSLENV</code>, to configure how environment variables flow between WSL and Win32.</p>
+<p>For example:</p>
+<pre><code class="lang-bash">WSLENV=GOPATH/l:USERPROFILE/pu:DISPLAY
+</code></pre>
+<p><code>WSLENV</code> is a colon-delimited list of environment variables that can be included when launching WSL processes from Win32 or Win32 processes from WSL.  Each variable can be suffixed with a slash followed by flags to specify how it is translated.</p>
+<ul>
+<li>p: The value is a path that should be translated between WSL paths and Win32 paths.</li>
+<li>l: The value is a list of paths. In WSL, it is a colon-delimited list. In Win32, it is a semicolon-delimited list.</li>
+<li>u: The value should only be included when invoking WSL from Win32</li>
+<li>w: The value should only be included when invoking Win32 from WSL</li>
+</ul>
+<p>You can set <code>WSLENV</code> in .bashrc or in the custom Windows environment for your user.</p>
+</li>
+<li><p>drvfs mounts correctly preserves timestamps from tar, cp -p (GH 1939)</p>
+</li>
+<li><p>drvfs symlinks report the correct size (GH 2641)</p>
+</li>
+<li><p>read/write works for very large IO sizes (GH 2653)</p>
+</li>
+<li><p>waitpid works with process group IDs (GH 2534)</p>
+</li>
+<li><p>significantly improved mmap performance for large reserve regions; improves ghc performance (GH 1671)</p>
+</li>
+<li><p>personality supports for READ_IMPLIES_EXEC; fixes maxima and clisp (GH 1185)</p>
+</li>
+<li><p>mprotect supports PROT_GROWSDOWN; fixes clisp (GH 1128)</p>
+</li>
+<li><p>page fault fixes in overcommit mode; fixes sbcl (GH 1128)</p>
+</li>
+<li><p>clone supports more flags combinations</p>
+</li>
+<li><p>Support select/epoll of epoll files (previously a no-op).</p>
+</li>
+<li><p>Notify ptrace of unimplemented syscalls.</p>
+</li>
+<li><p>Ignore interfaces that are not up when generating resolv.conf nameservers [GH 2694]</p>
+</li>
+<li><p>Enumerate network interfaces with no physical address. [GH 2685]</p>
+</li>
+<li><p>Additional bug fixes and improvements.</p>
+</li>
+</ul>
+<h3 id="linux-tools-available-to-developers-on-windows">Linux tools available to developers on Windows</h3>
+<ul>
+<li><p>Windows Command line Toolchain includes bsdtar (tar) and curl.
+Read <a href="https://aka.ms/tarcurlwindows" data-linktype="external">this blog</a> to learn more about the addition of these two new tools and see how they're shaping the developer experience on Windows.</p>
+</li>
+<li><p><code>AF_UNIX</code> is available in the Windows Insider SDK (17061+).
+Read <a href="https://blogs.msdn.microsoft.com/commandline/2017/12/19/af_unix-comes-to-windows/" data-linktype="external">this blog</a> to learn more about <code>AF_UNIX</code> and how developers on Windows can use it.</p>
+</li>
+</ul>
+<h3 id="console-8">Console</h3>
+<ul>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-8">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17046">Build 17046</h2>
+<p>For general Windows information on build 17046 visit the <a href="https://blogs.windows.com/windowsexperience/2017/11/22/announcing-windows-10-insider-preview-build-17046-pc" data-linktype="external">Windows Blog</a>.</p>
+<h3 id="fixed">Fixed</h3>
+<h4 id="wsl-34">WSL</h4>
+<ul>
+<li>Allow processes to run without an active terminal. [GH 709, 1007, 1511, 2252, 2391, et al.]</li>
+<li>Better support of CLONE_VFORK and CLONE_VM. [GH 1878, 2615]</li>
+<li>Skip TDI filter drivers for WSL networking operations. [GH 1554]</li>
+<li>DrvFs creates NT symlinks when certain conditions are met. [GH 353, 1475, 2602]
+<ul>
+<li>The link target must be relative, must not cross any mount points or symlinks, and must exist.</li>
+<li>The user must have SE_CREATE_SYMBOLIC_LINK_PRIVILEGE (this normally requires you to launch wsl.exe elevated), unless Developer Mode is turned on.</li>
+<li>In all other situations, DrvFs still creates WSL symlinks.</li>
+</ul>
+</li>
+<li>Allow running elevated and non-elevated WSL instances simultaneously.</li>
+<li>Support /proc/sys/kernel/yama/ptrace_scope</li>
+<li>Add wslpath to do WSL&lt;-&gt;Windows path conversions. [GH 522, 1243, 1834, 2327, et al.]
+<pre><code>  wslpath usage:
+    -a    force result to absolute path format
+    -u    translate from a Windows path to a WSL path (default)
+    -w    translate from a WSL path to a Windows path
+    -m    translate from a WSL path to a Windows path, with '/' instead of '\\'
+
+    EX: wslpath 'c:\users'
+</code></pre>
+<h4 id="console-9">Console</h4>
+</li>
+<li>No fixes.</li>
+</ul>
+<h3 id="ltp-results-9">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17040">Build 17040</h2>
+<p>For general Windows information on build 17040 visit the <a href="https://blogs.windows.com/windowsexperience/2017/11/16/announcing-windows-10-insider-preview-build-17040-pc" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-1">Fixed</h3>
+<h4 id="wsl-35">WSL</h4>
+<ul>
+<li>No fixes since 17035.</li>
+</ul>
+<h4 id="console-10">Console</h4>
+<ul>
+<li>No fixes since 17035.</li>
+</ul>
+<h3 id="ltp-results-10">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17035">Build 17035</h2>
+<p>For general Windows information on build 17035 visit the <a href="https://blogs.windows.com/windowsexperience/2017/11/08/announcing-windows-10-insider-preview-build-17035-pc" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-2">Fixed</h3>
+<h4 id="wsl-36">WSL</h4>
+<ul>
+<li>Accessing files on DrvFs could occasionally fail with EINVAL. [GH 2448]</li>
+</ul>
+<h4 id="console-11">Console</h4>
+<ul>
+<li>Some color loss when inserting/deleting lines in VT mode.</li>
+</ul>
+<h3 id="ltp-results-11">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17025">Build 17025</h2>
+<p>For general Windows information on build 17025 visit the <a href="https://blogs.windows.com/windowsexperience/2017/10/25/announcing-windows-10-insider-preview-build-17025-pc" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-3">Fixed</h3>
+<h4 id="wsl-37">WSL</h4>
+<ul>
+<li>Start initial processes in a new foreground process group [GH 1653, 2510].</li>
+<li>SIGHUP delivery fixes [GH 2496].</li>
+<li>Generate default virtual bridge name if none provided [GH 2497].</li>
+<li>Implement /proc/sys/kernel/random/boot_id [GH 2518].</li>
+<li>More interop stdout/stderr pipe fixes.</li>
+<li>Stub syncfs system call.</li>
+</ul>
+<h4 id="console-12">Console</h4>
+<ul>
+<li>Fix input VT translation for third party consoles [GH 111]</li>
+</ul>
+<h3 id="ltp-results-12">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="build-17017">Build 17017</h2>
+<p>For general Windows information on build 17017 visit the <a href="https://blogs.windows.com/windowsexperience/2017/10/13/announcing-windows-10-insider-preview-build-17017-pc" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-4">Fixed</h3>
+<h4 id="wsl-38">WSL</h4>
+<ul>
+<li>Ignore empty ELF program headers [GH 330].</li>
+<li>Allow LxssManager to create WSL instances for non-interactive users (ssh and scheduled task support) [GH 777, 1602].</li>
+<li>Support WSL-&gt;Win32-&gt;WSL ("inception") scenarios [GH 1228].</li>
+<li>Limited support for termination of console apps invoked via interop [GH 1614].</li>
+<li>Support mount options for devpts [GH 1948].</li>
+<li>Ptrace blocking child startup [GH 2333].</li>
+<li>EPOLLET missing some events [GH 2462].</li>
+<li>Return more data for PTRACE_GETSIGINFO.</li>
+<li>Getdents with lseek gives incorrect results.</li>
+<li>Fix some Win32 interop app hangs, waiting for input on a pipe that has no more data.</li>
+<li>O_ASYNC support for tty/pty files.</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<h4 id="console-13">Console</h4>
+<ul>
+<li>No Console related changes in this release.</li>
+</ul>
+<h3 id="ltp-results-13">LTP Results:</h3>
+<p>Testing in progress.</p>
+<h2 id="fall-creators-update">Fall Creators Update</h2>
+<h2 id="build-16288">Build 16288</h2>
+<p>For general Windows information on build 16288 visit the <a href="https://blogs.windows.com/windowsexperience/2017/09/12/announcing-windows-10-insider-preview-build-16288-pc-build-15250-mobile/#7pLWQbj23JisfzV5.97/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-5">Fixed</h3>
+<h4 id="wsl-39">WSL</h4>
+<ul>
+<li>Correctly initialize and report uid, gid, and mode for socket file descriptors [GH 2490]</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<h4 id="console-14">Console</h4>
+<ul>
+<li>No Console related changes in this release.</li>
+</ul>
+<h3 id="ltp-results-14">LTP Results:</h3>
+<p>No change since 16273</p>
+<h2 id="build-16278">Build 16278</h2>
+<p>For general Windows information on build 162738 visit the <a href="https://blogs.windows.com/windowsexperience/2017/08/29/announcing-windows-10-insider-preview-build-16278-pc/#HMz6Xq7Su68WKi0t.97/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-6">Fixed</h3>
+<h4 id="wsl-40">WSL</h4>
+<ul>
+<li>Explicitly unmap mapped views of file backed sections when tearing down LX MM state [GH 2415]</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<h4 id="console-15">Console</h4>
+<ul>
+<li>No Console related changes in this release.</li>
+</ul>
+<h3 id="ltp-results-15">LTP Results:</h3>
+<p>No change since 16273</p>
+<h2 id="build-16275">Build 16275</h2>
+<p>For general Windows information on build 162735 visit the <a href="https://blogs.windows.com/windowsexperience/2017/08/25/announcing-windows-10-insider-preview-build-16275-pc-build-15245-mobile/#8QkxWqQbY37yZslV.97/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-7">Fixed</h3>
+<h4 id="wsl-41">WSL</h4>
+<ul>
+<li>No WSL related changes in this release.</li>
+</ul>
+<h4 id="console-16">Console</h4>
+<ul>
+<li>No Console related changes in this release.</li>
+</ul>
+<h3 id="ltp-results-16">LTP Results:</h3>
+<p>No change since 16273</p>
+<h2 id="build-16273">Build 16273</h2>
+<p>For general Windows information on build 16273 visit the <a href="https://blogs.windows.com/windowsexperience/2017/08/23/announcing-windows-10-insider-preview-build-16273-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-8">Fixed</h3>
+<h4 id="wsl-42">WSL</h4>
+<ul>
+<li>Fixed an issue where DrvFs sometimes reported the wrong file type for directories [GH 2392]</li>
+<li>Allow creation of NETLINK_KOBJECT_UEVENT sockets to unblock programs that use uevent [GH 1121, 2293, 2242, 2295, 2235, 648, 637]</li>
+<li>Add support for non-blocking connect [GH 903, 1391, 1584, 1585, 1829, 2290, 2314]</li>
+<li>Implement CLONE_FS clone system call flag [GH 2242]</li>
+<li>Fix issues around not handling tabs or quotes correctly in NT interop [GH 1625, 2164]</li>
+<li>Resolve access denied error when trying to re-launch WSL instances [GH 651, 2095]</li>
+<li>Implement futex FUTEX_REQUEUE and FUTEX_CMP_REQUEUE operations [GH 2242]</li>
+<li>Fix permissions for various SysFs files [GH 2214]</li>
+<li>Fix Haskell stack hang during setup [GH 2290]</li>
+<li>Implement binfmt_misc 'C' 'O' and 'P' flags [GH 2103]</li>
+<li>Add /proc/sys/kernel /shmmax /shmmni &amp; /threads-max [GH 1753]</li>
+<li>Add partial support for ioprio_set system call [GH 498]</li>
+<li>Stub SO_REUSEPORT &amp; adding support for SO_PASSCRED for netlink sockets [GH 69]</li>
+<li>Return different error codes from RegisterDistribution if a distribution is currently being installed or uninstalled.</li>
+<li>Allow unregistration of partially installed WSL distributions via wslconfig.exe</li>
+<li>Fix python socket test hang from udp::msg_peek</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<h4 id="console-17">Console</h4>
+<ul>
+<li>No Console related changes in this release.</li>
+</ul>
+<h3 id="ltp-results-17">LTP Results:</h3>
+<p>Total Tests: 1904<br>
+Total Skipped Tests: 209<br>
+Total Failures: 229<br></p>
+<h2 id="build-16257">Build 16257</h2>
+<p>For general Windows information on build 16257 visit the <a href="https://blogs.windows.com/windowsexperience/2017/08/02/announcing-windows-10-insider-preview-build-16257-pc-build-15237-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-9">Fixed</h3>
+<h4 id="wsl-43">WSL</h4>
+<ul>
+<li>Implement prlimit64 system call</li>
+<li>Add support for ulimit -n (setrlimit RLIMIT_NOFILE) [GH 1688]</li>
+<li>Stub MSG_MORE for TCP sockets [GH 2351]</li>
+<li>Fix invalid AT_EXECFN auxiliary vector behavior [GH 2133]</li>
+<li>Fix copy/paste behavior for console/tty, and add better full buffer handling [GH 2204, 2131]</li>
+<li>Set AT_SECURE in auxiliary vector for set-user-ID and set-group-ID programs [GH 2031]</li>
+<li>Pseudo-terminal master endpoint not handling TIOCPGRP [GH 1063]</li>
+<li>Fix lseek does to rewind directories in LxFs [GH 2310]</li>
+<li>/dev/ptmx locks up after heavy usage [GH 1882]</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<h4 id="console-18">Console</h4>
+<ul>
+<li>Fix for horizontal Lines/Underscores Everywhere [GH 2168]</li>
+<li>Fix for process order changed making NPM harder to close [GH 2170]</li>
+<li>Added our new color scheme: <a href="https://blogs.msdn.microsoft.com/commandline/2017/08/02/updating-the-windows-console-colors/" data-linktype="external">https://blogs.msdn.microsoft.com/commandline/2017/08/02/updating-the-windows-console-colors/</a></li>
+</ul>
+<h3 id="ltp-results-18">LTP Results:</h3>
+<p>No change since 16251</p>
+<h3 id="syscall-support">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>prlimit64</code><br></p>
+<h3 id="known-issues">Known Issues</h3>
+<h4 id="github-issue-2392-windows-folders-not-recognized-by-wsl-"><a href="https://github.com/Microsoft/BashOnWindows/issues/2392" data-linktype="external">GitHub Issue 2392: Windows Folders not recognized by WSL ...</a></h4>
+<p>In build 16257, WSL has issues when enumerating Windows files/folders via <code>/mnt/c/...</code>.
+This issue has been fixed and should be released in Insiders build during week commencing 8/14/2017.</p>
+<br>
+<h2 id="build-16251">Build 16251</h2>
+<p>For general Windows information on build 16251 visit the <a href="https://blogs.windows.com/windowsexperience/2017/07/26/announcing-windows-10-insider-preview-build-16251-pc-build-15235-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-10">Fixed</h3>
+<h4 id="wsl-44">WSL</h4>
+<ul>
+<li>Remove beta tag from WSL optional component, see <a href="https://blogs.msdn.microsoft.com/commandline/2017/07/28/windows-subsystem-for-linux-out-of-beta/" data-linktype="external">blog post</a> for details.</li>
+<li>Correctly initialize saved-set uid and gid for set-user-ID and set-group-ID binaries on exec [GH 962, 1415, 2072]</li>
+<li>Added support for ptrace PTRACE_O_TRACEEXIT [GH 555]</li>
+<li>Added support for ptrace PTRACE_GETFPREGS and PTRACE_GETREGSET with NT_FPREGSET [GH 555]</li>
+<li>Fixed ptrace to stop on ignored signals</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<h4 id="console-19">Console</h4>
+<ul>
+<li>No Console related changes in this release.</li>
+</ul>
+<h3 id="ltp-results-19">LTP Results:</h3>
+<p>Number of Passing Tests: 768<br>
+Number of Failing Tests: 244<br>
+Number of Skipped Tests: 96<br></p>
+<br>
+<h2 id="build-16241">Build 16241</h2>
+<p>For general Windows information on build 16241 visit the <a href="https://blogs.windows.com/windowsexperience/2017/07/13/announcing-windows-10-insider-preview-build-16241-pc-build-15230-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-11">Fixed</h3>
+<h4 id="wsl-45">WSL</h4>
+<ul>
+<li>No WSL related changes in this release.</li>
+</ul>
+<h4 id="console-20">Console</h4>
+<ul>
+<li>Fix for outputting the wrong character for the crossing-lines DEC, originally reported <a href="https://www.reddit.com/r/Windows10/comments/6in82t/i_believe_ive_found_the_most_obscure_bug_ever/" data-linktype="external">here</a></li>
+<li>Fix for no output text being displayed in codepage 65001 (utf8)</li>
+<li>Do not transfer changes made to one color's RGB values to other parts of the palette on selection change. This will make the console properties sheet a lot easier to use.</li>
+<li>Ctrl+S doesn't appear to work correctly</li>
+<li>Un-Bold/-Dim completely absent from ANSI escape codes [GH 2174]</li>
+<li>Console doesn't correctly support Vim color themes [GH 1706]</li>
+<li>Cannot paste particular characters [GH 2149]</li>
+<li>Reflow resize interacts strangely with resizing a bash window when stuff is on the edit/command line [GH ConEmu 1123]</li>
+<li>Ctrl-L leaves the screen dirty [GH 1978]</li>
+<li>Console rendering bug when displaying VT on HDPI [GH 1907]</li>
+<li>Japanese characters look strange with Unicode Character U+30FB [GH 2146]</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<br>
+<h2 id="build-16237">Build 16237</h2>
+<p>For general Windows information on build 16237 visit the <a href="https://blogs.windows.com/windowsexperience/2017/07/07/announcing-windows-10-insider-preview-build-16237-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-12">Fixed</h3>
+<ul>
+<li>Use default attributes for files without EAs in lxfs (root, root, 0000)</li>
+<li>Added support for distributions that use extended attributes</li>
+<li>Fix padding for entries returned by getdents and getdents64</li>
+<li>Fix permissions check for the shmctl SHM_STAT system call [GH 2068]</li>
+<li>Fixed incorrect initial epoll state for ttys [GH 2231]</li>
+<li>Fix DrvFs readdir not returning all entries [GH 2077]</li>
+<li>Fix LxFs readdir when files are unlinked [GH 2077]</li>
+<li>Allow unlinked drvfs files to be reopened through procfs</li>
+<li>Added global registry key override for disabling WSL features (interop / drive mounting)</li>
+<li>Fix incorrect block count in "stat" for DrvFs (and LxFs) [GH 1894]</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<br>
+<h2 id="build-16232">Build 16232</h2>
+<p>For general Windows information on build 16232 visit the <a href="https://blogs.windows.com/windowsexperience/2017/06/28/announcing-windows-10-insider-preview-build-16232-pc-build-15228-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-13">Fixed</h3>
+<ul>
+<li>No WSL related changes in this release.</li>
+</ul>
+<br>
+<h2 id="build-16226">Build 16226</h2>
+<p>For general Windows information on build 16226 visit the <a href="https://blogs.windows.com/windowsexperience/2017/06/21/announcing-windows-10-insider-preview-build-16226-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-14">Fixed</h3>
+<ul>
+<li>xattr related syscalls support (getxattr, setxattr, listxattr, removexattr).</li>
+<li>security.capability xattr support.</li>
+<li>Improved compatibility with certain file systems and filters, including non-MS SMB servers. [GH #1952]</li>
+<li>Improved support for OneDrive placeholders, GVFS placeholders, and Compact OS compressed files.</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<br>
+<h2 id="build-16215">Build 16215</h2>
+<p>For general Windows information on build 16215 visit the <a href="https://blogs.windows.com/windowsexperience/2017/06/08/announcing-windows-10-insider-preview-build-16215-pc-build-15222-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-15">Fixed</h3>
+<ul>
+<li>WSL no longer requires developer mode.</li>
+<li>Support directory junctions in drvfs.</li>
+<li>Handle uninstalling of WSL distribution appx packages.</li>
+<li>Update procfs to show private and shared mappings.</li>
+<li>Add ability for wslconfig.exe to clean up distributions that are partially installed or uninstalled.</li>
+<li>Added support for IP_MTU_DISCOVER for TCP sockets. [GH 1639, 2115, 2205]</li>
+<li>Infer protocol family for routes to AF_INADDR.</li>
+<li>Serial device improvements [GH 1929].</li>
+</ul>
+<br>
+<h2 id="build-16199">Build 16199</h2>
+<p>For general Windows information on build 16199 visit the <a href="https://blogs.windows.com/windowsexperience/2017/05/17/announcing-windows-10-insider-preview-build-16199-pc-build-15215-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-16">Fixed</h3>
+<ul>
+<li>No WSL related changes in these releases.</li>
+</ul>
+<br>
+<h2 id="build-16193">Build 16193</h2>
+<p>For general Windows information on build 16193 visit the <a href="https://blogs.windows.com/windowsexperience/2017/05/11/announcing-windows-10-insider-preview-build-16193-pc-build-15213-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-17">Fixed</h3>
+<ul>
+<li>Race condition between sending SIGCONT and a threadgroup terminating [GH 1973]</li>
+<li>change tty and pty devices to report FILE_DEVICE_NAMED_PIPE instead of FILE_DEVICE_CONSOLE [GH 1840]</li>
+<li>SSH fix for IP_OPTIONS</li>
+<li>Moved DrvFs mounting to init daemon [GH 1862, 1968, 1767, 1933]</li>
+<li>Added support in DrvFs for following NT symlinks.</li>
+</ul>
+<br>
+<h2 id="build-16184">Build 16184</h2>
+<p>For general Windows information on build 16184 visit the <a href="https://blogs.windows.com/windowsexperience/2017/04/28/announcing-windows-10-insider-preview-build-16184-pc-build-15208-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-18">Fixed</h3>
+<ul>
+<li>Removed apt package maintenance task (lxrun.exe /update)</li>
+<li>Fixed output not showing up in from Windows processes in node.js [GH 1840]</li>
+<li>Relax alignment requirements in lxcore [GH 1794]</li>
+<li>Fixed handling of the AT_EMPTY_PATH flag in a numer of system calls.</li>
+<li>Fixed issue where deleting DrvFs files with open handles will cause the file to exhibit undefined behavior [GH 544,966,1357,1535,1615]</li>
+<li>/etc/hosts will now inherit entries from the Windows hosts file (%windir%\system32\drivers\etc\hosts) [GH 1495]</li>
+</ul>
+<br>
+<h2 id="build-16179">Build 16179</h2>
+<p>For general Windows information on build 16179 visit the <a href="https://blogs.windows.com/windowsexperience/2017/04/19/announcing-windows-10-insider-preview-build-16179-pc-build-15205-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-19">Fixed</h3>
+<ul>
+<li>No WSL changes this week.</li>
+</ul>
+<br>
+<h2 id="build-16176">Build 16176</h2>
+<p>For general Windows information on build 16176 visit the <a href="https://blogs.windows.com/windowsexperience/2017/04/14/announcing-windows-10-insider-preview-build-16176-pc-build-15204-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-20">Fixed</h3>
+<ul>
+<li><a href="/en-us/archive/blogs/wsl/serial-support-on-the-windows-subsystem-for-linux" data-linktype="absolute-path">Enabled serial support</a></li>
+<li>Added IP socket option IP_OPTIONS [GH 1116]</li>
+<li>Implemented pwritev function (while uploading file to nginx/PHP-FPM) [GH 1506]</li>
+<li>Added IP socket options IP_MULTICAST_IF &amp; IPV6_MULTICAST_IF [GH 990]</li>
+<li>Support for socket option IP_MULTICAST_LOOP &amp; IPV6_MULTICAST_LOOP [GH 1678]</li>
+<li>Added IP(V6)_MTU socket option for apps node, traceroute, dig, nslookup, host</li>
+<li>Added IP socket option IPV6_UNICAST_HOPS</li>
+<li><a href="/en-us/archive/blogs/wsl/file-system-improvements-to-the-windows-subsystem-for-linux" data-linktype="absolute-path">Filesystem Improvements</a>
+<ul>
+<li>Allow mounting of UNC paths</li>
+<li>Enable CDFS support in drvfs</li>
+<li>Correctly handle permissions for network file systems in drvfs</li>
+<li>Add support for remote drives to drvfs</li>
+<li>Enable FAT support in drvfs</li>
+</ul>
+</li>
+<li>Additional fixes and Improvements</li>
+</ul>
+<h3 id="ltp-results-20">LTP Results</h3>
+<p>No changes since 15042</p>
+<br>
+<h2 id="build-16170">Build 16170</h2>
+<p>For general Windows information on build 16170 visit the <a href="https://blogs.windows.com/windowsexperience/2017/04/07/announcing-windows-10-insider-preview-build-16170-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<p>We released a new <a href="/en-us/archive/blogs/wsl/testing-the-windows-subsystem-for-linux" data-linktype="absolute-path">blog post</a> discussing our efforts to test WSL.</p>
+<h3 id="fixed-21">Fixed</h3>
+<ul>
+<li>Support socket option IP_ADD_MEMBERSHIP &amp; IPV6_ADD_MEMBERSHIP [GH 1678]</li>
+<li>Add support for PTRACE_OLDSETOPTIONS. [GH 1692]</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-21">LTP Results</h3>
+<p>No changes since 15042</p>
+<br>
+<h2 id="build-15046-to-windows-10-creators-update">Build 15046 to Windows 10 Creators Update</h2>
+<p>There are no more WSL fixes or features planned for inclusion in the Creators Update to Windows 10. Release notes for WSL will resume in the coming weeks for additions targeting the next major Windows Update. For general Windows information on build 15046 and future Insider releases visit the <a href="https://blogs.windows.com/windowsexperience/2017/02/28/announcing-windows-10-insider-preview-build-15046-pc/" data-linktype="external">Windows Blog</a>. <br><br>
+<br></p>
+<h2 id="build-15042">Build 15042</h2>
+<p>For general Windows information on build 15042 visit the <a href="https://blogs.windows.com/windowsexperience/2017/02/24/announcing-windows-10-insider-preview-build-15042-pc-build-15043-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-22">Fixed</h3>
+<ul>
+<li>Fix for a deadlock when removing a path ending in ".."</li>
+<li>Fixed an issue where FIONBIO not returning 0 on success [GH 1683]</li>
+<li>Fixed issue with zero-length reads of inet datagram sockets</li>
+<li>Fix possible deadlock due to race condition in drvfs inode lookup [GH 1675]</li>
+<li>Extended support for unix socket ancillary data; SCM_CREDENTIALS and SCM_RIGHTS [GH 514, 613, 1326]</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-22">LTP Results:</h3>
+<p>Number of Passing Test: 737<br>
+Number of non-Passing (failing, skipped, etc…): 255</p>
+<br>
+<h2 id="build-15031">Build 15031</h2>
+<p>For general Windows information on build 15031 visit the <a href="https://blogs.windows.com/windowsexperience/2017/02/08/announcing-windows-10-insider-preview-build-15031-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-23">Fixed</h3>
+<ul>
+<li>Fixed a bug where time(2) would sporadically misbehave.</li>
+<li>Fixed and issue where *SIGPROCMASK syscalls could corrupt signal mask.</li>
+<li>Now return full command line length in WSL process creation notification. [GH 1632]</li>
+<li>WSL now reports thread exit through ptrace for GDB hangs. [GH 1196]</li>
+<li>Fixed bug where ptys would hang after heavy tmux IO. [GH 1358]</li>
+<li>Fixed timeout validation in many system calls (futex, semtimedop, ppoll, sigtimedwait, itimer, timer_create)</li>
+<li>Added eventfd EFD_SEMAPHORE support [GH 452]</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-23">LTP Results:</h3>
+<p>Number of Passing Test: 737<br>
+Number of non-Passing (failing, skipped, etc…): 255 <br></p>
+<br>
+<h2 id="build-15025">Build 15025</h2>
+<p>For general Windows information on build 15025 visit the <a href="https://blogs.windows.com/windowsexperience/2017/02/01/announcing-windows-10-insider-preview-build-15025-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-24">Fixed</h3>
+<ul>
+<li>Fix for bug that broke grep 2.27 [GH 1578]</li>
+<li>Implemented EFD_SEMAPHORE flag for eventfd2 syscall [GH 452]</li>
+<li>Implemented /proc/[pid]/net/ipv6_route [GH 1608]</li>
+<li>Signal driven IO support for unix stream sockets [GH 393, 68]</li>
+<li>Support F_GETPIPE_SZ and F_SETPIPE_SZ [GH 1012]</li>
+<li>Implement recvmmsg() syscall [GH 1531]</li>
+<li>Fixed bug where epoll_wait() wasn't waiting [GH 1609]</li>
+<li>Implement /proc/version_signature</li>
+<li>Tee syscall now returns failure if both file descriptors refer to the same pipe</li>
+<li>Implemented correct behavior for SO_PEERCRED for Unix sockets</li>
+<li>Fixed tkill syscall invalid parameter handling</li>
+<li>Changes to increase the performance of drvfs</li>
+<li>Minor fix for Ruby IO blocking</li>
+<li>Fixed recvmsg() returning EINVAL for the MSG_DONTWAIT flag for inet sockets [GH 1296]</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-24">LTP Results:</h3>
+<p>Number of Passing Test: 732<br>
+Number of non-Passing (failing, skipped, etc…): 255 <br></p>
+<br>
+<h2 id="build-15019">Build 15019</h2>
+<p>For general Windows information on build 15019 visit the <a href="https://blogs.windows.com/windowsexperience/2017/01/27/announcing-windows-10-insider-preview-build-15019-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-25">Fixed</h3>
+<ul>
+<li>Fixed bug that incorrectly reported CPU usage in procfs for tools like htop (GH 823, 945, 971)</li>
+<li>When calling open() with O_TRUNC on an existing file inotify now generates IN_MODIFY before IN_OPEN</li>
+<li>Fixes to unix socket getsockopt SO_ERROR to enable postgres [GH 61, 1354]</li>
+<li>Implement /proc/sys/net/core/somaxconn for the GO language</li>
+<li>Apt-get package update background task now runs hidden from view</li>
+<li>Clear scope for ipv6 localhost (Spring-Framework(Java) failure).</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-25">LTP Results:</h3>
+<p>Number of Passing Test: 714 <br>
+Number of non-Passing (failing, skipped, etc…): 249 <br></p>
+<br>
+<h2 id="build-15014">Build 15014</h2>
+<p>For general Windows information on build 15014 visit the <a href="https://blogs.windows.com/windowsexperience/2017/01/19/announcing-windows-10-insider-preview-build-15014-for-pc-and-mobile-hello-windows-insiders-today-we-are-excited-to-be-releasing-windows-10-insider-preview-build-15014-for-pc-and-mobile" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-26">Fixed</h3>
+<ul>
+<li>Ctrl+C now works as intended</li>
+<li>htop and ps auxw now show correct resource utilization (GH #516)</li>
+<li>Basic translation of NT exceptions to signals. (GH #513)</li>
+<li>fallocate now fails with ENOSPC  when running out of space instead of EINVAL (GH #1571)</li>
+<li>Added /proc/sys/kernel/sem.</li>
+<li>Implemented semop and semtimedop system calls</li>
+<li>Fixed nslookup errors with IP_RECVTOS &amp; IPV6_RECVTCLASS socket option (GH 69)</li>
+<li>Support for socket options IP_RECVTTL and IPV6_RECVHOPLIMIT</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-26">LTP Results:</h3>
+<p>Number of Passing Test: 709 <br>
+Number of non-Passing (failing, skipped, etc…): 255 <br></p>
+<h3 id="syscall-summary">Syscall Summary</h3>
+<p>Total Syscalls: 384 <br>
+Total Implemented: 235 <br>
+Total Stubbed: 22 <br>
+Total Unimplemented: 127 <br></p>
+<br>
+<h2 id="build-15007">Build 15007</h2>
+<p>For general Windows information on build 15007 visit the <a href="https://blogs.windows.com/windowsexperience/2017/01/12/announcing-windows-10-insider-preview-build-15007-pc-mobile" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="known-issue">Known Issue</h3>
+<ul>
+<li><p>There is a known bug where the console does not recognize some Ctrl + <code>&lt;key&gt;</code> input.  This includes the ctrl-c command which will act as a normal 'c' keypress.</p>
+<ul>
+<li>Workaround: Map an alternate key to Ctrl+C. For example, to map Ctrl+K to Ctrl+C do:
+<code>stty intr \^k</code>.  This mapping is per terminal and will have to be done <em>every</em> time bash is launched. Users can explore the option to include this in their <code>.bashrc</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="fixed-27">Fixed</h3>
+<ul>
+<li>Corrected the issue where running WSL would consume 100% of a CPU core</li>
+<li>Socket option IP_PKTINFO, IPV6_RECVPKTINFO now supported. (GH #851, 987)</li>
+<li>Truncate network interface physical address to 16 bytes in lxcore (GH #1452, 1414, 1343, 468, 308)</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-27">LTP Results:</h3>
+<p>Number of Passing Test: 709 <br>
+Number of non-Passing (failing, skipped, etc…): 255 <br></p>
+<br>
+<h2 id="build-15002">Build 15002</h2>
+<p>For general Windows information on build 15002 visit the <a href="https://blogs.windows.com/windowsexperience/2017/01/09/announcing-windows-10-insider-preview-build-15002-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="known-issue-1">Known Issue</h3>
+<p>Two known issues:</p>
+<ul>
+<li><p>There is a known bug where the console does not recognize some Ctrl + <code>&lt;key&gt;</code> input.  This includes the ctrl-c command which will act as a normal 'c' keypress.</p>
+<ul>
+<li>Workaround: Map an alternate key to Ctrl+C. For example, to map Ctrl+K to Ctrl+C do:
+<code>stty intr \^k</code>.  This mapping is per terminal and will have to be done <em>every</em> time bash is launched. Users can explore the option to include this in their <code>.bashrc</code></li>
+</ul>
+</li>
+<li><p>While WSL is running a system thread will consume 100% of a CPU core.  The root cause has been addressed and fixed internally.</p>
+</li>
+</ul>
+<h3 id="fixed-28">Fixed</h3>
+<ul>
+<li>All bash sessions must now be created at the same permission level.  Attempting to start a session at a different level will be blocked.  This means admin and non-admin consoles cannot run at the same time. (GH #626)
+<br></li>
+<li>Implemented the following NETLINK_ROUTE messages (requires Windows admin)
+<ul>
+<li>RTM_NEWADDR (supports <code>ip addr add</code>)</li>
+<li>RTM_NEWROUTE (supports <code>ip route add</code>)</li>
+<li>RTM_DELADDR (supports <code>ip addr del</code>)</li>
+<li>RTM_DELROUTE (supports <code>ip route del</code>)</li>
+</ul>
+</li>
+<li>Scheduled task checking for packages to update will no longer run on a metered connection (GH #1371)</li>
+<li>Fixed error where piping gets stuck i.e. bash -c "ls -alR /" | bash -c "cat" (GH #1214)</li>
+<li>Implemented TCP_KEEPCNT socket option (GH #843)</li>
+<li>Implemented IP_MTU_DISCOVER INET socket option (GH #720, 717, 170, 69)</li>
+<li>Removed legacy functionality to run NT binaries from init with NT path lookup. (GH #1325)</li>
+<li>Fix mode of /dev/kmsg to allow group / other read access (0644) (GH #1321)</li>
+<li>Implemented /proc/sys/kernel/random/uuid  (GH #1092)</li>
+<li>Corrected error where process start time was showing as year 2432 (GH #974)</li>
+<li>Switched default TERM environment variable to xterm-256color (GH #1446)</li>
+<li>Modified the way that process commit is calculated during process fork. (GH #1286)</li>
+<li>Implemented /proc/sys/vm/overcommit_memory. (GH #1286)</li>
+<li>Implemented /proc/net/route file (GH #69)</li>
+<li>Fixed error where shortcut name was incorrectly localized (GH #696)</li>
+<li>Fixed elf parsing logic that is incorrectly validating the program headers must be less than (or equal to) PATH_MAX. (GH #1048)</li>
+<li>Implemented statfs callback for procfs, sysfs, cgroupfs, and binfmtfs (GH #1378)</li>
+<li>Fixed AptPackageIndexUpdate windows that won't close (GH #1184, also discussed in GH #1193)</li>
+<li>Added ASLR personality  ADDR_NO_RANDOMIZE support. (GH #1148, 1128)</li>
+<li>Improved PTRACE_GETSIGINFO, SIGSEGV, for proper gdb stack traces during AV (GH #875)</li>
+<li>Elf parsing no longer fails for patchelf binaries. (GH #471)</li>
+<li>VPN DNS propagated to /etc/resolv.conf (GH #416, 1350)</li>
+<li>Improvements to TCP close for more reliable data transfer. (GH #610, 616, 1025, 1335)</li>
+<li>Now return correct error code when too many files are opened (EMFILE). (GH #1126, 2090)</li>
+<li>Windows Audit log now reports the image name in process create audit.</li>
+<li>Now gracefully fail when launching bash.exe from within a bash window</li>
+<li>Added error message when interop is unable to access a working directory under LxFs (i.e. notepad.exe .bashrc)</li>
+<li>Fixed issue where Windows path was truncated in WSL</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-28">LTP Results:</h3>
+<p>Number of Passing Test: 690 <br>
+Number of non-Passing (failing, skipped, etc…): 274 <br></p>
+<br>
+<h3 id="syscall-support-1">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>shmctl</code><br>
+<code>shmget</code><br>
+<code>shmdt</code><br>
+<code>shmat</code><br>
+<br></p>
+<h2 id="build-14986">Build 14986</h2>
+<p>For general Windows information on build 14986 visit the <a href="https://blogs.windows.com/windowsexperience/2016/12/07/announcing-windows-10-insider-preview-build-14986-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-29">Fixed</h3>
+<ul>
+<li>Fixed bugchecks with Netlink and Pty IOCTLs</li>
+<li>Kernel version now reports 4.4.0-43 for consistency with Xenial</li>
+<li>Bash.exe now launches when input directed to 'nul:' (GH #1259)</li>
+<li>Thread IDs now reported correctly in procfs (GH #967)</li>
+<li>IN_UNMOUNT | IN_Q_OVERFLOW | IN_IGNORED | IN_ISDIR flags now supported in inotify_add_watch() (GH #1280)</li>
+<li>Implement timer_create and related system calls.  This enables GHC support (GH #307)</li>
+<li>Fixed issue where ping returned a time of 0.000ms (GH #1296)</li>
+<li>Return correct error code when too many files are opened.</li>
+<li>Fixed issue in WSL where Netlink request for network interface data would fail with EINVAL if the interface's hardware address is 32-bytes (such as the Teredo interface)
+<ul>
+<li>Note that the Linux "ip" utility contains a bug where it will crash if WSL reports a 32-byte hardware address. This is a bug in "ip", not WSL. The "ip" utility hard-codes the length of the string buffer used to print the hardware address, and that buffer is too small to print a 32-byte hardware address.</li>
+</ul>
+</li>
+<li>Additional fixes and improvements</li>
+</ul>
+<h3 id="ltp-results-29">LTP Results:</h3>
+<p>Number of Passing Test: 669 <br>
+Number of non-Passing (failing, skipped, etc…): 258 <br></p>
+<br>
+<h3 id="syscall-support-2">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>timer_create</code><br>
+<code>timer_delete</code><br>
+<code>timer_gettime</code><br>
+<code>timer_settime</code><br>
+<br></p>
+<h2 id="build-14971">Build 14971</h2>
+<p>For general Windows information on build 14971 visit the <a href="https://blogs.windows.com/windowsexperience/2016/11/17/announcing-windows-10-insider-preview-build-14971-for-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-30">Fixed</h3>
+<ul>
+<li>Due to circumstances beyond our control there are no updates in this build for the Windows Subsystem for Linux.  Regularly scheduled updates will resume on the next release.</li>
+</ul>
+<h3 id="ltp-results-30">LTP Results:</h3>
+<p>Unchanged from 14965 <br>
+Number of Passing Test: 664 <br>
+Number of non-Passing (failing, skipped, etc…): 263 <br></p>
+<br>
+<h2 id="build-14965">Build 14965</h2>
+<p>For general Windows information on build 14965 visit the <a href="https://blogs.windows.com/windowsexperience/2016/11/09/announcing-windows-10-insider-preview-build-14965-for-mobile-and-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-31">Fixed</h3>
+<ul>
+<li><p>Support for Netlink sockets NETLINK_ROUTE protocol's RTM_GETLINK and RTM_GETADDR (GH #468)</p>
+<ul>
+<li>Enables ifconfig and ip commands for network enumeration</li>
+</ul>
+</li>
+<li><p>/sbin is now in the user's path by default</p>
+</li>
+<li><p>NT user path now appended to the WSL path by default (i.e. you can now type notepad.exe without adding System32 to the Linux path)</p>
+</li>
+<li><p>Added support for /proc/sys/kernel/cap_last_cap</p>
+</li>
+<li><p>NT Binaries can now be launched from WSL when the current working directory contains non-ansi characters (GH #1254)</p>
+</li>
+<li><p>Allow shutdown on disconnected unix stream socket.</p>
+</li>
+<li><p>Added support for PR_GET_PDEATHSIG.</p>
+</li>
+<li><p>Added support for CLONE_PARENT</p>
+</li>
+<li><p>Fixed error where piping gets stuck i.e. bash -c "ls -alR /" | bash -c "cat" (GH #1214)</p>
+</li>
+<li><p>Handle requests to connect to the current terminal.</p>
+</li>
+<li><p>Mark <code>/proc/&lt;pid&gt;/oom_score_adj</code> as writable.</p>
+</li>
+<li><p>Add /sys/fs/cgroup folder.</p>
+</li>
+<li><p>sched_setaffinity should return number of affinity bits mask</p>
+</li>
+<li><p>Fix ELF validation logic which incorrectly assumes interpreter paths must be less than 64 characters long. (GH #743)</p>
+</li>
+<li><p>Open file descriptors can keep console window open (GH #1187)</p>
+</li>
+<li><p>Fixed error where rename() failed with trailing slash on target name (GH #1008)</p>
+</li>
+<li><p>Implement /proc/net/dev file</p>
+</li>
+<li><p>Fixed 0.000ms pings due to timer resolution.</p>
+</li>
+<li><p>Implemented /proc/self/environ (GH #730)</p>
+</li>
+<li><p>Additional bugfixes and improvements</p>
+</li>
+</ul>
+<h3 id="ltp-results-31">LTP Results:</h3>
+<p>Number of Passing Test: 664 <br>
+Number of non-Passing (failing, skipped, etc…): 263 <br></p>
+<br>
+<h2 id="build-14959">Build 14959</h2>
+<p>For general Windows information on build 14959 visit the <a href="https://blogs.windows.com/windowsexperience/2016/11/03/announcing-windows-10-insider-preview-build-14959-for-mobile-and-pc/#iI82GufJxMF3POU1.97" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-32">Fixed</h3>
+<ul>
+<li>Improved Pico Process notification for Windows.  Additional information found on the <a href="/en-us/archive/blogs/wsl/wsl-antivirus-and-firewall-compatibility" data-linktype="absolute-path">WSL Blog</a>.</li>
+<li>Improved stability with Windows interoperability</li>
+<li>Fixed error 0x80070057 when launching bash.exe when Enterprise Data Protection (EDP) is enabled</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<h3 id="ltp-results-32">LTP Results:</h3>
+<p>Number of Passing Test: 665 <br>
+Number of non-Passing (failing, skipped, etc…): 263 <br></p>
+<br>
+<h2 id="build-14955">Build 14955</h2>
+<p>For general Windows information on build 14955 visit the <a href="https://blogs.windows.com/windowsexperience/2016/10/25/announcing-windows-10-insider-preview-build-14955-for-mobile-and-pc/#guGXQzKVFrZIDUYR.97" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-33">Fixed</h3>
+<ul>
+<li>Due to circumstances beyond our control there are no updates in this build for the Windows Subsystem for Linux.  Regularly scheduled updates will resume on the next release.</li>
+</ul>
+<h3 id="ltp-results-33">LTP Results:</h3>
+<p>Number of Passing Test: 665 <br>
+Number of non-Passing (failing, skipped, etc…): 263 <br></p>
+<br>
+<h2 id="build-14951">Build 14951</h2>
+<p>For general Windows information on build 14951 visit the <a href="https://blogs.windows.com/windowsexperience/2016/10/19/announcing-windows-10-insider-preview-build-14951-for-mobile-and-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="new-feature-windows--ubuntu-interoperability">New Feature: Windows / Ubuntu Interoperability</h3>
+<p>Windows binaries can now be invoked directly from the WSL command line.  This gives users the ability to interact with their Windows environment and system in a way that has not been possible.  As a quick example, it is now possible for users to run the following commands:</p>
+<pre><code class="lang-bash">$ export PATH=$PATH:/mnt/c/Windows/System32
+$ notepad.exe
+$ ipconfig.exe | grep IPv4 | cut -d: -f2
+$ ls -la | findstr.exe foo.txt
+$ cmd.exe /c dir
+</code></pre>
+<p>More information can be found at:</p>
+<ul>
+<li><a href="/en-us/archive/blogs/wsl/windows-and-ubuntu-interoperability" data-linktype="absolute-path">WSL Team Blog for Interop</a><br></li>
+<li><a href="filesystems" data-linktype="relative-path">WSL File Systems Documentation</a><br></li>
+</ul>
+<h3 id="fixed-34">Fixed</h3>
+<ul>
+<li>Ubuntu 16.04 (Xenial) is now installed for all new WSL instances.  Users with existing 14.04 (Trusty) instances will not be automatically upgraded.</li>
+<li>Locale set during install is now displayed</li>
+<li>Terminal improvements including bug where redirecting a WSL process to a file does not always work</li>
+<li>Console lifetime should be tied to bash.exe lifetime</li>
+<li>Console window size should use visible size, not buffer size</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<h3 id="ltp-results-34">LTP Results:</h3>
+<p>Number of Passing Test: 665 <br>
+Number of non-Passing (failing, skipped, etc…): 263 <br></p>
+<br>
+<h2 id="build-14946">Build 14946</h2>
+<p>For general Windows information on build 14946 visit the <a href="https://blogs.windows.com/windowsexperience/2016/10/13/announcing-windows-10-insider-preview-build-14946-for-pc-and-mobile/#xj8GdVooEqo4H7H7.97" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-35">Fixed</h3>
+<ul>
+<li><p>Fixed an issue that prevented creating WSL user accounts for users with NT usernames that contain spaces or quotes.</p>
+</li>
+<li><p>Change VolFs and DrvFs to return 0 for directory's link count in stat</p>
+</li>
+<li><p>Support IPV6_MULTICAST_HOPS socket option.</p>
+</li>
+<li><p>Limit to a single console I/O loop per tty. Example: the following command is possible:</p>
+<ul>
+<li>bash -c "echo data" | bash -c "ssh user@example.com 'cat &gt; foo.txt'"</li>
+</ul>
+</li>
+<li><p>replace spaces with tabs in /proc/cpuinfo (GH #1115)</p>
+</li>
+<li><p>DrvFs now appears in mountinfo with a name that matches mounted Windows volume</p>
+</li>
+<li><p>/home and /root now appear in mountinfo with correct names</p>
+</li>
+<li><p>Additional bugfixes and improvements</p>
+</li>
+</ul>
+<h3 id="ltp-results-35">LTP Results:</h3>
+<p>Number of Passing Test: 665 <br>
+Number of non-Passing (failing, skipped, etc…): 263 <br></p>
+<br>
+<h2 id="build-14942">Build 14942</h2>
+<p>For general Windows information on build 14942 visit the <a href="https://aka.ms/onefourninefourtwoooooo" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-36">Fixed</h3>
+<ul>
+<li>A number of bugchecks addressed, including the "ATTEMPTED EXECUTE OF NOEXECUTE MEMORY" networking crash which was blocking SSH</li>
+<li>inotify support for notifications generated from Windows applications on DrvFs is now in</li>
+<li>Implement TCP_KEEPIDLE and TCP_KEEPINTVL for mongod. (GH #695)</li>
+<li>Implement the pivot_root system call</li>
+<li>Implement socket option for SO_DONTROUTE</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<h3 id="ltp-results-36">LTP Results:</h3>
+<p>Number of Passing Test: 665 <br>
+Number of non-Passing (failing, skipped, etc…): 263 <br></p>
+<h3 id="syscall-support-3">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>pivot_root</code><br>
+<br></p>
+<h2 id="build-14936">Build 14936</h2>
+<p>For general Windows information on build 14936 visit the <a href="https://blogs.windows.com/windowsexperience/2016/09/28/announcing-windows-10-insider-preview-build-14936-for-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<p>Note: WSL will install Ubuntu version 16.04 (Xenial) instead of Ubuntu 14.04 (Trusty) in an upcoming release.  This change will apply to Insiders installing new instances (lxrun.exe /install or first run of bash.exe).  Existing instances with Trusty will not be upgraded automatically. Users can upgrade their Trusty image to Xenial using the do-release-upgrade command.</p>
+<h3 id="known-issue-2">Known Issue</h3>
+<p>WSL is experiencing an issue with some socket implementations.  The bugcheck manifests itself as a crash with the error "ATTEMPTED EXECUTE OF NOEXECUTE MEMORY".  The most common manifestation of this issue is a crash when using ssh.  The root cause is fixed on internal builds and will be pushed to Insiders at the earliest opportunity.</p>
+<h3 id="fixed-37">Fixed</h3>
+<ul>
+<li>Implemented the chroot system call</li>
+<li>Improvements in inotify <del>including support for notifications generated from Windows applications on DrvFs</del>
+<ul>
+<li>Correction: Inotify support for changes originating from Windows applications not available at this time.</li>
+</ul>
+</li>
+<li>Socket binding to <code>IPV6::&lt;port n&gt;</code> now supports <code>IPV6_V6ONLY</code>  (GH #68, #157, #393, #460, #674, #740, #982, #996)</li>
+<li>WNOWAIT behavior for waitid systemcall implemented (GH #638)</li>
+<li>Support for IP socket options IP_HDRINCL and IP_TTL</li>
+<li>Zero-length read() should return immediately (GH #975)</li>
+<li>Correctly handle filenames and filename prefixes that don't include a NULL terminator in a .tar file.</li>
+<li>epoll support for /dev/null</li>
+<li>Fix /dev/alarm time source</li>
+<li>Bash -c now able to redirect to a file</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<h3 id="ltp-results-37">LTP Results:</h3>
+<p>Number of Passing Test: 664 <br>
+Number of non-Passing (failing, skipped, etc…): 264 <br></p>
+<h3 id="syscall-support-4">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>chroot</code><br>
+<br></p>
+<h2 id="build-14931">Build 14931</h2>
+<p>For general Windows information on build 14931 visit the <a href="https://blogs.windows.com/windowsexperience/2016/09/21/announcing-windows-10-insider-preview-build-14931-for-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-38">Fixed</h3>
+<ul>
+<li>Due to circumstances beyond our control there are no updates in this build for the Windows Subsystem for Linux.  Regularly scheduled updates will resume in the next release.</li>
+</ul>
+<br>
+<h2 id="build-14926">Build 14926</h2>
+<p>For general Windows information on build 14926 visit the <a href="https://blogs.windows.com/windowsexperience/2016/09/14/announcing-windows-10-insider-preview-build-14926-for-pc-and-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-39">Fixed</h3>
+<ul>
+<li>Ping now works in consoles which do not have administrator privileges</li>
+<li>Ping6 now supported, also without administrator privileges</li>
+<li>Inotify support for files modified through WSL. (GH #216)
+<ul>
+<li>Flags supported:
+<ul>
+<li>inotify_init1: LX_O_CLOEXEC, LX_O_NONBLOCK</li>
+<li>inotify_add_watch events: LX_IN_ACCESS, LX_IN_MODIFY, LX_IN_ATTRIB, LX_IN_CLOSE_WRITE, LX_IN_CLOSE_NOWRITE, LX_IN_OPEN, LX_IN_MOVED_FROM, LX_IN_MOVED_TO, LX_IN_CREATE, LX_IN_DELETE, LX_IN_DELETE_SELF, LX_IN_MOVE_SELF</li>
+<li>inotify_add_watch attributes: LX_IN_DONT_FOLLOW, LX_IN_EXCL_UNLINK, LX_IN_MASK_ADD, LX_IN_ONESHOT, LX_IN_ONLYDIR</li>
+<li>read output: LX_IN_ISDIR, LX_IN_IGNORED</li>
+</ul>
+</li>
+<li>Known issue: Modifying files from Windows applications does not generate any events</li>
+</ul>
+</li>
+<li>Unix socket now supports SCM_CREDENTIALS</li>
+</ul>
+<h3 id="ltp-results-38">LTP Results:</h3>
+<p>Number of Passing Test: 651 <br>
+Number of non-Passing (failing, skipped, etc…): 258 <br></p>
+<br>
+<h2 id="build-14915">Build 14915</h2>
+<p>For general Windows information on build 14915 visit the <a href="https://blogs.windows.com/windowsexperience/2016/08/31/announcing-windows-10-insider-preview-build-14915-for-pc-and-mobile" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-40">Fixed</h3>
+<ul>
+<li>Socketpair for unix datagram sockets (GH #262)</li>
+<li>Unix socket support for SO_REUSEADDR</li>
+<li>UNIX socket support for SO_BROADCAST (GH #568)</li>
+<li>Unix socket support for SOCK_SEQPACKET (GH #758, #546)</li>
+<li>Adding support for unix datagram socket send, recv and shutdown</li>
+<li>Fix bugcheck due to invalid mmap parameter validation for non-fixed addresses. (GH #847)</li>
+<li>Support for suspend / resume of terminal states</li>
+<li>Support for TIOCPKT ioctl to unblock the Screen utility (GH #774)
+<ul>
+<li>Known issue: Function keys not operational</li>
+</ul>
+</li>
+<li>Corrected a race in TimerFd that could cause a freed member 'ReaderReady' to be accessed by LxpTimerFdWorkerRoutine (GH #814)</li>
+<li>Enable restartable system call support for futex, poll, and clock_nanosleep</li>
+<li>Added bind mount support</li>
+<li>unshare for mount namespace support
+<ul>
+<li>Known issue: When creating a new mount namespace with <code>unshare(CLONE_NEWNS)</code> the current working directory will continue to point to the old namespace</li>
+</ul>
+</li>
+<li>Additional improvements and bug fixes</li>
+</ul>
+<br>
+<h2 id="build-14905">Build 14905</h2>
+<p>For general Windows information on build 14905 visit the <a href="https://blogs.windows.com/windowsexperience/2016/08/17/announcing-windows-10-insider-preview-build-14905-for-pc-mobile/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-41">Fixed</h3>
+<ul>
+<li>Restartable system calls are now supported (GH #349, GH #520)</li>
+<li>Symlinks to directories ending in / now operational (GH #650)</li>
+<li>Implemented RNDGETENTCNT ioctl for /dev/random</li>
+<li>Implemented the /proc/[pid]/mounts, /proc/[pid]/mountinfo and /proc/[pid]/mountstats files</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<br>
+<h2 id="build-14901">Build 14901</h2>
+<p>First Insider build for the post Windows 10 Anniversary Update release.</p>
+<p>For general Windows information on build 14901 visit the <a href="https://blogs.windows.com/windowsexperience/2016/08/11/announcing-windows-10-insider-preview-build-14901-for-pc/" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-42">Fixed</h3>
+<ul>
+<li>Fixed trailing slash issue
+<ul>
+<li>Commands such as <code>$ mv a/c/ a/b/</code> now work</li>
+</ul>
+</li>
+<li>Installing now prompts if Ubuntu locale should be set to Windows locale</li>
+<li>Procfs support for ns folder</li>
+<li>Added mount and unmount for tmpfs, procfs and sysfs file systems</li>
+<li>Fix mknod[at] 32-bit ABI signature</li>
+<li>Unix sockets moved to dispatch model</li>
+<li>INET socket recv buffer size set using the setsockopt should be honored</li>
+<li>Implement MSG_CMSG_CLOEXEC unix socket receive message flag</li>
+<li>Linux process stdin/stdout pipe redirection (GH #2)
+<ul>
+<li>Allows for piping of bash -c commands in CMD.  Example:  &gt;dir | bash -c "grep foo"</li>
+</ul>
+</li>
+<li>Bash can now be installed on systems with multiple pagefiles (GH #538, #358)</li>
+<li>Default INET Socket buffer size should match that of default Ubuntu setup</li>
+<li>Align xattr syscalls to listxattr</li>
+<li>Only return interfaces with a valid IPv4 address from SIOCGIFCONF</li>
+<li>Fix signal default action when injected by ptrace</li>
+<li>implement /proc/sys/vm/min_free_kbytes</li>
+<li>Use machine context register values when restoring context in sigreturn
+<ul>
+<li>This resolves the issue where java and javac were hanging for some users</li>
+</ul>
+</li>
+<li>Implement /proc/sys/kernel/hostname</li>
+</ul>
+<h3 id="syscall-support-5">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>waitid</code><br>
+<code>epoll_pwait</code><br></p>
+<br>
+<h2 id="build-14388-to-windows-10-anniversary-update">Build 14388 to Windows 10 Anniversary Update</h2>
+<p>For general Windows information on build 14388 visit the <a href="https://aka.ms/14388wip" data-linktype="external">Windows Blog</a>. <br></p>
+<h3 id="fixed-43">Fixed</h3>
+<ul>
+<li>Fixes to prepare for the Windows 10 Anniversary Update on 8/2
+<ul>
+<li>More information about WSL in the Anniversary Update can be found on our <a href="/en-us/archive/blogs/wsl/" data-linktype="absolute-path">blog</a></li>
+</ul>
+</li>
+</ul>
+<br>
+<h2 id="build-14376">Build 14376</h2>
+<p>For general Windows information on build 14376 visit the <a href="https://blogs.windows.com/windowsexperience/2016/06/28/announcing-windows-10-insider-preview-build-14376-for-pc-and-mobile/" data-linktype="external">Windows Blog</a>. <br></p>
+<h3 id="fixed-44">Fixed</h3>
+<ul>
+<li>Removed some instances where apt-get hangs (GH #493)</li>
+<li>Fixed an issue where empty mounts were not handled correctly</li>
+<li>Fixed an issue where ramdisks were not mounted correctly</li>
+<li>Change unix socket accept to support flags (partial GH #451)</li>
+<li>Fixed common network related bluescreen</li>
+<li>Fixed bluescreen when accessing /proc/[pid]/task (GH #523)</li>
+<li>Fixed high CPU utilization for some pty scenarios (GH #488, #504)</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<br>
+<h2 id="build-14371">Build 14371</h2>
+<p>For general Windows information on build 14371 visit the <a href="https://blogs.windows.com/windowsexperience/2016/06/22/announcing-windows-10-insider-preview-build-14371-for-pc/" data-linktype="external">Windows Blog</a>. <br></p>
+<h3 id="fixed-45">Fixed</h3>
+<ul>
+<li>Corrected timing race with SIGCHLD and wait() when using ptrace</li>
+<li>Corrected some behavior when paths have a trailing /  (GH #432)</li>
+<li>Fixed issue with rename/unlink failing due to open handles to children</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<br>
+<h2 id="build-14366">Build 14366</h2>
+<p>For general Windows information on build 14366 visit the <a href="https://blogs.windows.com/windowsexperience/2016/06/14/announcing-windows-10-insider-preview-build-14366-mobile-build-14364/" data-linktype="external">Windows Blog</a>. <br></p>
+<h3 id="fixed-46">Fixed</h3>
+<ul>
+<li>Fix in file creation through symlinks</li>
+<li>Added listxattr for Python (GH 385)</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<h3 id="syscall-support-6">Syscall Support</h3>
+<ul>
+<li>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</li>
+</ul>
+<p><code>listxattr</code><br>
+<br></p>
+<h2 id="build-14361">Build 14361</h2>
+<p>For general Windows information on build 14361 visit the <a href="https://aka.ms/wip14361" data-linktype="external">Windows Blog</a>. <br></p>
+<h3 id="fixed-47">Fixed</h3>
+<ul>
+<li>DrvFs is now case sensitive when running in Bash on Ubuntu on Windows.
+<ul>
+<li>Users may case.txt and CASE.TXT on their /mnt/c drives</li>
+<li>Case sensitivity is only supported within Bash on Ubuntu on Windows. When outside of Bash NTFS will report the files correctly, but unexpected behavior may occur interacting with the files from Windows.</li>
+<li>The root of each volume (i.e. /mnt/c) is not case sensitive</li>
+<li>More information on handling these files in Windows can be found <a href="case-sensitivity" data-linktype="relative-path">here</a>.</li>
+</ul>
+</li>
+<li>Greatly enhanced pty / tty support.  Applications like TMUX now supported (GH #40)</li>
+<li>Fixed install issue where user accounts not always created</li>
+<li>Optimized command line arg structure allowing for extremely long argument list. (GH #153)</li>
+<li>Now able to delete and chmod read_only files from DrvFs</li>
+<li>Fixed some instances where the terminal hangs on disconnect (GH #43)</li>
+<li>chmod and chown now work on tty devices</li>
+<li>Allow connection to 0.0.0.0 and :: as localhost (GH #388)</li>
+<li>Sendmsg/recvmsg now handle an IO vector length of &gt;1 (partial GH #376)</li>
+<li>Users can now opt-out of auto-generated hosts file (GH #398)</li>
+<li>Automatically match Linux locale to the NT locale during install (GH #11)</li>
+<li>Added the /proc/sys/vm/swappiness file (GH #306)</li>
+<li>strace now exits correctly</li>
+<li>Allow pipes to be reopened through /proc/self/fd (GH #222)</li>
+<li>Hide directories under %LOCALAPPDATA%\lxss from DrvFs (GH #270)</li>
+<li>Better handling of bash.exe ~.  Commands like "bash ~ -c ls" now supported (GH #467)</li>
+<li>Sockets now notify epoll read available during shutdown (GH #271)</li>
+<li>lxrun /uninstall does a better job of deleting the files and folders</li>
+<li>Corrected ps -f (GH #246)</li>
+<li>Improved support for x11 apps such as xEmacs (GH #481)</li>
+<li>Updated initial thread stack size to match default Ubuntu setting and reporting the size correctly to the get_rlimit syscall (GH #172, #258)</li>
+<li>Improved reporting of pico process image names (e.g., for auditing)</li>
+<li>Implemented /proc/mountinfo for df command</li>
+<li>Fixed symlink error code for child name . and ..</li>
+<li>Additional improvements bugfixes and improvements</li>
+</ul>
+<h3 id="syscall-support-7">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>GETTIMER</code><br>
+<code>MKNODAT</code><br>
+<code>RENAMEAT</code><br>
+<code>SENDFILE</code><br>
+<code>SENDFILE64</code><br>
+<code>SYNC_FILE_RANGE</code><br>
+<br></p>
+<h2 id="build-14352">Build 14352</h2>
+<p>For general Windows information on build 14352 visit the <a href="https://aka.ms/wip14352" data-linktype="external">Windows Blog</a>.<br></p>
+<h3 id="fixed-48">Fixed</h3>
+<ul>
+<li>Fixed issue where large files were not downloaded / created correctly.  This should unblock npm and other scenarios (GH #3, GH #313)</li>
+<li>Removed some instances where sockets hang</li>
+<li>Corrected some ptrace errors</li>
+<li>Fixed issue with WSL allowing filenames longer than 255 characters</li>
+<li>Improved support for non-English characters</li>
+<li>Add current Windows timezone data and set as default</li>
+<li>Unique device id's for each mount point (jre fix – GH #49)</li>
+<li>Correct issue with paths containing "." and ".."</li>
+<li>Added Fifo support (GH #71)</li>
+<li>Updated format of resolv.conf to match native Ubuntu format</li>
+<li>Some procfs cleanup</li>
+<li>Enabled ping for Administrator consoles (GH #18)</li>
+</ul>
+<h3 id="syscall-support-8">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>FALLOCATE</code><br>
+<code>EXECVE</code><br>
+<code>LGETXATTR</code><br>
+<code>FGETXATTR</code><br>
+<br></p>
+<h2 id="build-14342">Build 14342</h2>
+<p>For general Windows information on build 14342 the <a href="https://aka.ms/wip14342" data-linktype="external">Windows Blog</a>. <br></p>
+<p>Information on VolFs and DriveFs can be found on the <a href="/en-us/archive/blogs/wsl/" data-linktype="absolute-path">WSL Blog</a>. <br></p>
+<h3 id="fixed-49">Fixed</h3>
+<ul>
+<li>Fixed install issue when the Windows user had Unicode characters in the username</li>
+<li>The apt-get update udev workaround in the FAQ is now provided by default on first run</li>
+<li>Enabled symlinks in DriveFs (<code>/mnt/&lt;drive&gt;</code>) directories</li>
+<li>Symlinks now work between DriveFs and VolFs</li>
+<li>Addressed top level path parsing issue: ls .// will now work as expected</li>
+<li>npm install on DriveFs and the -g options are now working</li>
+<li>Fixed issue preventing PHP server from launching</li>
+<li>Updated default environment values, such as $PATH to closer match native Ubuntu</li>
+<li>Added a weekly maintenance task in Windows to update the apt package cache</li>
+<li>Fixed issue with ELF header validation, WSL now supports all Melkor options</li>
+<li>Zsh shell is functional</li>
+<li>Precompiled Go binaries are now supported</li>
+<li>Prompting on Bash.exe first run is now localized correctly</li>
+<li>/proc/meminfo now returns correct information</li>
+<li>Sockets now supported in VFS</li>
+<li>/dev now mounted as tempfs</li>
+<li>Fifo now supported</li>
+<li>Multi-core systems now showing correctly in /proc/cpuinfo</li>
+<li>Additional improvements and error messages downloading during first run</li>
+<li>Syscall improvements and bugfixes. Supported syscall list below.</li>
+<li>Additional bugfixes and improvements</li>
+</ul>
+<h3 id="known-issues-1">Known Issues</h3>
+<ul>
+<li>Not resolving '..' correctly on DriveFs in some cases</li>
+</ul>
+<h3 id="syscall-support-9">Syscall Support</h3>
+<p>Below are a list of new or enhanced syscalls that have some implementation in WSL. The syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>FCHOWNAT</code><br>
+<code>GETEUID</code><br>
+<code>GETGID</code><br>
+<code>GETRESUID</code><br>
+<code>GETXATTR</code><br>
+<code>PTRACE</code><br>
+<code>SETGID</code><br>
+<code>SETGROUPS</code><br>
+<code>SETHOSTNAME</code><br>
+<code>SETXATTR</code><br>
+<br></p>
+<h2 id="build-14332">Build 14332</h2>
+<p>For general Windows information on build 14332 visit the <a href="https://aka.ms/wip14332" data-linktype="external">Windows Blog</a>. <br></p>
+<h3 id="fixed-50">Fixed</h3>
+<ul>
+<li>Better resolv.conf generation including prioritizing DNS entries</li>
+<li>Issue with moving files and directories between /mnt and non-/mnt drives</li>
+<li>Tar files can now be created with symlinks</li>
+<li>Added default /run/lock directory on instance creation</li>
+<li>Update /dev/null to return proper stat info</li>
+<li>Additional errors when downloading during first run</li>
+<li>Syscall improvements and bugfixes. Supported syscall list below.</li>
+<li>Additional improvements bugfixes and improvements</li>
+</ul>
+<h3 id="syscall-support-10">Syscall Support</h3>
+<p>Below is the new syscall that has some implementation in WSL. The syscall on this list is supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>READLINKAT</code><br>
+<br></p>
+<h2 id="build-14328">Build 14328</h2>
+<p>For general Windows information on build 14332 visit the <a href="https://aka.ms/wip14328" data-linktype="external">Windows Blog</a>. <br></p>
+<h3 id="new-features">New Features</h3>
+<ul>
+<li>Now support Linux users.  Installing Bash on Ubuntu on Windows will prompt for creation of a Linux user.  For more information, visit <a href="https://aka.ms/wslusers" data-linktype="external">https://aka.ms/wslusers</a></li>
+<li>Hostname is now set to the Windows computer name, no more <span class="no-loc" dir="ltr" lang="en-us">@localhost</span></li>
+<li>For more information on build 14328, visit: <a href="https://aka.ms/wip14328" data-linktype="external">https://aka.ms/wip14328</a></li>
+</ul>
+<h3 id="fixed-51">Fixed</h3>
+<ul>
+<li>Symlink improvements for non <code>/mnt/&lt;drive&gt;</code> files
+<ul>
+<li>npm install now works</li>
+<li>jdk / jre now installable using instructions found <a href="https://xubuntugeek.blogspot.com/2012/09/how-to-install-oracle-jdk-7-manually-in.html" data-linktype="external">here</a>.</li>
+<li>known issue: symlinks do not work for Windows mounts.  Functionality will be available in a later build</li>
+</ul>
+</li>
+<li>top and htop now display</li>
+<li>Additional error messages for some install failures</li>
+<li>Syscall improvements and bugfixes.  Supported syscall list below.</li>
+<li>Additional improvements bugfixes and improvements</li>
+</ul>
+<h3 id="syscall-support-11">Syscall Support</h3>
+<p>Below is a list of syscalls that have some implementation in WSL.  Syscalls on this list are supported in at least one scenario, but may not have all parameters supported at this time.</p>
+<p><code>ACCEPT</code><br>
+<code>ACCEPT4</code><br>
+<code>ACCESS</code><br>
+<code>ALARM</code><br>
+<code>ARCH_PRCTL</code><br>
+<code>BIND</code><br>
+<code>BRK</code><br>
+<code>CAPGET</code><br>
+<code>CAPSET</code><br>
+<code>CHDIR</code><br>
+<code>CHMOD</code><br>
+<code>CHOWN</code><br>
+<code>CLOCK_GETRES</code><br>
+<code>CLOCK_GETTIME</code><br>
+<code>CLOCK_NANOSLEEP</code><br>
+<code>CLONE</code><br>
+<code>CLOSE</code><br>
+<code>CONNECT</code><br>
+<code>CREAT</code><br>
+<code>DUP</code><br>
+<code>DUP2</code><br>
+<code>DUP3</code><br>
+<code>EPOLL_CREATE</code><br>
+<code>EPOLL_CREATE1</code><br>
+<code>EPOLL_CTL</code><br>
+<code>EPOLL_WAIT</code><br>
+<code>EVENTFD</code><br>
+<code>EVENTFD2</code><br>
+<code>EXECVE</code><br>
+<code>EXIT</code><br>
+<code>EXIT_GROUP</code><br>
+<code>FACCESSAT</code><br>
+<code>FADVISE64</code><br>
+<code>FCHDIR</code><br>
+<code>FCHMOD</code><br>
+<code>FCHMODAT</code><br>
+<code>FCHOWN</code><br>
+<code>FCHOWNAT</code><br>
+<code>FCNTL64</code><br>
+<code>FDATASYNC</code><br>
+<code>FLOCK</code><br>
+<code>FORK</code><br>
+<code>FSETXATTR</code><br>
+<code>FSTAT64</code><br>
+<code>FSTATAT64</code><br>
+<code>FSTATFS64</code><br>
+<code>FSYNC</code><br>
+<code>FTRUNCATE</code><br>
+<code>FTRUNCATE64</code><br>
+<code>FUTEX</code><br>
+<code>GETCPU</code><br>
+<code>GETCWD</code><br>
+<code>GETDENTS</code><br>
+<code>GETDENTS64</code><br>
+<code>GETEGID</code><br>
+<code>GETEGID16</code><br>
+<code>GETEUID</code><br>
+<code>GETEUID16</code><br>
+<code>GETGID</code><br>
+<code>GETGID16</code><br>
+<code>GETGROUPS</code><br>
+<code>GETPEERNAME</code><br>
+<code>GETPGID</code><br>
+<code>GETPGRP</code><br>
+<code>GETPID</code><br>
+<code>GETPPID</code><br>
+<code>GETPRIORITY</code><br>
+<code>GETRESGID</code><br>
+<code>GETRESGID16</code><br>
+<code>GETRESUID</code><br>
+<code>GETRESUID16</code><br>
+<code>GETRLIMIT</code><br>
+<code>GETRUSAGE</code><br>
+<code>GETSID</code><br>
+<code>GETSOCKNAME</code><br>
+<code>GETSOCKOPT</code><br>
+<code>GETTID</code><br>
+<code>GETTIMEOFDAY</code><br>
+<code>GETUID</code><br>
+<code>GETUID16</code><br>
+<code>GETXATTR</code><br>
+<code>GET_ROBUST_LIST</code><br>
+<code>GET_THREAD_AREA</code><br>
+<code>INOTIFY_ADD_WATCH</code><br>
+<code>INOTIFY_INIT</code><br>
+<code>INOTIFY_RM_WATCH</code><br>
+<code>IOCTL</code><br>
+<code>IOPRIO_GET</code><br>
+<code>IOPRIO_SET</code><br>
+<code>KEYCTL</code><br>
+<code>KILL</code><br>
+<code>LCHOWN</code><br>
+<code>LINK</code><br>
+<code>LINKAT</code><br>
+<code>LISTEN</code><br>
+<code>LLSEEK</code><br>
+<code>LSEEK</code><br>
+<code>LSTAT64</code><br>
+<code>MADVISE</code><br>
+<code>MKDIR</code><br>
+<code>MKDIRAT</code><br>
+<code>MKNOD</code><br>
+<code>MLOCK</code><br>
+<code>MMAP</code><br>
+<code>MMAP2</code><br>
+<code>MOUNT</code><br>
+<code>MPROTECT</code><br>
+<code>MREMAP</code><br>
+<code>MSYNC</code><br>
+<code>MUNLOCK</code><br>
+<code>MUNMAP</code><br>
+<code>NANOSLEEP</code><br>
+<code>NEWUNAME</code><br>
+<code>OPEN</code><br>
+<code>OPENAT</code><br>
+<code>PAUSE</code><br>
+<code>PERF_EVENT_OPEN</code><br>
+<code>PERSONALITY</code><br>
+<code>PIPE</code><br>
+<code>PIPE2</code><br>
+<code>POLL</code><br>
+<code>PPOLL</code><br>
+<code>PRCTL</code><br>
+<code>PREAD64</code><br>
+<code>PROCESS_VM_READV</code><br>
+<code>PROCESS_VM_WRITEV</code><br>
+<code>PSELECT6</code><br>
+<code>PTRACE</code><br>
+<code>PWRITE64</code><br>
+<code>READ</code><br>
+<code>READLINK</code><br>
+<code>READV</code><br>
+<code>REBOOT</code><br>
+<code>RECV</code><br>
+<code>RECVFROM</code><br>
+<code>RECVMSG</code><br>
+<code>RENAME</code><br>
+<code>RMDIR</code><br>
+<code>RT_SIGACTION</code><br>
+<code>RT_SIGPENDING</code><br>
+<code>RT_SIGPROCMASK</code><br>
+<code>RT_SIGRETURN</code><br>
+<code>RT_SIGSUSPEND</code><br>
+<code>RT_SIGTIMEDWAIT</code><br>
+<code>SCHED_GETAFFINITY</code><br>
+<code>SCHED_GETPARAM</code><br>
+<code>SCHED_GETSCHEDULER</code><br>
+<code>SCHED_GET_PRIORITY_MAX</code><br>
+<code>SCHED_GET_PRIORITY_MIN</code><br>
+<code>SCHED_SETAFFINITY</code><br>
+<code>SCHED_SETPARAM</code><br>
+<code>SCHED_SETSCHEDULER</code><br>
+<code>SCHED_YIELD</code><br>
+<code>SELECT</code><br>
+<code>SEND</code><br>
+<code>SENDMMSG</code><br>
+<code>SENDMSG</code><br>
+<code>SENDTO</code><br>
+<code>SETDOMAINNAME</code><br>
+<code>SETGID</code><br>
+<code>SETGROUPS</code><br>
+<code>SETHOSTNAME</code><br>
+<code>SETITIMER</code><br>
+<code>SETPGID</code><br>
+<code>SETPRIORITY</code><br>
+<code>SETREGID</code><br>
+<code>SETRESGID</code><br>
+<code>SETRESUID</code><br>
+<code>SETREUID</code><br>
+<code>SETRLIMIT</code><br>
+<code>SETSID</code><br>
+<code>SETSOCKOPT</code><br>
+<code>SETTIMEOFDAY</code><br>
+<code>SETUID</code><br>
+<code>SETXATTR</code><br>
+<code>SET_ROBUST_LIST</code><br>
+<code>SET_THREAD_AREA</code><br>
+<code>SET_TID_ADDRESS</code><br>
+<code>SHUTDOWN</code><br>
+<code>SIGACTION</code><br>
+<code>SIGALTSTACK</code><br>
+<code>SIGPENDING</code><br>
+<code>SIGPROCMASK</code><br>
+<code>SIGRETURN</code><br>
+<code>SIGSUSPEND</code><br>
+<code>SOCKET</code><br>
+<code>SOCKETCALL</code><br>
+<code>SOCKETPAIR</code><br>
+<code>SPLICE</code><br>
+<code>STAT64</code><br>
+<code>STATFS64</code><br>
+<code>SYMLINK</code><br>
+<code>SYMLINKAT</code><br>
+<code>SYNC</code><br>
+<code>SYSINFO</code><br>
+<code>TEE</code><br>
+<code>TGKILL</code><br>
+<code>TIME</code><br>
+<code>TIMERFD_CREATE</code><br>
+<code>TIMERFD_GETTIME</code><br>
+<code>TIMERFD_SETTIME</code><br>
+<code>TIMES</code><br>
+<code>TKILL</code><br>
+<code>TRUNCATE</code><br>
+<code>TRUNCATE64</code><br>
+<code>UMASK</code><br>
+<code>UMOUNT</code><br>
+<code>UMOUNT2</code><br>
+<code>UNLINK</code><br>
+<code>UNLINKAT</code><br>
+<code>UNSHARE</code><br>
+<code>UTIME</code><br>
+<code>UTIMENSAT</code><br>
+<code>UTIMES</code><br>
+<code>VFORK</code><br>
+<code>WAIT4</code><br>
+<code>WAITPID</code><br>
+<code>WRITE</code><br>
+<code>WRITEV</code><br></p>
+</div>
+					
+		<div
+			id="ms--inline-notifications"
+			class="margin-block-xs"
+			data-bi-name="inline-notification"
+		></div>
+	 
+		<div
+			id="assertive-live-region"
+			role="alert"
+			aria-live="assertive"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+		<div
+			id="polite-live-region"
+			role="status"
+			aria-live="polite"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+	
+					
+			
+		<!-- feedback section -->
+		<section
+			class="feedback-section position-relative margin-top-lg border border-radius padding-xxs display-none-print"
+			data-bi-name="open-source-feedback-section"
+			data-open-source-feedback-section
+			hidden
+		>
+			<div class="display-flex flex-direction-column flex-direction-row-tablet">
+				<div
+					class="width-450-tablet padding-inline-xs padding-inline-xs-tablet padding-top-xs padding-bottom-sm padding-top-xs-tablet background-color-body-medium"
+				>
+					<div class="display-flex flex-direction-column">
+						<div class="padding-bottom-xxs">
+							<span class="icon margin-right-xxs" aria-hidden="true">
+								<span class="docon docon-brand-github"></span>
+							</span>
+							<span class="font-weight-semibold">
+								Collaborate with us on GitHub
+							</span>
+						</div>
+						<span class="line-height-normal">
+							The source for this content can be found on GitHub, where you can also create and review issues and pull requests. For more information, see <a href="https://learn.microsoft.com/contribute/content/how-to-write-quick-edits">our contributor guide</a>.
+						</span>
+					</div>
+				</div>
+				<div
+					class="display-flex gap-xs width-full-tablet flex-direction-column padding-xs justify-content-space-evenly"
+				>
+					<div class="media">
+						
+					<div class="media-left">
+						<div class="image image-36x36" hidden data-open-source-image-container>
+							<img
+								class="theme-display is-light"
+								src="https://learn.microsoft.com/windows/wsl/media/wsl-icon.svg"
+								aria-hidden="true"
+								data-open-source-image-light
+							/>
+							<img
+								class="theme-display is-dark is-high-contrast"
+								src="https://learn.microsoft.com/windows/wsl/media/wsl-icon.svg"
+								aria-hidden="true"
+								data-open-source-image-dark
+							/>
+						</div>
+					</div>
+			  
+
+						<div class="media-content">
+							<p
+								class="font-size-xl font-weight-semibold margin-bottom-xxs"
+								data-open-source-product-title
+							>
+								Windows Subsystem for Linux
+							</p>
+							<div class="display-flex gap-xs flex-direction-column">
+								<p class="line-height-normal" data-open-source-product-description></p>
+								<div class="display-flex gap-xs flex-direction-column">
+									<a href="#" data-github-link>
+										<span class="icon margin-right-xxs" aria-hidden="true">
+											<span class="docon docon-bug"></span>
+										</span>
+										<span>Open a documentation issue</span>
+									</a>
+									<a
+										href="https://github.com/microsoft/WSL/issues"
+										class="display-block margin-top-auto font-size-md"
+										data-feedback-product-url
+									>
+										<span class="icon margin-right-xxs" aria-hidden="true">
+											<span class="docon docon-feedback"></span>
+										</span>
+										<span>Provide product feedback</span>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- end feedback section -->
+	
+			
+		<!-- feedback section -->
+		<section
+			id="site-user-feedback-footer"
+			class="font-size-sm margin-top-md display-none-print display-none-desktop"
+			data-test-id="site-user-feedback-footer"
+			data-bi-name="site-feedback-section"
+		>
+			<hr class="hr" />
+			<h2 id="ms--feedback" class="title is-3">Feedback</h2>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="buttons">
+					<button
+						class="thumb-rating-button like button button-primary button-sm"
+						data-test-id="footer-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+						<span>Yes</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike button button-primary button-sm"
+						id="standard-rating-no-button"
+						hidden
+						data-test-id="footer-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+						<span>No</span>
+					</button>
+					<details
+						class="popover popover-top"
+						id="mobile-help-popover"
+						data-test-id="footer-feedback-popover"
+					>
+						<summary
+							class="thumb-rating-button dislike button button-primary button-sm"
+							data-test-id="details-footer-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+							<span>No</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading"
+							aria-describedby="popover-description"
+						>
+							<p id="popover-heading" class="font-size-lg margin-bottom-xxs font-weight-semibold">
+								Need help with this topic?
+							</p>
+							<p id="popover-description" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+		<!-- end feedback section -->
+	
+		
+				</div>
+				
+		<div id="ms--additional-resources-mobile" class="display-none-print">
+			<hr class="hr" hidden />
+			<h2 id="ms--additional-resources-mobile-heading" class="title is-3" hidden>
+				Additional resources
+			</h2>
+			
+		<section
+			id="right-rail-recommendations-mobile"
+			class=""
+			data-bi-name="recommendations"
+			hidden
+		></section>
+	 
+		<section
+			id="right-rail-training-mobile"
+			class=""
+			data-bi-name="learning-resource-card"
+			hidden
+		></section>
+	 
+		<section
+			id="right-rail-events-mobile"
+			class=""
+			data-bi-name="events-card"
+			hidden
+		></section>
+	
+		</div>
+	 
+		<div
+			id="article-metadata-footer"
+			data-bi-name="article-metadata-footer"
+			data-test-id="article-metadata-footer"
+			class="page-metadata-container"
+		>
+			<hr class="hr" />
+			<ul class="metadata page-metadata" data-bi-name="page info" lang="en-us" dir="ltr">
+				<li class="visibility-hidden-visual-diff">
+			<span class="badge badge-sm text-wrap-pretty">
+				<span>Last updated on <local-time format="twoDigitNumeric"
+		datetime="2022-06-27T00:00:00.000Z"
+		data-article-date-source="calculated"
+		class="is-invisible"
+	>
+		2022-06-27
+	</local-time></span>
+			</span>
+		</li>
+			</ul>
+		</div>
+	
+			</div>
+		
+				</main>
+				<aside
+					id="layout-body-aside"
+					class="layout-body-aside  "
+					data-bi-name="aside"
+					aria-label="Additional resources"
+			  >
+					
+		<div
+			id="ms--additional-resources"
+			class="right-container padding-sm display-none display-block-desktop height-full"
+			data-bi-name="pageactions"
+		>
+			<div id="affixed-right-container" data-bi-name="right-column">
+				
+		<nav
+			id="side-doc-outline"
+			class="doc-outline border-bottom padding-bottom-xs margin-bottom-xs scrollbar-width-thin"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h3>In this article</h3>
+		</nav>
+	
+				<!-- Feedback -->
+				
+		<section
+			id="ms--site-user-feedback-right-rail"
+			class="font-size-sm display-none-print"
+			data-test-id="site-user-feedback-right-rail"
+			data-bi-name="site-feedback-right-rail"
+		>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="display-flex flex-wrap-nowrap">
+					<button
+						class="thumb-rating-button like inner-focus"
+						data-test-id="right-rail-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						aria-label="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike inner-focus"
+						id="right-rail-no-button"
+						hidden
+						data-test-id="right-rail-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						aria-label="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+					</button>
+					<details class="popover popover-right" id="help-popover" data-test-id="feedback-popover">
+						<summary
+							tabindex="0"
+							class="thumb-rating-button dislike inner-focus"
+							data-test-id="details-right-rail-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							aria-label="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading-right-rail"
+							aria-describedby="popover-description-right-rail"
+						>
+							<p
+								id="popover-heading-right-rail"
+								class="font-size-lg margin-bottom-xxs font-weight-semibold"
+							>
+								Need help with this topic?
+							</p>
+							<p id="popover-description-right-rail" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+	
+			</div>
+		</div>
+	
+			  </aside> <section
+					id="layout-body-flyout"
+					class="layout-body-flyout "
+					data-bi-name="flyout"
+			  >
+					 <div
+	class="height-full border-left background-color-body-medium"
+	id="ask-learn-flyout"
+></div>
+			  </section> <div class="layout-body-footer " data-bi-name="layout-footer">
+		<footer
+			id="footer"
+			data-test-id="footer"
+			data-bi-name="footer"
+			class="footer-layout padding-xs padding-sm-desktop has-default-focus border-top"
+			role="contentinfo"
+		>
+			<div class="display-flex gap-xs flex-wrap-wrap is-full-height padding-right-lg-desktop">
+				
+		<a
+			data-mscc-ic="false"
+			href="#"
+			data-bi-name="select-locale"
+			class="locale-selector-link flex-shrink-0 button button-sm button-clear external-link-indicator"
+			id=""
+			title=""
+			><span class="icon" aria-hidden="true"
+				><span class="docon docon-world"></span></span
+			><span class="local-selector-link-text">en-us</span></a
+		>
+	 <div class="ccpa-privacy-link" data-ccpa-privacy-link hidden>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://aka.ms/yourcaliforniaprivacychoices"
+			data-bi-name="your-privacy-choices"
+			class="button button-sm button-clear flex-shrink-0 external-link-indicator"
+			id=""
+			title=""
+			>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 30 14"
+			xml:space="preserve"
+			height="16"
+			width="43"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path
+				d="M7.4 12.8h6.8l3.1-11.6H7.4C4.2 1.2 1.6 3.8 1.6 7s2.6 5.8 5.8 5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#fff"
+			></path>
+			<path
+				d="M22.6 0H7.4c-3.9 0-7 3.1-7 7s3.1 7 7 7h15.2c3.9 0 7-3.1 7-7s-3.2-7-7-7zm-21 7c0-3.2 2.6-5.8 5.8-5.8h9.9l-3.1 11.6H7.4c-3.2 0-5.8-2.6-5.8-5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#06f"
+			></path>
+			<path
+				d="M24.6 4c.2.2.2.6 0 .8L22.5 7l2.2 2.2c.2.2.2.6 0 .8-.2.2-.6.2-.8 0l-2.2-2.2-2.2 2.2c-.2.2-.6.2-.8 0-.2-.2-.2-.6 0-.8L20.8 7l-2.2-2.2c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0l2.2 2.2L23.8 4c.2-.2.6-.2.8 0z"
+				style="fill:#fff"
+			></path>
+			<path
+				d="M12.7 4.1c.2.2.3.6.1.8L8.6 9.8c-.1.1-.2.2-.3.2-.2.1-.5.1-.7-.1L5.4 7.7c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0L8 8.6l3.8-4.5c.2-.2.6-.2.9 0z"
+				style="fill:#06f"
+			></path>
+		</svg>
+	
+			<span>Your Privacy Choices</span></a
+		>
+	
+	</div>
+				<div class="flex-shrink-0">
+		<div class="dropdown has-caret-up">
+			<button
+				data-test-id="theme-selector-button"
+				class="dropdown-trigger button button-clear button-sm inner-focus theme-dropdown-trigger"
+				aria-controls="{{ themeMenuId }}"
+				aria-haspopup="true"
+				aria-expanded="false"
+				data-bi-name="theme"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-sun"></span></span>
+				<span>Theme</span>
+				<span class="icon expanded-indicator" aria-hidden="true">
+					<span class="docon docon-chevron-down-light"></span>
+				</span>
+			</button>
+			<div class="dropdown-menu" id="{{ themeMenuId }}" role="menu">
+				<ul class="theme-selector padding-xxs" data-test-id="theme-dropdown-menu" role="none">
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="light"
+							tabindex="-1"
+						>
+							<span class="theme-light margin-right-xxs">
+								<span
+									class="theme-selector-icon border display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Light </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="dark"
+							tabindex="-1"
+						>
+							<span class="theme-dark margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Dark </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="high-contrast"
+							tabindex="-1"
+						>
+							<span class="theme-high-contrast margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> High contrast </span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+			</div>
+			<ul class="links" data-bi-name="footerlinks">
+				<li class="manage-cookies-holder" hidden=""></li>
+				<li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/principles-for-ai-generated-content"
+			data-bi-name="aiDisclaimer"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>AI Disclaimer</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/previous-versions/"
+			data-bi-name="archivelink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Previous Versions</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog"
+			data-bi-name="bloglink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Blog</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/contribute"
+			data-bi-name="contributorGuide"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Contribute</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?LinkId=521839"
+			data-bi-name="privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?linkid=2259814"
+			data-bi-name="consumer-health-privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Consumer Health Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/legal/termsofuse"
+			data-bi-name="termsofuse"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Terms of Use</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://www.microsoft.com/legal/intellectualproperty/Trademarks/"
+			data-bi-name="trademarks"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Trademarks</a
+		>
+	
+	</li>
+				<li>&copy; Microsoft 2026</li>
+			</ul>
+		</footer>
+	</footer>
+			</body>
+		</html>

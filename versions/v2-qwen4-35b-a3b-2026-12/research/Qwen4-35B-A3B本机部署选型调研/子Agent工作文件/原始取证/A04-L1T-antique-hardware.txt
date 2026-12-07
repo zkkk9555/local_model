@@ -1,0 +1,137 @@
+RETURN TO LEVEL1TECHS.COM
+Skip to last reply
+Skip to top
+Skip to main content
+Sign Up
+Log In
+Needs Reply
+​
+New
+Unread
+Topics
+More
+CATEGORIES
+Level1Techs
+Communities
+Operating Systems & Open Source
+Dev Zone
+High-Performance Computing
+Level1 Store
+All categories
+TAGS
+helpdesk
+linux
+video-games
+recommendations
+amdgpu
+All tags
+​
+​
+
+ Devember 2026 is here!
+
+Looking for advice on which local LLM model to choose for antique hardware (4GB+6GB Vram)
+Dev Zone
+Thoughts on AI
+linux
+ai
+Dec 6
+1 / 24
+Dec 5
+10h ago
+post by Marie 1 day ago
+Marie
+2
+1d
+
+Hi everyone 
+
+I have two old laptops with Intel 6Gen 8GB DDR4 2400MHz , one has an 4GB Nvidia card and one has a 6GB Nvidia card.
+
+I have never setup a local LLM and my plan is to most likely use Hermes as an agent.(i have not yet compared the different ones yet)
+But i need to install some LLM’s to be able to actually use Hermes or what i might end up with. 
+
+So my question to you at this forum with experience of this is.
+What language model should i install?
+Looking at Huggingface and it is like a windows user looking at distrowatch for the first time in their life… its a ton of them and some. 
+
+I know that my 4GB card will probibly not handle over 4b models and my 6GB card will not handle anything over 7b models.
+
+I also have heard somewhere that some models can be optimized to run smoother or even have bigger models if they can share the CPU and RAM with the GPU. (and this sentence is everything i know about that) 
+
+I have also heard… (darn what i have heard a lot.) LOL  .. that small models can be okay as long they are optimized for the use case, then you dont need a 120b model or bigger.
+
+My usage is:
+
+Sorting documentation, both medical, legal and personal notes i made over the years (mostly in swedish)
+Some basic coding in Bash, Python, and maybe C/C++ and a big maybe powershell if i ever go back on windows. 
+Some imaging if i get a design idea i want to create a picture of my thoughts.. and also to sharpen/enhance old pictures i took in the 90’s i want to digitalise.
+
+So what models do you feel would be a good choice?
+
+Then Hermes or another Agent?
+I know from reading on different forums this choice of Agent makes a big difference both is user friendliness and from a security perspective.
+Hermes is open source and self learning etc.. and there is OpenClaw i only heard the name of… and probibly a ton more of them. 
+
+As i use Debian but started on Mint and then LMDE and then ended up Debian, i know that Debian is more demanding of the user then Linux Mint, Zorin or Ubuntu is.. so i have a feeling this goes for the choice of LLM Agents too. 
+
+So what is your take on what Agent to start with and then later what agent to move on to later?
+As I’m new to this it feels like i would most likely save some frustration, less swearing and perhaps less broken windows in my apartment, if i don’t start in the deep end of the pool.  LOL
+
+If i forgot to mention something that might be relevant or important, just ask me as i have no experience of this. 
+My big.big AI experience in life has been asking the www.duck.ai chat some simple questions when i have failed on searches on duckduckgo.com 
+
+
+
+​
+​
+​
+181
+views
+7
+users
+read
+9 min
+post by PW999 1 day ago
+PW999
+1d
+
+I don’t want to break the bad news to you, but, don’t even try 
+
+I have an Ada 500 with 4GB of VRAM, a 1080 with 8GB of VRAM and an 860M with 32GB of RAM (shared).
+
+On 4GB you can barely fit a model and context, the models are incredibly stupid and make too many errors (and Swedish isn’t going to make it any better). Even basic classification is though.
+
+On 8GB it’s okay-ish, gemma4:e4b-it-q4_K_M or mellum2.1-12b-a2.5b-thinking may get you 50-60tokens per second and the results are, fine, but not trustworthy. For development work you need a lot of context, 8GB of VRAM isn’t going to cut it.
+
+The 860M maxes out at 15 tokens per second, but the 32GB of RAM is neat. But it’s bottlenecked by the lack of dedicated VRAM anyway, so 15 tokens/sec is kind of the max. Plus, going over 16GB of models+context requires some tweaks and workarounds.
+
+What’s probably a bigger problem in your case is that your GPUs are likely not going to have tensor cores, so you can’t run anything on it. Even my 1080 doesn’t have the right tensor cores, making it much slower.
+
+Spillover from VRAM into regular RAM is also a death sentence for performance, your GPU will just be waiting for the CPU layers to finish work. On older hardware, I would not expect more than a couple of tokens per second (if anything at all).
+
+
+
+2 Replies
+​
+​
+​
+post by JWNoctis 1 day ago
+post by Marie 1 day ago
+post by Marie 1 day ago
+post by Blakestr 23 hours ago
+post by Marie 23 hours ago
+post by Blakestr 22 hours ago
+post by PW999 22 hours ago
+post by Marie 22 hours ago
+post by Marie 21 hours ago
+post by jevans 18 hours ago
+post by Marie 18 hours ago
+post by jevans 15 hours ago
+post by jevans 15 hours ago
+post by Marie 15 hours ago
+post by thro 13 hours ago
+post by jxdking 12 hours ago
+post by Marie 11 hours ago
+post by Marie 11 hours ago
+Load more posts below

@@ -1,0 +1,135 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+charlie-nolan
+open-diag-cyberdeck
+Repository navigation
+Code
+Issues
+3
+ (3)
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+Qwen4 on Home mode via llama.cpp: tuning, cross-make evidence, and a 29-case diagnosis A/B
+- #38
+#38
+Merged
+charlie-nolan
+merged 4 commits into
+main
+from
+qwen4-home-llamacpp
+Conversation
+Commits4
+ (4)
+Checks
+Files changed
+Conversation
+charlie-nolan
+commented
+Owner
+
+Requested by Charlie
+
+Why Qwen4
+
+Qwen4-35B-A3B came out on 2026-12-03. It is the same size class as the model Home mode used (35B total, 3B active), runs on the same PC through llama.cpp with its 20B n-gram table left on the SSD, and lets thinking be switched per request. It is a PC model: the deck reaches it through Home mode and keeps its own RKLLM models as the fallback.
+
+Speed after tuning (RTX 3070 8 GB + Ryzen 9 5900X, 16k context)
+
+Model	First run	Tuned	12k prefill	Needle gate
+Qwen4 UD-Q4_K_XL	35.8 tok/s	40.0 tok/s	611 tok/s	3/3
+Qwen4 UD-Q6_K_XL	30.6 tok/s	33.9 tok/s	498 tok/s	3/3
+Qwen4 UD-Q8_K_XL	14.75 tok/s	17.9 tok/s		
+Qwen3.6 35B Q4 (Ollama, previous)	37.2 tok/s	not tuned here		
+
+The hill-climb tune (one flag per run, controls before and after, 12k-token needle gate) settled on MTP draft depth 1, a q8 KV cache and a 640 MiB VRAM margin. Details and flags are in docs/BENCHMARK_QWEN4.md.
+
+Diagnosis A/B: 29 owner-confirmed repairs, 17 makes
+
+Each case is a real owner thread with a confirmed fix. The model gets the car, the codes and the symptoms; the fix is the answer key and the case's own thread is held out. The grade is where the confirmed fix lands in the model's ranked list.
+
+Arm	Fix #1	Top 3	Top 5	Time per case
+Qwen3.6 Q4, Home steps (previous setup)	6	15	20	58 s
+Qwen4 Q4, raw (no DBs, 3 guesses)	8	17	n/a	14 s
+Qwen4 Q6, raw (no DBs, 3 guesses)	9	17	n/a	14 s
+Qwen4 Q4, Home steps	7	18	23	134 s
+Qwen4 Q6, Home steps	9	19	24	168 s
+Qwen4 Q4, one pass	6	16	16	29 s
+Qwen4 Q6, one pass	9	16	16	33 s
+Qwen4 Q4, thinking	8	16	20	118 s
+Qwen4 Q6, thinking	6	19	22	159 s
+Qwen4 Q4, thinking + cross-make evidence	12	21	23	166 s
+Qwen4 Q4, thinking, min_p 0.05	8	19	20	124 s
+Qwen4 Q4, thinking, min_p 0.05 + no stop rule + cross-make	9	19	22	162 s
+
+Qwen4 with the DBs beats the previous setup in every arm on top three.
+The cross-make evidence (what owners of every make confirmed fixed the same code meaning) is the largest single gain: 8 / 16 / 20 to 12 / 21 / 23 for the same thinking pass.
+The "needs more data" stop rule made the one-pass and thinking arms refuse 2-5 cases that other arms solved.
+Q4 and Q6 are within noise of each other; Q4 is about 20% faster. min_p 0.05 showed no gain over the card's 0.
+29 cases and one grader: two or three cases either way is noise. Per-case ranks and judgement calls are in docs/benchmarks/qwen4_ab.json.
+Code
+Home mode can use llama.cpp's llama-server as well as Ollama (home_api, home_llamacpp_url), with the same PC check and deck fallback. On llama.cpp the deep role (Final Diagnosis, /debate, /wildcard, repair guide) thinks first with the model card's sampling; chat stays non-thinking. Ollama remains the default.
+MODELS switch in the top bar (deck, PC Ollama, PC llama.cpp) replaces DECK ONLY.
+app/cross_make.py and /wide in Brainstorm: cross-make evidence, codes matched by meaning, marked as background knowledge; "cross_make": "auto" adds it to lookups when the PC's large context is in use.
+tools/verdict_ab.py, tools/model_ab.py, tools/ab_charts.py: the harness and chart script. kb/tests/test_cross_make.py: 8 tests.
+Tests
+
+python -m pytest: 228 pass, 13 skip (no make DB on the machine). parts_sourcing/tests/test_parts_sourcing.py has one failure that is also on main locally and is not touched here.
+
+🤖 Generated with Claude Code
+
+charlie-nolan and others added 3 commits 
+Home mode on llama.cpp (Qwen4), thinking for deep work, model A/B tools …
+62c210a
+Cross-make evidence (/wide), MODELS switch, tests …
+1cfb9ce
+Qwen4 benchmark write-up, charts, cross-make on by default with the P… …
+65fbf53
+ charlie-nolan self-assigned this 
+Low reasoning effort for the thinking deep role; confirmation on a fr… …
+07d0fe7
+View details
+charlie-nolan merged commit 8a8f889 into main 
+12 checks passed
+Sign up for free to join this conversation on GitHub. Already have an account? Sign in to comment
+Reviewers
+No reviews
+Assignees
+
+charlie-nolan
+
+Labels
+None yet
+Projects
+None yet
+Milestone
+No milestone
+Development
+
+Successfully merging this pull request may close these issues.
+
+1 participant
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

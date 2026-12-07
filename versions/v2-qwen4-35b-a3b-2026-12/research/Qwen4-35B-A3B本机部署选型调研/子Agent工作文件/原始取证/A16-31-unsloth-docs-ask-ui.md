@@ -1,0 +1,20 @@
+# In Unsloth Desktop on Windows, which Qwen4 run settings are user-adjustable? Specifically can the user choose quantization, GPU layers, context, load mode, MTP draft depth, and engram or PLE placement?
+
+**Yes—there is a Windows GUI route**, but the docs describe some settings as automatic rather than user-selectable. Here’s what they document for Qwen4:
+
+| Setting                  | Adjustable in the GUI?                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Quantization**         | **Yes.** Choose a quant when selecting/downloading the Qwen4 GGUF. The guide estimates **21–25 GB total RAM+VRAM for 4-bit** and **17–19 GB for 3-bit**. Your installed RAM and VRAM add up to 40 GB, which is above the stated 4-bit estimate, but that does not guarantee a particular context size or performance.                                                                     |
+| **GPU layers**           | **Not documented as a manual GUI control.** Desktop automatically configures hardware use and RAM offloading. The docs mention GPU-layer flags for command-line runs, not a Qwen4 Desktop layer-count selector.                                                                                                                                                                           |
+| **Context length**       | **Yes.** Context length is editable in the run settings sidebar. Qwen4’s stated native context is up to **1,048,576 tokens**; that is the model’s native limit, not a promise that this much context will fit on your system.                                                                                                                                                             |
+| **Load mode**            | **No Qwen4 GUI selector is documented.** The Qwen4 command-line example uses `--load-mode mmap` and `--lazy-mode on`; the guide does not describe those as GUI choices.                                                                                                                                                                                                                   |
+| **MTP draft depth**      | **Yes.** You can change speculative-decoding settings in **Advanced settings → Speed → Speculative Decoding**. Auto is the recommended starting point; for Qwen4, the guide recommends draft depth **2**. The MTP guide describes depths from **1 to 6** and says the best choice depends on the system. Qwen4’s GGUF includes the draft head, so no separate draft-model file is needed. |
+| **Engram/PLE placement** | **Placement is automatic** in the Qwen4 Desktop route: Unsloth chooses where to keep the engram and says it moves it to SSD to save RAM/VRAM. The guide does show that you can switch the engram table in Unsloth, but it does **not** document a GUI control for choosing its storage placement. `--ple` appears in the command-line instructions, not as a GUI placement setting.       |
+
+So the GUI lets you choose the **quantization**, **context**, and **MTP settings**; hardware allocation and engram placement are handled automatically. See [Qwen4](https://unsloth.ai/docs/models/qwen4.md) and [Run MTP Models](https://unsloth.ai/docs/models/mtp.md).
+
+# Sources:
+
+- [Qwen4 35B-A3B: How to Run Locally](https://unsloth.ai/docs/models/qwen4.md)
+- [How to Run MTP Models: Multi-Token Prediction Guide](https://unsloth.ai/docs/models/mtp.md)
+

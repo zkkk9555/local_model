@@ -1,0 +1,231 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+lifeidle
+qwen4-35b-a3b-benchmarks
+Repository navigation
+Code
+Issues
+1
+ (1)
+Pull requests
+1
+ (1)
+Actions
+Projects
+Security and quality
+Insights
+Benchmark contribution: RTX 4060 Ti 16GB (Ada), Basalt, UD-Q4_K_XL
+ #2
+New issue
+Backlog
+Description
+zefstones
+opened 
+
+Thank you for maintaining this benchmark matrix. I'd like to contribute measured results for a single RTX 4060 Ti 16GB (Ada SM89).
+
+Hardware: Ryzen 7 7800X3D, 32GB DDR5, Samsung 990 Pro NVMe, Windows 11.
+Engine: Basalt 0.5.7, Ada-adapted CUDA 13 build.
+Model: Qwen4-35B-A3B UD-Q4_K_XL v3.
+
+Context	KV cache	Prefill tok/s	Decode tok/s
+8K	INT8	3214	65.7
+32K	K8V4	2791	58.6
+128K	K8V4	2870	52.5
+256K	K8V4	2683	46.9
+512K	K8V4	2381.5	42.9
+
+These measurements use speculative decoding disabled.
+
+With Hybrid MTP at 8K:
+
+Code: 99.6 tok/s (depth 2).
+JSON: 114.3 tok/s (depth 3).
+
+SSD-backed 512K session restoration reduced time to the correct result from 233.89s to 17.54s in one controlled task.
+
+Experimental 1M context with Q4_0 KV achieved approximately 2043–2080 tok/s prefill and 29.3–30.8 tok/s decode, with mixed task reliability.
+
+Full benchmark documentation:
+https://github.com/zefstones/gpu-inference-lab/blob/main/BENCHMARKS.md
+
+Portable engine:
+https://github.com/zefstones/gpu-inference-lab
+
+Model:
+https://huggingface.co/looch/Qwen4-35B-A3B-UD-Q4_K_XL-Ada-v3
+
+These results may also help update the current Blackwell-only statement in the matrix: an Ada-compatible Basalt build is now available.
+
+Feel free to include these measurements in your comparison.
+
+Activity
+lifeidle
+added 18 commits that reference this issue 
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+beddef8
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+2033ca3
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+b3be29e
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+3a29d1a
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+1215257
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+dbb9f2e
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+4bdb1a1
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+ae3570a
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+38a7b4b
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+a086b4e
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+2c60d09
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+ca6d143
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+58a0f7f
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+9815c1e
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+518f9e5
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+5b5062d
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+e0436c1
+
+Merge issue #2: RTX 4060 Ti 16GB Ada Basalt measurements from @zefstones
+
+...
+0767dbb
+lifeidle commented 
+lifeidle
+Owner
+
+Thanks @zefstones — this is valuable and is now merged.
+
+What we included:
+
+Full measurements and caveats in assets/community/rtx4060ti-16gb-basalt/README.md (+ runs.csv), with attribution to you and links to your original docs.
+Matrix rows 36–38 in BENCHMARKS.md / BENCHMARKS.en.md: context-ladder decode/prefill, Hybrid MTP by task class, SSD session restore, experimental 1M context, and teacher-forced BF16 fidelity.
+The 8K 65.7 tok/s and MTP JSON 114.3 tok/s rows in the README hardware lookup and the speed-by-hardware chart (zh/en × light/dark).
+Corrected the stale "Basalt is Blackwell-only" statement: upstream PR #1263 is still sm_120, but a community Ada sm_89 build now exists. We explicitly kept your caveat that 3090/4090 are not validated with that build.
+
+We kept the single-machine / single-document limitations verbatim in spirit: the 512K restore and 1M results are capability demonstrations, not reliability claims, and KLD/top-1 are not "retained intelligence %".
+
+Thanks again for the careful documentation — we also added a commit authored under your GitHub noreply address so the contribution is counted.
+
+👍
+React with 👍
+1
+Reacted by zefstones
+lifeidle
+added 3 commits that reference this issue 
+
+Add RTX 4060 Ti 16GB Ada Basalt measurements (issue #2)
+
+fac04ab
+
+Credit @zefstones with a real authored commit for the RTX 4060 Ti Ada…
+
+...
+8261c68
+
+Document contributor attribution for PR #1 and issue #2
+
+...
+d0052de
+Sign up for free
+ to join this conversation on GitHub. Already have an account? Sign in to comment
+Metadata
+Assignees
+No one assigned
+Labels
+No labels
+Type
+No type
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

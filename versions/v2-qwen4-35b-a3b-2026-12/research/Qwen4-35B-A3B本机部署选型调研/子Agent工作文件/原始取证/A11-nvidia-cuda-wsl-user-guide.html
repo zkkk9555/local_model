@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/">
+<meta content="The guide for using NVIDIA CUDA on Windows Subsystem for Linux." name="description">
+<meta content="[CUDA WSL User Guide, WSL, Microsoft Windows]" name="keywords">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUDA on WSL User Guide — CUDA on WSL 13.5 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css">
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css">
+      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css">
+      <link rel="stylesheet" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" type="text/css">
+      <link rel="stylesheet" href="../_static/omni-style.css" type="text/css">
+      <link rel="stylesheet" href="../_static/api-styles.css" type="text/css">
+    <link rel="shortcut icon" href="../_static/favicon.ico">
+
+
+
+
+
+
+
+
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/mermaid-init.js"></script>
+        <script src="../_static/clipboard.min.js"></script>
+        <script src="../_static/copybutton.js"></script>
+        <script src="../_static/design-tabs.js"></script>
+        <script src="../_static/geoip/geoip.js"></script>
+    <script src="../_static/js/theme.js"></script>
+
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="prev" title="Contents" href="contents.html"> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+            <a href="contents.html">
+            <img src="../_static/Logo_and_CUDA.png" class="logo" alt="Logo">
+          </a>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+        </div>
+<div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Overview</a></li>
+<li class="toctree-l1">
+<a class="reference internal" href="#nvidia-gpu-computing-on-wsl">2. NVIDIA GPU Computing on WSL</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#nvidia-compute-software-support-on-wsl">2.1. NVIDIA Compute Software Support on WSL</a></li>
+</ul>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="#getting-started-with-cuda-on-wsl-2">3. Getting Started with CUDA on WSL</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#step-1-install-nvidia-driver-for-gpu-support">3.1. Step 1: Install NVIDIA Driver for GPU Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-2-install-wsl">3.2. Step 2: Install WSL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-3-set-up-a-linux-development-environment">3.3. Step 3: Set Up a Linux Development Environment</a></li>
+<li class="toctree-l2">
+<a class="reference internal" href="#step-4-install-the-cuda-toolkit">3.4. Step 4: Install the CUDA Toolkit</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#installing-the-cuda-toolkit-packages">3.4.1. Installing the CUDA Toolkit Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#migrating-from-the-wsl-ubuntu-repository">3.4.2. Migrating from the WSL-Ubuntu Repository</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="#wsl-system-requirements-and-limitations">4. WSL System Requirements and Limitations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#known-limitations-for-linux-cuda-applications">4.1. Known Limitations for Linux CUDA Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#features-not-yet-supported">4.2. Features Not Yet Supported</a></li>
+</ul>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="#appendix">5. Appendix</a><ul>
+<li class="toctree-l2">
+<a class="reference internal" href="#troubleshooting">5.1. Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#container-runtime-initialization-errors">5.1.1. Container Runtime Initialization Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checking-wsl-kernel-version">5.1.2. Checking WSL Kernel Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#wsl-virtual-machines-and-containers">5.2. WSL, Virtual Machines, and Containers</a></li>
+</ul>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="#notices">6. Notices</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#notice">6.1. Notice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#opencl">6.2. OpenCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#trademarks">6.3. Trademarks</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="contents.html">CUDA on WSL</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+
+
+  
+
+<li>
+<a href="../index.html" class="icon icon-home"></a> »</li>
+  
+<li>CUDA on WSL User Guide</li>
+
+      <li class="wy-breadcrumbs-aside">
+      </li>
+<li class="wy-breadcrumbs-aside">
+
+
+  <span>v13.5 |</span>
+
+
+
+  <a href="../pdf/CUDA_on_WSL_User_Guide.pdf" class="reference external">PDF</a>
+
+
+
+  <span>|</span>
+
+
+
+  <a href="https://developer.nvidia.com/cuda-toolkit-archive" class="reference external">Archive</a>
+
+
+  <span> </span>
+</li>
+
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rubric-h1 rubric">CUDA on WSL User Guide</p>
+<section id="overview">
+<h1>
+<span class="section-number">1. </span>Overview<a class="headerlink" href="#overview" title="Permalink to this headline"></a>
+</h1>
+<p>The CUDA on WSL User Guide provides a comprehensive overview of how to run NVIDIA CUDA applications on Windows Subsystem for Linux (WSL). It details the setup process, hardware and software requirements, installation steps for the CUDA Toolkit, and known limitations. The guide highlights WSL’s capability to enable native Linux tools and workflows on Windows while leveraging the GPU acceleration provided by NVIDIA drivers. It also offers troubleshooting tips and links to additional resources, making it a key reference for developers using CUDA within a Windows environment.</p>
+</section>
+<section id="nvidia-gpu-computing-on-wsl">
+<span id="gpu-accelerated-computing"></span><h1>
+<span class="section-number">2. </span>NVIDIA GPU Computing on WSL<a class="headerlink" href="#nvidia-gpu-computing-on-wsl" title="Permalink to this headline"></a>
+</h1>
+<p>WSL (Windows Subsystem for Linux) is a Windows feature that enables users to run native Linux applications, containers, and command-line tools directly on Windows. For an overview of WSL, refer to the <a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/">Microsoft WSL documentation</a>.</p>
+<p>CUDA support on WSL requires WSL 2 or later; WSL 1 does not support GPU acceleration. In this guide, <em>WSL</em> refers to WSL 2 and later.</p>
+<p>WSL offers the following benefits:</p>
+<ul class="simple">
+<li><p>Linux applications can run as-is in WSL. WSL runs a Linux kernel in a lightweight virtual machine that provides full compatibility with the mainstream Linux kernel, allowing support for native Linux applications including popular Linux distributions.</p></li>
+<li><p>WSL is tightly integrated with the Microsoft Windows operating system, which allows Linux applications to run alongside and interoperate with Windows applications.</p></li>
+</ul>
+<p>With NVIDIA CUDA support for WSL, developers can use NVIDIA GPU-accelerated computing for data science, machine learning, and inference on Windows through WSL. NVIDIA driver support for WSL includes not only CUDA but also DirectX and DirectML support.</p>
+<figure class="align-center" id="gpu-accelerated-computing-cuda-wsl-stack">
+<a class="reference internal image-reference" href="_images/wsl-launch-upt-0625-rz.png"><img alt="Illustration of the possibilities with NVIDIA CUDA software stack on WSL" src="_images/wsl-launch-upt-0625-rz.png" style="width: 480px;"></a>
+</figure>
+<p>This document describes a workflow for getting started with running CUDA applications or containers in a WSL environment.</p>
+<section id="nvidia-compute-software-support-on-wsl">
+<span id="support-matrix-for-wsl2"></span><h2>
+<span class="section-number">2.1. </span>NVIDIA Compute Software Support on WSL<a class="headerlink" href="#nvidia-compute-software-support-on-wsl" title="Permalink to this headline"></a>
+</h2>
+<p>This table summarizes the compatibility of the NVIDIA software stack with WSL.</p>
+<table class="colwidths-given table-no-stripes docutils align-default">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="row-odd">
+<th class="head"><p>Package</p></th>
+<th class="head"><p>Compatibility</p></th>
+<th class="head"><p>Installation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even">
+<td><p>NVIDIA Windows Driver</p></td>
+<td>
+<p>Use the latest Windows production driver. For the minimum driver version required by this CUDA Toolkit release, refer to the <a class="reference external" href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html">CUDA Toolkit Release Notes</a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> has a limited feature set on WSL.</p>
+</td>
+<td><p>Download Windows drivers from <a class="reference external" href="https://www.nvidia.com/drivers/">https://www.nvidia.com/drivers/</a>.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>Docker support</p></td>
+<td><p>Supported with the latest NVIDIA Container Toolkit, using Docker CLI or Docker Desktop.</p></td>
+<td><p>Refer to the <a class="reference external" href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit Installation Guide</a>.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>CUDA Toolkit and CUDA Developer Tools</p></td>
+<td>
+<p>Supported. CUDA Toolkit 13.x supports Turing and later GPU architectures.</p>
+<p>Compute Sanitizer</p>
+<p>Nsight Systems CLI and CUPTI (Trace)</p>
+<p>Developer tools - Debuggers</p>
+<p>Developer tools - Profilers</p>
+</td>
+<td><p>Install the standard Linux CUDA Toolkit packages. Refer to <a class="reference internal" href="#installing-cuda-toolkit-wsl"><span class="std std-ref">Step 4: Install the CUDA Toolkit</span></a>.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>CUDA-X Libraries for Data Science</p></td>
+<td><p>Supported.</p></td>
+<td><p>Refer to the <a class="reference external" href="https://docs.nvidia.com/datascience/install/">CUDA-X Libraries for Data Science Installation Guide</a>.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>NCCL</p></td>
+<td><p>2.12 or later</p></td>
+<td><p>Refer to the <a class="reference external" href="https://docs.nvidia.com/deeplearning/nccl/install-guide/index.html">NCCL Installation Guide</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="getting-started-with-cuda-on-wsl-2">
+<span id="getting-started-with-cuda-on-wsl"></span><span id="id1"></span><h1>
+<span class="section-number">3. </span>Getting Started with CUDA on WSL<a class="headerlink" href="#getting-started-with-cuda-on-wsl-2" title="Permalink to this headline"></a>
+</h1>
+<p>To get started with running CUDA on WSL, complete these steps in order:</p>
+<section id="step-1-install-nvidia-driver-for-gpu-support">
+<span id="installing-nvidia-drivers"></span><h2>
+<span class="section-number">3.1. </span>Step 1: Install NVIDIA Driver for GPU Support<a class="headerlink" href="#step-1-install-nvidia-driver-for-gpu-support" title="Permalink to this headline"></a>
+</h2>
+<ul class="simple">
+<li><p>Install the latest NVIDIA GeForce or NVIDIA RTX Windows display driver for your GPU from <a class="reference external" href="https://www.nvidia.com/drivers/">https://www.nvidia.com/drivers/</a>. For supported GPUs and system requirements, refer to <a class="reference internal" href="#wsl2-system-requirements"><span class="std std-ref">WSL System Requirements and Limitations</span></a>.</p></li>
+</ul>
+<blockquote>
+<div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>This is the only driver you need to install. Do not install any Linux display driver in WSL.</strong></p>
+</div>
+</div>
+</blockquote>
+</section>
+<section id="step-2-install-wsl">
+<span id="ch02-sub03-installing-wsl2"></span><h2>
+<span class="section-number">3.2. </span>Step 2: Install WSL<a class="headerlink" href="#step-2-install-wsl" title="Permalink to this headline"></a>
+</h2>
+<p>For full installation details, refer to Microsoft’s <a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/install">Install WSL</a> guide.</p>
+<ol class="arabic">
+<li>
+<p>Launch your preferred Windows Terminal / Command Prompt / PowerShell and install WSL:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>wsl.exe --install
+</pre></div>
+</div>
+</li>
+<li>
+<p>Ensure you have the latest WSL kernel:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>wsl.exe --update
+</pre></div>
+</div>
+</li>
+<li>
+<p>New installations use WSL 2 by default. If you have an existing distribution that runs on WSL 1, convert it:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>wsl.exe --set-version &lt;distribution-name&gt; 2
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="step-3-set-up-a-linux-development-environment">
+<span id="setting-up-linux-dev-env"></span><h2>
+<span class="section-number">3.3. </span>Step 3: Set Up a Linux Development Environment<a class="headerlink" href="#step-3-set-up-a-linux-development-environment" title="Permalink to this headline"></a>
+</h2>
+<p>From a Windows terminal, enter WSL:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>C:\&gt; wsl.exe
+</pre></div>
+</div>
+<p>The default distribution is Ubuntu. To change to a different distribution from the command line and to review other WSL commands, refer to the following resources:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/install">https://learn.microsoft.com/en-us/windows/wsl/install</a></p></li>
+<li><p><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands">https://learn.microsoft.com/en-us/windows/wsl/basic-commands</a></p></li>
+</ul>
+<p>From this point you should be able to run any existing Linux application which requires CUDA. Do not install any driver within the WSL environment. To build CUDA applications, install the CUDA Toolkit as described in <a class="reference internal" href="#installing-cuda-toolkit-wsl"><span class="std std-ref">Step 4: Install the CUDA Toolkit</span></a>.</p>
+</section>
+<section id="step-4-install-the-cuda-toolkit">
+<span id="installing-cuda-toolkit-wsl"></span><span id="cuda-support-for-wsl2"></span><h2>
+<span class="section-number">3.4. </span>Step 4: Install the CUDA Toolkit<a class="headerlink" href="#step-4-install-the-cuda-toolkit" title="Permalink to this headline"></a>
+</h2>
+<p>The <a class="reference external" href="https://www.nvidia.com/drivers/">latest NVIDIA Windows GPU Driver</a> fully supports WSL. With CUDA support in the driver, existing applications (compiled elsewhere on a Linux system for the same target GPU) can run unmodified within the WSL environment.</p>
+<p>To compile new CUDA applications, install the CUDA Toolkit for Linux inside your WSL distribution. CUDA application development is fully supported in WSL, so you can compile new CUDA Linux applications with the latest CUDA Toolkit for Linux. To learn how to compile CUDA applications, refer to the CUDA documentation for Linux.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Once a Windows NVIDIA GPU driver is installed on the system, CUDA becomes available within WSL. The CUDA driver installed on the Windows host is stubbed inside WSL as <code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code>. Therefore, <strong>you must not install any NVIDIA Linux GPU driver within WSL</strong>. Do not install the <code class="docutils literal notranslate"><span class="pre">cuda-drivers</span></code> or <code class="docutils literal notranslate"><span class="pre">nvidia-open</span></code> packages. Installing a Linux driver overwrites the driver that is mapped into WSL from the Windows host.</p>
+</div>
+<p>Starting with CUDA 13.4, the <code class="docutils literal notranslate"><span class="pre">cuda</span></code> meta package no longer installs the NVIDIA driver. You can install the standard Linux CUDA Toolkit packages for any Linux distribution that NVIDIA supports. A separate WSL-specific CUDA Toolkit package is no longer required.</p>
+<section id="installing-the-cuda-toolkit-packages">
+<span id="installing-cuda-toolkit-wsl-steps"></span><h3>
+<span class="section-number">3.4.1. </span>Installing the CUDA Toolkit Packages<a class="headerlink" href="#installing-the-cuda-toolkit-packages" title="Permalink to this headline"></a>
+</h3>
+<p>Follow the instructions for your Linux distribution in the <a class="reference external" href="https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html">CUDA Installation Guide for Linux</a> or on the <a class="reference external" href="https://developer.nvidia.com/cuda-downloads">CUDA Toolkit Downloads</a> page. Select <strong>Linux</strong>, your architecture, and your distribution.</p>
+<p>The recommended <a class="reference external" href="https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#meta-packages">entry point</a> to install the latest CUDA Toolkit is the <code class="docutils literal notranslate"><span class="pre">cuda-toolkit</span></code> meta package. For example, on Ubuntu:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>sudo apt install cuda-toolkit
+</pre></div>
+</div>
+<p>To install an earlier CUDA Toolkit version, install the corresponding <code class="docutils literal notranslate"><span class="pre">cuda-toolkit-X-Y</span></code> meta package.</p>
+</section>
+<section id="migrating-from-the-wsl-ubuntu-repository">
+<span id="migrating-from-wsl-ubuntu-repo"></span><h3>
+<span class="section-number">3.4.2. </span>Migrating from the WSL-Ubuntu Repository<a class="headerlink" href="#migrating-from-the-wsl-ubuntu-repository" title="Permalink to this headline"></a>
+</h3>
+<p>The WSL-Ubuntu CUDA repository (<code class="docutils literal notranslate"><span class="pre">https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/</span></code>) is deprecated and does not provide CUDA Toolkit 13.4 or later. If you previously configured this repository, migrate to the CUDA repository for a supported Linux distribution:</p>
+<ol class="arabic">
+<li>
+<p>Remove the WSL-Ubuntu repository configuration:</p>
+<ul>
+<li>
+<p>If the WSL <code class="docutils literal notranslate"><span class="pre">cuda-keyring</span></code> package is installed, remove it:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>sudo apt remove --purge cuda-keyring
+</pre></div>
+</div>
+</li>
+<li><p>Otherwise, manually remove the <code class="docutils literal notranslate"><span class="pre">/etc/apt/sources.list.d/cuda-wsl-ubuntu-x86_64.list</span></code> repository entry.</p></li>
+</ul>
+</li>
+<li>
+<p>Download and install the <code class="docutils literal notranslate"><span class="pre">cuda-keyring</span></code> package for your distribution and architecture. For example, on Ubuntu 26.04 (x86_64):</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+</pre></div>
+</div>
+</li>
+<li>
+<p>Refresh the package metadata:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>sudo apt update
+</pre></div>
+</div>
+</li>
+<li><p>Install the CUDA Toolkit, as described in <a class="reference internal" href="#installing-cuda-toolkit-wsl-steps"><span class="std std-ref">Installing the CUDA Toolkit Packages</span></a>.</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="wsl-system-requirements-and-limitations">
+<span id="wsl2-system-requirements"></span><h1>
+<span class="section-number">4. </span>WSL System Requirements and Limitations<a class="headerlink" href="#wsl-system-requirements-and-limitations" title="Permalink to this headline"></a>
+</h1>
+<ul class="simple">
+<li><p>GPU acceleration in WSL is available on NVIDIA GeForce and NVIDIA RTX GPUs running in WDDM mode. It is not available on NVIDIA RTX GPUs running in TCC mode or on data center GPUs.</p></li>
+<li><p>CUDA Toolkit 13.x supports Turing and later GPU architectures.</p></li>
+<li><p>Use Windows 11 or Windows 10 version 21H2 or later. Windows 11 is recommended because Windows 10 reached end of support on October 14, 2025.</p></li>
+<li><p>Keep the WSL kernel up to date by running <code class="docutils literal notranslate"><span class="pre">wsl.exe</span> <span class="pre">--update</span></code>. To check your WSL and kernel versions, run <code class="docutils literal notranslate"><span class="pre">wsl.exe</span> <span class="pre">--version</span></code>.</p></li>
+</ul>
+<section id="known-limitations-for-linux-cuda-applications">
+<span id="known-limitations-for-linux-cuda-apps"></span><h2>
+<span class="section-number">4.1. </span>Known Limitations for Linux CUDA Applications<a class="headerlink" href="#known-limitations-for-linux-cuda-applications" title="Permalink to this headline"></a>
+</h2>
+<p>The following table lists the known limitations on WSL that may affect CUDA applications that use some of these features that are fully supported on Linux.</p>
+<table class="table-no-stripes colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="row-odd">
+<th class="head"><p>Limitations</p></th>
+<th class="head"><p>Impact</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even">
+<td><p>Unified Memory - Full managed memory support is not available on native Windows and therefore WSL will not support it for the foreseeable future.</p></td>
+<td>
+<p>Full Unified Memory features are not available, so applications that rely on them may not work.</p>
+<p>If your application uses managed memory, your application could see reduced performance and high system memory usage.</p>
+<p>Concurrent CPU/GPU access is not supported. CUDA queries will say whether it is supported or not and applications are expected to check this.</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td><p>Pinned system memory (example: System memory that an application makes resident for GPU accesses) availability for applications is limited.</p></td>
+<td><p>For example, some deep learning training workloads, depending on the framework, model and dataset size used, can exceed this limit and may not work.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>Root user on bare metal (not containers) will not find <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> at the expected location.</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">/usr/lib/wsl/lib/nvidia-smi</span></code> or manually add <code class="docutils literal notranslate"><span class="pre">/usr/lib/wsl/lib/</span></code> to the PATH.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>With the NVIDIA Container Toolkit for Docker, only <code class="docutils literal notranslate"><span class="pre">--gpus</span> <span class="pre">all</span></code> is supported.</p></td>
+<td><p>On multi-GPU systems it is not possible to filter for specific GPU devices by using specific index numbers to enumerate GPUs.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="features-not-yet-supported">
+<span id="id2"></span><h2>
+<span class="section-number">4.2. </span>Features Not Yet Supported<a class="headerlink" href="#features-not-yet-supported" title="Permalink to this headline"></a>
+</h2>
+<p>The following table lists the set of features that are currently not supported.</p>
+<table class="table-no-stripes colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="row-odd">
+<th class="head"><p>Limitations</p></th>
+<th class="head"><p>Impact</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even">
+<td><p>NVML (<code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code>) does not support all
+the queries yet.</p></td>
+<td><p>GPU utilization, active compute process are some queries that are not yet supported. Modifiable state features (ECC, Compute mode, Persistence mode) will not be supported.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>OpenGL-CUDA interoperability is not yet supported.</p></td>
+<td><p>Applications relying on OpenGL will not work.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="appendix">
+<span id="id3"></span><h1>
+<span class="section-number">5. </span>Appendix<a class="headerlink" href="#appendix" title="Permalink to this headline"></a>
+</h1>
+<section id="troubleshooting">
+<span id="ch07-troubleshooting"></span><h2>
+<span class="section-number">5.1. </span>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this headline"></a>
+</h2>
+<section id="container-runtime-initialization-errors">
+<span id="container-runtime-init-errors"></span><h3>
+<span class="section-number">5.1.1. </span>Container Runtime Initialization Errors<a class="headerlink" href="#container-runtime-initialization-errors" title="Permalink to this headline"></a>
+</h3>
+<p>In some cases, when running a Docker container, you may encounter <code class="docutils literal notranslate"><span class="pre">nvidia-container-cli</span> <span class="pre">:</span> <span class="pre">initialization</span> <span class="pre">error</span></code>:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>$ sudo docker run --gpus all nvcr.io/nvidia/k8s/cuda-sample:nbody nbody -gpu -benchmark
+docker: Error response from daemon: OCI runtime create failed: container_linux.go:349: starting container process caused "process_linux.go:449: container init caused \"process_linux.go:432: running prestart hook 0 caused \\\"error running hook: exit status 1, stdout: , stderr: nvidia-container-cli: initialization error: driver error: failed to process request\\\\n\\\"\"": unknown.
+ERRO[0000] error waiting for container: context canceled
+</pre></div>
+</div>
+<p>This usually indicates that the Windows OS build, WSL, the NVIDIA Windows driver, or the NVIDIA Container Toolkit may not be installed correctly. Ensure that your system meets the <a class="reference internal" href="#wsl2-system-requirements"><span class="std std-ref">WSL System Requirements and Limitations</span></a> and that you are using the latest NVIDIA Windows driver and the latest <a class="reference external" href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit</a>.</p>
+<p>Ensure that the <code class="docutils literal notranslate"><span class="pre">docker</span></code> daemon is running:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>$ sudo service docker stop
+$ sudo service docker start
+</pre></div>
+</div>
+<p>Or start the daemon directly and see if that resolves the issue:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>$ sudo dockerd
+</pre></div>
+</div>
+<p>If you are still running into this issue, use the <code class="docutils literal notranslate"><span class="pre">dxdiag</span></code> tools from the Run dialog and provide the diagnostic logs to NVIDIA by posting in the <a class="reference external" href="https://forums.developer.nvidia.com/c/accelerated-computing/cuda/cuda-on-windows-subsystem-for-linux/303">Developer Forums</a> or by filing a <a class="reference external" href="https://forums.developer.nvidia.com/t/how-to-report-a-bug/">report</a>.</p>
+<p>You can also use the CUDA on WSL <a class="reference external" href="https://forums.developer.nvidia.com/c/accelerated-computing/cuda/cuda-on-windows-subsystem-for-linux/303">Developer Forums</a> to get in touch with NVIDIA product and engineering teams for help.</p>
+</section>
+<section id="checking-wsl-kernel-version">
+<span id="id4"></span><h3>
+<span class="section-number">5.1.2. </span>Checking WSL Kernel Version<a class="headerlink" href="#checking-wsl-kernel-version" title="Permalink to this headline"></a>
+</h3>
+<ol class="arabic">
+<li>
+<p>To check your WSL and kernel versions, run the following command in PowerShell:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>wsl.exe --version
+</pre></div>
+</div>
+<p>Alternatively, check the kernel version from within your distribution:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>wsl.exe cat /proc/version
+</pre></div>
+</div>
+</li>
+<li>
+<p>If your WSL kernel is out of date, update it:</p>
+<div class="highlight-text notranslate">
+<div class="highlight"><pre><span></span>wsl.exe --update
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="wsl-virtual-machines-and-containers">
+<span id="containers-vs-wsl"></span><span id="traditional-virtual-machines"></span><h2>
+<span class="section-number">5.2. </span>WSL, Virtual Machines, and Containers<a class="headerlink" href="#wsl-virtual-machines-and-containers" title="Permalink to this headline"></a>
+</h2>
+<p>To learn how WSL compares with traditional virtual machines and containers, refer to the following Microsoft resources:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/compare-versions">Comparing WSL Versions</a></p></li>
+<li><p><a class="reference external" href="https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm">Containers vs. Virtual Machines</a></p></li>
+</ul>
+</section>
+</section>
+<section id="notices">
+<h1>
+<span class="section-number">6. </span>Notices<a class="headerlink" href="#notices" title="Permalink to this headline"></a>
+</h1>
+<section id="notice">
+<h2>
+<span class="section-number">6.1. </span>Notice<a class="headerlink" href="#notice" title="Permalink to this headline"></a>
+</h2>
+<p>This document is provided for information purposes only and shall not be regarded as a warranty of a certain functionality, condition, or quality of a product. NVIDIA Corporation (“NVIDIA”) makes no representations or warranties, expressed or implied, as to the accuracy or completeness of the information contained in this document and assumes no responsibility for any errors contained herein. NVIDIA shall have no liability for the consequences or use of such information or for any infringement of patents or other rights of third parties that may result from its use. This document is not a commitment to develop, release, or deliver any Material (defined below), code, or functionality.</p>
+<p>NVIDIA reserves the right to make corrections, modifications, enhancements, improvements, and any other changes to this document, at any time without notice.</p>
+<p>Customer should obtain the latest relevant information before placing orders and should verify that such information is current and complete.</p>
+<p>NVIDIA products are sold subject to the NVIDIA standard terms and conditions of sale supplied at the time of order acknowledgement, unless otherwise agreed in an individual sales agreement signed by authorized representatives of NVIDIA and customer (“Terms of Sale”). NVIDIA hereby expressly objects to applying any customer general terms and conditions with regards to the purchase of the NVIDIA product referenced in this document. No contractual obligations are formed either directly or indirectly by this document.</p>
+<p>NVIDIA products are not designed, authorized, or warranted to be suitable for use in medical, military, aircraft, space, or life support equipment, nor in applications where failure or malfunction of the NVIDIA product can reasonably be expected to result in personal injury, death, or property or environmental damage. NVIDIA accepts no liability for inclusion and/or use of NVIDIA products in such equipment or applications and therefore such inclusion and/or use is at customer’s own risk.</p>
+<p>NVIDIA makes no representation or warranty that products based on this document will be suitable for any specified use. Testing of all parameters of each product is not necessarily performed by NVIDIA. It is customer’s sole responsibility to evaluate and determine the applicability of any information contained in this document, ensure the product is suitable and fit for the application planned by customer, and perform the necessary testing for the application in order to avoid a default of the application or the product. Weaknesses in customer’s product designs may affect the quality and reliability of the NVIDIA product and may result in additional or different conditions and/or requirements beyond those contained in this document. NVIDIA accepts no liability related to any default, damage, costs, or problem which may be based on or attributable to: (i) the use of the NVIDIA product in any manner that is contrary to this document or (ii) customer product designs.</p>
+<p>No license, either expressed or implied, is granted under any NVIDIA patent right, copyright, or other NVIDIA intellectual property right under this document. Information published by NVIDIA regarding third-party products or services does not constitute a license from NVIDIA to use such products or services or a warranty or endorsement thereof. Use of such information may require a license from a third party under the patents or other intellectual property rights of the third party, or a license from NVIDIA under the patents or other intellectual property rights of NVIDIA.</p>
+<p>Reproduction of information in this document is permissible only if approved in advance by NVIDIA in writing, reproduced without alteration and in full compliance with all applicable export laws and regulations, and accompanied by all associated conditions, limitations, and notices.</p>
+<p>THIS DOCUMENT AND ALL NVIDIA DESIGN SPECIFICATIONS, REFERENCE BOARDS, FILES, DRAWINGS, DIAGNOSTICS, LISTS, AND OTHER DOCUMENTS (TOGETHER AND SEPARATELY, “MATERIALS”) ARE BEING PROVIDED “AS IS.” NVIDIA MAKES NO WARRANTIES, EXPRESSED, IMPLIED, STATUTORY, OR OTHERWISE WITH RESPECT TO THE MATERIALS, AND EXPRESSLY DISCLAIMS ALL IMPLIED WARRANTIES OF NONINFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A PARTICULAR PURPOSE. TO THE EXTENT NOT PROHIBITED BY LAW, IN NO EVENT WILL NVIDIA BE LIABLE FOR ANY DAMAGES, INCLUDING WITHOUT LIMITATION ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, HOWEVER CAUSED AND REGARDLESS OF THE THEORY OF LIABILITY, ARISING OUT OF ANY USE OF THIS DOCUMENT, EVEN IF NVIDIA HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. Notwithstanding any damages that customer might incur for any reason whatsoever, NVIDIA’s aggregate and cumulative liability towards customer for the products described herein shall be limited in accordance with the Terms of Sale for the product.</p>
+</section>
+<section id="opencl">
+<h2>
+<span class="section-number">6.2. </span>OpenCL<a class="headerlink" href="#opencl" title="Permalink to this headline"></a>
+</h2>
+<p>OpenCL is a trademark of Apple Inc. used under license to the Khronos Group Inc.</p>
+</section>
+<section id="trademarks">
+<h2>
+<span class="section-number">6.3. </span>Trademarks<a class="headerlink" href="#trademarks" title="Permalink to this headline"></a>
+</h2>
+<p>NVIDIA and the NVIDIA logo are trademarks or registered trademarks of NVIDIA Corporation in the U.S. and other countries. Other company and product names may be trademarks of the respective companies with which they are associated.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr>
+
+  <div role="contentinfo">
+<img src="../_static/NVIDIA-LogoBlack.svg" class="only-light">
+<img src="../_static/NVIDIA-LogoWhite.svg" class="only-dark">
+
+<p>
+  Copyright © 2020-2026, NVIDIA Corporation &amp; affiliates. All rights reserved.
+</p>
+
+    <p>
+      <span class="lastupdated">Last updated on Nov 02, 2026.
+      </span></p>
+
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/RustingStudio/RustingStrata/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/RustingStudio/RustingStrata/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/RustingStudio/RustingStrata/releases.atom"/>
+  <title>Release notes from RustingStrata</title>
+  <updated>2026-12-07T15:16:38Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.7.0</id>
+    <updated>2026-12-07T15:16:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.7.0"/>
+    <title>v1.7.0</title>
+    <content type="html">&lt;p&gt;Release 1.7.0&lt;/p&gt;</content>
+    <author>
+      <name>Vasyl-Trefilov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/104778895?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.6.1</id>
+    <updated>2026-12-06T16:33:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.6.1"/>
+    <title>RustingStrata 1.6.1</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.6.1&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;POST /api/unload&lt;/code&gt; (also &lt;code&gt;/v1/models/unload&lt;/code&gt; and llama-server&#39;s &lt;code&gt;/models/unload&lt;/code&gt;) frees the loaded model; the next chat loads it again. Running requests finish first.&lt;/li&gt;
+&lt;li&gt;The model list shows the source folder of every model.&lt;/li&gt;
+&lt;li&gt;The page&#39;s calibrate takes the server&#39;s KV type, threads and RAM options.&lt;/li&gt;
+&lt;li&gt;Prefill over a &lt;code&gt;--device&lt;/code&gt; split runs the chunks of a prompt as a pipeline over the parts.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;STRATA_MLOCK_EXPERTS&lt;/code&gt; also registers the staging experts with the CUDA device on Linux.&lt;/li&gt;
+&lt;li&gt;Qwen4 image prompts prefill in batches on the GPU.&lt;/li&gt;
+&lt;li&gt;HIP: RDNA2 cards run prefill projections, attention and the expert rounds on hipBLAS, and RDNA3 runs the dense int8 prefill GEMM on the 8-bit WMMA.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;AMD Vulkan with the AMD driver: long-context decode no longer turns to garbage past 2048 tokens. RADV and NVIDIA are unchanged; &lt;code&gt;STRATA_ATT_GQA_MIN&lt;/code&gt; brings the old kernel back.&lt;/li&gt;
+&lt;li&gt;Tool calls: an XML parameter with an empty value no longer streams the closing tag as its value.&lt;/li&gt;
+&lt;li&gt;The build needs Rust 1.95 or newer, and Cargo.toml says so.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.6.0</id>
+    <updated>2026-12-06T13:31:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.6.0"/>
+    <title>RustingStrata 1.6.0</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.6.0&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Chats are trees: edit a message or regenerate a reply and the old version stays. Switch between versions, branch, and delete a branch with what is under it.&lt;/li&gt;
+&lt;li&gt;Compare two versions of a reply side by side, regenerate with another model or preset, or answer twice from the composer.&lt;/li&gt;
+&lt;li&gt;Run commands: a chat can run commands in a locked-down container with its own files. Chats are saved on the server as files.&lt;/li&gt;
+&lt;li&gt;Projects: a project page with instructions, a folder, files and chats, and a project tag on each chat. A folder on this computer can be opted in; its &lt;code&gt;.git&lt;/code&gt; stays read-only.&lt;/li&gt;
+&lt;li&gt;Slash commands in the page, compaction of long chats, goal and loop.&lt;/li&gt;
+&lt;li&gt;The page&#39;s load options take CPU threads, and the image projector and n-gram table per model.&lt;/li&gt;
+&lt;li&gt;The MTP head file is found next to a model that has none.&lt;/li&gt;
+&lt;li&gt;HIP: RDNA2 (gfx10) support.&lt;/li&gt;
+&lt;li&gt;The incoai DFlash2 draft checkpoints load and convert.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;STRATA_MLOCK_EXPERTS&lt;/code&gt; pins the expert tensors in RAM (it locks nothing on a model larger than RAM).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Faster&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Qwen4 with &lt;code&gt;--mtp 1&lt;/code&gt;: the draft head is filled during the chunked prefill. On an RTX 3060 12 GB with Qwen4-35B-A3B Q5_K_M, decode after a 128/512/2048-token prompt went from 53/65/60 to 87/90/90 tok/s. The greedy output is the same.&lt;/li&gt;
+&lt;li&gt;The model is read ahead on Windows too, which helps a model on a slow disk.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Look&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The page has bordered message cards, motion, hover and focus states, square corners, themed lists, one side panel for files, run settings and server, and designed empty states.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;CUDA kernels compile under NVRTC again after the HIP changes.&lt;/li&gt;
+&lt;li&gt;An image prompt that drops the draft head also drops the cached states made with it.&lt;/li&gt;
+&lt;li&gt;A request that fails with 500 logs the error.&lt;/li&gt;
+&lt;li&gt;Host-shared experts use CUDA device addresses.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.5.2</id>
+    <updated>2026-12-05T13:31:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.5.2"/>
+    <title>RustingStrata 1.5.2</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.5.2&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--ple&lt;/code&gt; with your own n-gram table: the shard of a split model that held the old table can be deleted, the load skips it. A table that is too small for the model stops the load with a plain error.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;calibrate&lt;/code&gt; takes &lt;code&gt;--k&lt;/code&gt;, &lt;code&gt;--v&lt;/code&gt;, &lt;code&gt;--ple&lt;/code&gt;, &lt;code&gt;--threads&lt;/code&gt; and the RAM flags (&lt;code&gt;--cache-ram&lt;/code&gt;, &lt;code&gt;--arena&lt;/code&gt;, &lt;code&gt;--pin&lt;/code&gt; and the others), and uses them for every measurement.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve --reasoning-effort LEVEL&lt;/code&gt; sets the effort of a request that names none. The page has an effort drop-down in place of the think checkbox.&lt;/li&gt;
+&lt;li&gt;The page&#39;s load options take parallel slots, GPUs and auto unload.&lt;/li&gt;
+&lt;li&gt;The prompt cache keeps the state after each system prompt. A client that sends new conversations with two system prompts in turn no longer reads each from scratch.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Faster&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--fast-cpu&lt;/code&gt; with Qwen4: prefill runs a chunk at a time, the experts of a decode step run in parallel, and the default is one thread per physical core. Qwen4-35B-A3B UD-IQ4_XS on a Ryzen 9 7945HX: prefill at 512 tokens went from 8.3 to 40.6 tok/s, decode from 8.5 to 14.1 tok/s. The greedy output is the same.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;A request with thinking on and a grammar or &lt;code&gt;response_format&lt;/code&gt;: the grammar holds from &lt;code&gt;&amp;lt;/think&amp;gt;&lt;/code&gt; on. Before, the whole answer came back as reasoning with empty content.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--reasoning-effort&lt;/code&gt; does not override a request&#39;s thinking switch, and &lt;code&gt;reasoning_effort: &quot;off&quot;&lt;/code&gt; is read as &lt;code&gt;&quot;none&quot;&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;calibrate&lt;/code&gt; on several cards: the header line and the calibration file name all of them.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt;: the stats count the VRAM, devices and expert hits of every card of a layer split.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve --parallel&lt;/code&gt;: the active slot is restored after another slot decodes between prefill chunks.&lt;/li&gt;
+&lt;li&gt;Model list: a split model is named without its shard number, models with the same file name are told apart by their folder, and LoRA adapters and DFlash drafters are not listed as models. The list reads only the GGUF headers, so opening the page no longer reads whole files.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Other&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Start-up output is shorter. Driver details print only with &lt;code&gt;STRATA_VERBOSE=1&lt;/code&gt;. The &lt;code&gt;plan:&lt;/code&gt; line is now &lt;code&gt;GPU memory:&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The docs are rewritten as short pages. Commands, flags and variables are in &lt;code&gt;docs/USAGE.md&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.5.1</id>
+    <updated>2026-12-04T20:10:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.5.1"/>
+    <title>RustingStrata 1.5.1</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.5.1&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Qwen4: a request&#39;s &lt;code&gt;reasoning_effort&lt;/code&gt; goes into the template&#39;s system line (&lt;code&gt;xhigh&lt;/code&gt;, &lt;code&gt;high&lt;/code&gt;, &lt;code&gt;low&lt;/code&gt;, &lt;code&gt;off&lt;/code&gt;; the OpenAI names are taken as the nearest of them), and &lt;code&gt;off&lt;/code&gt; turns thinking off (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6786686196&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/190&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/190/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/190&quot;&gt;#190&lt;/a&gt;). The template variants of other Qwen4 GGUFs are detected (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6794028759&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/194&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/194/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/194&quot;&gt;#194&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--pretty&lt;/code&gt; shows an inline status panel for inference and &lt;code&gt;calibrate&lt;/code&gt;, &lt;code&gt;--graph&lt;/code&gt; adds prefill and decode speed graphs, and &lt;code&gt;--status-interval&lt;/code&gt; sets the refresh rate (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6678629572&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/144&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/144/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/144&quot;&gt;#144&lt;/a&gt;). The timestamped speed lines stay the default.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt;: &lt;code&gt;POST /v1/vram&lt;/code&gt; with &lt;code&gt;{&quot;reserve_mib&quot;: N}&lt;/code&gt; lends expert-cache VRAM to another program on the same GPU and takes it back (admin key, main engine) (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6777083672&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/185&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/185/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/185&quot;&gt;#185&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--tail-skip R&lt;/code&gt; skips the CPU experts that a token ranks at R or lower. Decode gets faster on a card that holds few experts, and the answers differ from the model&#39;s. Off by default (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6776542912&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/183&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/183/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/183&quot;&gt;#183&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--arena&lt;/code&gt;, &lt;code&gt;--pin&lt;/code&gt; and &lt;code&gt;--prefill-cpu&lt;/code&gt; for MoE models that run many experts on the CPU: the model is read into pinned RAM, the CPU expert threads are pinned to cores, and a prompt runs a share of the missed experts on the CPU. All three are off by default. &lt;code&gt;--cpu-frac&lt;/code&gt;, &lt;code&gt;--host-share&lt;/code&gt; and &lt;code&gt;--no-fused&lt;/code&gt; tune them (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6755014841&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/178&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/178/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/178&quot;&gt;#178&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt; logs how many draft tokens each request accepted (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6780130644&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/188&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/188/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/188&quot;&gt;#188&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6776693391&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/184&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/184/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/184&quot;&gt;#184&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ple&lt;/code&gt; also names the shard of a split model that is in another folder (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6783927372&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/189&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/189/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/189&quot;&gt;#189&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;DFlash2 reads &lt;code&gt;dflash.logit_scale&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6787745467&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/192&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/192/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/192&quot;&gt;#192&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;HIP: GigaChat 4 runs its clamp, indexer and MLA attention on the card (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6744642091&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/174&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/174/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/174&quot;&gt;#174&lt;/a&gt;). On a 16 GB card it needs a cap such as &lt;code&gt;STRATA_DS_GPU_EXPERTS=4&lt;/code&gt;, see &lt;a href=&quot;/RustingStudio/RustingStrata/blob/v1.5.1/docs/HIP.md#run-gigachat-4-on-a-16-gb-card&quot;&gt;docs/HIP.md&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Faster&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Qwen3.8-Flash-Next: AVX-512 kernels for IQ2_XXS, IQ2_XS and IQ3_XXS experts on the CPU (1.3-1.5x on one thread), and the CPU experts of a decode step run in one dispatch a layer (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6755014841&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/178&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/178/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/178&quot;&gt;#178&lt;/a&gt;). On an RTX 2080 SUPER 8 GB with a Ryzen 9 7945HX (not the reference machine), IQ3_XXS with a 1.8k-token prompt: decode went from about 35.5 to 38.5 tok/s with the default settings. With &lt;code&gt;--arena --pin --prefill-cpu&lt;/code&gt;, prefill is 646 tok/s (about 440 before) and decode 41.5 tok/s, or 43.1 with &lt;code&gt;--vram-margin 272&lt;/code&gt;. Details in &lt;a href=&quot;/RustingStudio/RustingStrata/blob/v1.5.1/docs/BENCHMARKS.md#qwen38-flash-next-gsq-rco-iq3_xxs-vs-strata&quot;&gt;docs/BENCHMARKS.md&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;HIP, GigaChat 4 37B-A4B Q4_K_M on an RX 9070 XT: prefill at 4096 tokens went from 137 to 339 tok/s. A 32k prompt prefills at 319 tok/s and decodes at 17.4 tok/s after it (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6744642091&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/174&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/174/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/174&quot;&gt;#174&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Inkling 2 on CUDA: Q8 attention is on by default, with shared K/V tiles in prefill and a decode kernel for head dimension 128 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6757470119&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/179&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/179/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/179&quot;&gt;#179&lt;/a&gt;). The expert staging has a second copy queue, so the copies run while the resident experts compute (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6778155334&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/187&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/187/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/187&quot;&gt;#187&lt;/a&gt;). Tensor-core prompt attention for an f16 cache is opt-in (&lt;code&gt;STRATA_DS_ATTN_TC=1&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;serve --parallel&lt;/code&gt; with a dense model: a greedy decode step grows the slot&#39;s KV cache before it writes a row. Before, it wrote past the buffer, and on AMD cards the request ended with &quot;The logical device has been lost&quot; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6686898171&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/150&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/150/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/150&quot;&gt;#150&lt;/a&gt;, &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6763226058&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/180&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/180/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/180&quot;&gt;#180&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve --parallel&lt;/code&gt; with a model split over two cards: each part counts only its own weights for the slot fit. Before, the split left room for one slot and the requests ran one after the other (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6763226058&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/180&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/180/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/180&quot;&gt;#180&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve --parallel&lt;/code&gt;: a long prompt stays in its own slot when another slot decodes between its chunks. Before, the rest of the prompt was written into the slot of the other request (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6797363380&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/195&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/195/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/195&quot;&gt;#195&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Qwen4: the hyper-connection down/inject split covers a standalone MTP companion GGUF (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6793644857&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/193&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/193/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/193&quot;&gt;#193&lt;/a&gt;), and a broken fused tensor stops the load.&lt;/li&gt;
+&lt;li&gt;MCP over Streamable HTTP: SSE parsing, session reset, the negotiated protocol version, null errors and empty pages (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6768773485&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/181&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/181/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/181&quot;&gt;#181&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Vulkan: an iGPU such as the Radeon 890M reports its unified memory (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6787439266&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/191&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/191/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/191&quot;&gt;#191&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;CUDA: the free memory counts what the stream-ordered allocator holds unused (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6778155334&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/187&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/187/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/187&quot;&gt;#187&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;A file that holds only the Qwen3.8-Flash-Next n-gram table does not count toward the model size, so a model that fits in RAM keeps its experts in the page cache (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6755014841&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/178&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/178/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/178&quot;&gt;#178&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.5.0</id>
+    <updated>2026-12-04T12:56:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.5.0"/>
+    <title>RustingStrata 1.5.0</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.5.0&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Qwen4-35B-A3B&lt;/strong&gt; (&lt;code&gt;qwen4exp&lt;/code&gt;): hybrid linear/full attention, hyper-connections, the per-layer n-gram embedding table (kept in RAM), sparse attention and the MTP draft head (&lt;code&gt;--mtp N&lt;/code&gt;). Runs with &lt;code&gt;chat&lt;/code&gt;, &lt;code&gt;generate&lt;/code&gt;, &lt;code&gt;serve&lt;/code&gt;, &lt;code&gt;score&lt;/code&gt;, &lt;code&gt;bench&lt;/code&gt; and &lt;code&gt;check&lt;/code&gt;, on CUDA, Vulkan and the CPU. Pass the &lt;code&gt;-00001-of-00002&lt;/code&gt; file. Notes in &lt;a href=&quot;/RustingStudio/RustingStrata/blob/v1.5.0/docs/MODELS.md#qwen4-35b-a3b-ud-q5_k_m-395-gb&quot;&gt;docs/MODELS.md&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve --parallel N&lt;/code&gt; with Qwen4: per-slot n-gram and sparse-attention state.&lt;/li&gt;
+&lt;li&gt;The Qwen4 tokenizer and the fused hyper-connection down/inject tensors of the GGUF.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Numbers&lt;/h3&gt;
+&lt;p&gt;UD-Q5_K_M (39.5 GB) on an RTX 3060 12 GB, Ryzen 5 7600X, against llama.cpp 1579b02 tuned per row, no drafts on either side:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Context&lt;/th&gt;
+&lt;th&gt;Prefill, RustingStrata&lt;/th&gt;
+&lt;th&gt;Prefill, llama.cpp&lt;/th&gt;
+&lt;th&gt;Decode, RustingStrata&lt;/th&gt;
+&lt;th&gt;Decode, llama.cpp&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;512&lt;/td&gt;
+&lt;td&gt;554-581&lt;/td&gt;
+&lt;td&gt;463&lt;/td&gt;
+&lt;td&gt;69.0&lt;/td&gt;
+&lt;td&gt;43.6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;8192&lt;/td&gt;
+&lt;td&gt;1533&lt;/td&gt;
+&lt;td&gt;1082&lt;/td&gt;
+&lt;td&gt;67.5&lt;/td&gt;
+&lt;td&gt;43.9&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;32768&lt;/td&gt;
+&lt;td&gt;1287&lt;/td&gt;
+&lt;td&gt;1196&lt;/td&gt;
+&lt;td&gt;64.6&lt;/td&gt;
+&lt;td&gt;42.3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;serve --parallel 4&lt;/code&gt; with 4 clients: 79.3 tok/s in total vs 48.0 for &lt;code&gt;llama-server -np 4&lt;/code&gt;. With MTP drafts, warm server, one client: 61.1 tok/s (&lt;code&gt;--mtp 1&lt;/code&gt;) vs 44.7 for llama.cpp &lt;code&gt;--spec-type draft-mtp --spec-draft-n-max 1&lt;/code&gt;. Details and caveats in &lt;a href=&quot;/RustingStudio/RustingStrata/blob/v1.5.0/docs/BENCHMARKS.md#qwen4-35b-a3b-ud-q5_k_m&quot;&gt;docs/BENCHMARKS.md&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;serve --parallel&lt;/code&gt; sends each token to the client before feeding it back to the slot: lower time to first token with several clients.&lt;/li&gt;
+&lt;li&gt;A model split over GPUs hands every hyper-connection stream and the n-gram input to the next card.&lt;/li&gt;
+&lt;li&gt;Sparse attention uses the right rope position per row, and the VRAM estimate counts the per-slot state.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.4.6</id>
+    <updated>2026-12-02T07:57:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.4.6"/>
+    <title>v1.4.6</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.4.6&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;serve --cors-origin ORIGIN[,ORIGIN...]&lt;/code&gt; or &lt;code&gt;*&lt;/code&gt; sends CORS headers and answers a preflight &lt;code&gt;OPTIONS&lt;/code&gt;, so a web UI on another origin can call the server. Other requests still need the key. Without the flag, no CORS headers are sent (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6707644192&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/156&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/156/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/156&quot;&gt;#156&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve --no-webui&lt;/code&gt; serves only the API: &lt;code&gt;/&lt;/code&gt; answers 404 instead of the chat page (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6617304049&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/110&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/110/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/110&quot;&gt;#110&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;The web UI renders LaTeX in replies (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6667961165&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/140&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/140/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/140&quot;&gt;#140&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Vision: a model GGUF with an embedded vision tower is its own projector (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6686779445&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/149&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/149/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/149&quot;&gt;#149&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;DFlash and DFlash2 GGUFs in llama.cpp format (unprefixed tensors) load (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6704994588&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/155&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/155/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/155&quot;&gt;#155&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Raon: &lt;code&gt;serve&lt;/code&gt; honors &lt;code&gt;grammar&lt;/code&gt;, &lt;code&gt;response_format&lt;/code&gt; and &lt;code&gt;logit_bias&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--fast-cpu&lt;/code&gt; prefills the prompt a chunk of tokens per layer, and adds a LoRA&#39;s delta at run time instead of baking F32 copies (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6714140372&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/159&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/159/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/159&quot;&gt;#159&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Faster&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Vision: the Qwen3-VL encoder layers stay on the GPU, and ViT attention runs on the tensor cores (CUDA mma, Vulkan cooperative matrices). A 2048x1536 image encodes in 4.0 s instead of 20.6 s on CUDA and 24.8 s on Vulkan on the RTX 3060; in &lt;code&gt;serve&lt;/code&gt; with Qwen3.6-35B-A3B loaded, 6.0 s (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6686779445&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/149&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/149/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/149&quot;&gt;#149&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;response_format&lt;/code&gt; / grammar at temperature above 0: the grammar mask runs only when the drawn token is refused. 15 to 79 tok/s on Qwen3-4B (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6721965872&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/162&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/162/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/162&quot;&gt;#162&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt; keeps the decode hot set across prompts, so the next reply does not warm the expert cache up again from the prompt&#39;s experts (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6667779930&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/139&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/139/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/139&quot;&gt;#139&lt;/a&gt;). &lt;code&gt;STRATA_PREFILL_PROTECT=0&lt;/code&gt; restores the old behavior.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt; reuses the prefix cache for image prompts on the GPU model (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6675934314&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/143&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/143/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/143&quot;&gt;#143&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt; runs a warm-up prefill at load for every MoE model, so the first request does not read its experts off the drive.&lt;/li&gt;
+&lt;li&gt;CUDA: native &lt;code&gt;__dp4a&lt;/code&gt; prefill GEMM and f16x2 prefill attention on TU11x (GTX 16 series) (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6690226582&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/152&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/152/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/152&quot;&gt;#152&lt;/a&gt;). Q6_K expert prefill GEMM is about 1.4x faster.&lt;/li&gt;
+&lt;li&gt;CPU experts: 8-row prefill tiles for Q4_K, Q6_K, Q3_K, Q2_K and Q8_0, 4-token AVX2 dots for the IQ1/IQ2/IQ3 types, and AVX-512 VNNI builds picked at run time.&lt;/li&gt;
+&lt;li&gt;GigaChat 4: decode and prefill indexer kernels, MLA kept on the GPU when VRAM is short, expert misses of a prompt streamed through VRAM, and the experts and MLA heads in one GEMV launch each.&lt;/li&gt;
+&lt;li&gt;DeepSeek-V4.1: attention on the GPU, layer-major chunked prefill (&lt;code&gt;STRATA_DS_CHUNK&lt;/code&gt;), per-GPU attention rows, and faster CPU experts.&lt;/li&gt;
+&lt;li&gt;Weights preload reads the GGUF with one thread per CPU.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;An idle CPU worker no longer holds a core at 100%; a dense model&#39;s MTP head gets no worker (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6669616949&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/141&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/141/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/141&quot;&gt;#141&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Hy4: the MTP draft blocks are no longer counted as trunk layers (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6716050236&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/160&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/160/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/160&quot;&gt;#160&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt;: stop strings work for Gemma 4, GLM, DeepSeek, Hy4, Kolibri, GigaChat 4 and Raon (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6722970429&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/163&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/163/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/163&quot;&gt;#163&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt;: an image the server cannot use (no projector, a projector that does not load, an image URL that does not load) gets a 400 naming the reason, not a dropped connection (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6722973190&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/164&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/164/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/164&quot;&gt;#164&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;The MTP head&#39;s KV cache grows with the slot&#39;s (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6686898171&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/150&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/150/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/150&quot;&gt;#150&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Inkling 2: &lt;code&gt;--spec-type&lt;/code&gt; no longer makes DSpark draft up to 16 tokens. Only &lt;code&gt;--spec-draft-n-max&lt;/code&gt; sets the length, and it shrinks when drafts are rejected (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6704405309&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/154&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/154/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/154&quot;&gt;#154&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Vision: image URLs reach only public addresses, the check runs at connect time, and redirects are not followed (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6709047296&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/157&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/157/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/157&quot;&gt;#157&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt;: a request body takes memory as it arrives, not as its &lt;code&gt;Content-Length&lt;/code&gt; claims, and a whole request must arrive within 120 s (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6709048718&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/158&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/158/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/158&quot;&gt;#158&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Vulkan: gfx900 on RADV keeps the int8 GEMM, and the float GEMM clamps f16 activations.&lt;/li&gt;
+&lt;li&gt;Calibration skips prefill chunks that tie the default.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.4.5</id>
+    <updated>2026-12-02T07:57:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.4.5"/>
+    <title>v1.4.5</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.4.5&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;interface&lt;/code&gt; asks which GPUs to use. Every NVIDIA card is picked by default (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6697902869&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/153&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/153/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/153&quot;&gt;#153&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;GigaChat 4: tool calls, and &lt;code&gt;serve&lt;/code&gt; sends thinking as &lt;code&gt;reasoning_content&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;README: how to uninstall.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Faster&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Vision: the image tokens of a prompt prefill in batched forwards. A 4080-token image on Qwen3.6-35B-A3B goes from 47 to 706 tok/s on the RTX 3060. &lt;code&gt;serve&lt;/code&gt; keeps the last encoded images, so a client that sends the same image again in the next turn does not encode it again (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6686779445&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/149&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/149/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/149&quot;&gt;#149&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Inkling 2: the VRAM expert pool from &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6644121433&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/129&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/129/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/129&quot;&gt;#129&lt;/a&gt; is back, with fixes for a CUDA illegal address after a 4k prompt, an out-of-memory on a 16k prompt, and &lt;code&gt;--vram-margin&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6659338834&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/138&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/138/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/138&quot;&gt;#138&lt;/a&gt;). Inkling 2 Mini IQ4_NL on the RTX 3060, prefill / decode: 337 / 34.5 tok/s at 512 (was 220 / 27.7) and 324 / 28.8 at 4096 (was 204 / 23.6).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Inkling 2: &lt;code&gt;serve&lt;/code&gt; reuses the cache across turns when the chat has images, so a follow-up turn does not re-encode and re-prefill the whole conversation (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6687240803&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/151&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/151/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/151&quot;&gt;#151&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.4.4</id>
+    <updated>2026-12-02T07:57:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.4.4"/>
+    <title>v1.4.4</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.4.4&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Ternary Bonsai 2 (PTQ1_0 and dense &lt;code&gt;prism.hadamard&lt;/code&gt;) runs on CUDA, Vulkan and the CPU (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6617304049&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/110&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/110/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/110&quot;&gt;#110&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;/v1/messages&lt;/code&gt;: the reasoning comes as a thinking block before the text block, in whole replies and in streams, and &lt;code&gt;thinking: {&quot;type&quot;: &quot;disabled&quot;}&lt;/code&gt; turns thinking off. A whole &lt;code&gt;/v1/chat/completions&lt;/code&gt; reply that ends in tool calls gets &lt;code&gt;reasoning_content&lt;/code&gt; and a clean &lt;code&gt;content&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6654968190&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/135&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/135/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/135&quot;&gt;#135&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;cargo binstall rusting_strata&lt;/code&gt; installs the release binary (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6681924790&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/146&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/146/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/146&quot;&gt;#146&lt;/a&gt;). A &lt;code&gt;v*&lt;/code&gt; tag now also publishes the crate to crates.io.&lt;/li&gt;
+&lt;li&gt;README: an Intel Arc B580 runs on Vulkan (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6617304049&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/110&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/110/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/110&quot;&gt;#110&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Faster&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;GTX 16 series and other Turing cards without tensor cores (TU116/TU117) use a CUDA-core path for the f16 prefill GEMM and the prefill attention. On a GTX 1660 SUPER, prefill went from 103 to 214 tok/s at pp 4096 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6654965863&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/134&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/134/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/134&quot;&gt;#134&lt;/a&gt;). &lt;code&gt;STRATA_GEMM_FMA&lt;/code&gt; picks it on any sm_75 card; &lt;code&gt;STRATA_GEMM_TC=1&lt;/code&gt; keeps the tensor-core path.&lt;/li&gt;
+&lt;li&gt;Inkling 2: decode attention on a quantized KV cache reads each value by its cache row, and a q4 cache gets a 128-key kernel (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6658719450&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/137&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/pull/137/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/pull/137&quot;&gt;#137&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;GigaChat 4: faster indexer scores in the prefill past 2048 keys.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Qwen3: a reply that opens its own think block is split into reasoning, and &lt;code&gt;enable_thinking: false&lt;/code&gt; closes the block in the prompt.&lt;/li&gt;
+&lt;li&gt;LoRA: a dense adapter is applied on all threads, and it is refused when its F32 copies do not fit in RAM (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6670574812&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/142&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/142/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/142&quot;&gt;#142&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;CUDA: NVRTC is also looked for in the toolkit folders on Linux (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6408625035&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/41&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/41/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/41&quot;&gt;#41&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;docs: a memory limit outside the container&#39;s cgroup namespace (Docker inside LXC) is not seen. Give the container &lt;code&gt;--memory&lt;/code&gt;, or set &lt;code&gt;STRATA_PRELOAD=0&lt;/code&gt; and &lt;code&gt;STRATA_DIRECT_ROWS=1&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6654088196&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/132&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/132/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/132&quot;&gt;#132&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1413067901/v1.4.3</id>
+    <updated>2026-12-02T07:57:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.4.3"/>
+    <title>v1.4.3</title>
+    <content type="html">&lt;h2&gt;RustingStrata 1.4.3&lt;/h2&gt;
+&lt;h3&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;GigaChat 4 (37B-A4B) runs with its own forward on &lt;code&gt;chat&lt;/code&gt;, &lt;code&gt;generate&lt;/code&gt;, &lt;code&gt;serve&lt;/code&gt;, &lt;code&gt;score&lt;/code&gt;, &lt;code&gt;bench&lt;/code&gt; and &lt;code&gt;check&lt;/code&gt;. The attention, the lightning indexer and the DeltaNet layers of a prompt run on the GPU; &lt;code&gt;STRATA_GIGA_CPU_ATTN=1&lt;/code&gt; keeps the attention and the indexer on the CPU. &lt;code&gt;--mtp 1&lt;/code&gt; drafts one token a step with the MTP block of the file (greedy, GPU, no grammar; off by default). Teacher-forced against llama.cpp over 20 prompts, 625 of 640 top tokens agree. In this release it is still slower than llama.cpp: as servers on the RTX 3060, prefill / decode 259 / 32.3 tok/s at 0.7k against 281 / 37.2. docs/BENCHMARKS.md has the entry.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt;: &lt;code&gt;--slot-save-path DIR&lt;/code&gt; and &lt;code&gt;POST /slots/{id}?action=save|restore|erase&lt;/code&gt;, as in llama-server. A slot&#39;s cached prompt goes to a file and back; admin keys only. Other architectures answer 501.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--preset FILE&lt;/code&gt; on every command: a TOML file with the same flag names. CLI flags win, keys of other commands are skipped, and an unknown key is an error. A load prints one &lt;code&gt;settings:&lt;/code&gt; line that says where each value came from. &lt;code&gt;calibrate --preset&lt;/code&gt; writes what it found into that file.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;serve&lt;/code&gt;: a chat message with the OpenAI role &lt;code&gt;developer&lt;/code&gt; is read as a system message. It was refused with &lt;code&gt;unknown role &quot;developer&quot;&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6655750493&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/RustingStudio/RustingStrata/issues/136&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/RustingStudio/RustingStrata/issues/136/hovercard&quot; href=&quot;https://github.com/RustingStudio/RustingStrata/issues/136&quot;&gt;#136&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;The page cache preload counts &lt;code&gt;MemAvailable&lt;/code&gt;, not &lt;code&gt;MemTotal&lt;/code&gt;. A 22 GB file on a 30 GB desktop with 20 GB available thrashed when it was preloaded.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+</feed>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Qwen4-35b-a3b first useful local model; on my RTX3060 12 GB VRAM - jeena.net</title>
+	
+	<link rel="alternate" type="application/atom+xml" title="Blog" href="https://jeena.net/posts.atom" />
+	<link rel="alternate" type="application/atom+xml" title="Notes" href="https://jeena.net/notes.atom" />
+	<link rel="alternate" type="application/atom+xml" title="Photos" href="https://jeena.net/photos.atom" />
+    <link rel="alternate" type="application/rss+xml" title="Podcast" href="https://jeena.net/pods.rss" />
+    <link rel="alternate" type="application/atom+xml" title="Combined" href="https://jeena.net/all.atom" />
+	<!--[if lte IE 8]><script src="/javascripts/html5.js"></script><![endif]-->
+	<meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+	<link rel="apple-touch-icon" href="/avatar.jpg">
+
+	<link rel="openid.server" href="http://www.clavid.com/provider/openid">
+	<link rel="openid2.provider" href="http://www.clavid.com/provider/openid">
+	<link rel="openid.delegate" href="http://jeena.clavid.com">
+	<link rel="openid2.local_id" href="http://jeena.clavid.com">
+	<link rel="authorization_endpoint" href="https://jeena.net/indieauth">
+    <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
+	<link rel="micropub" href="https://jeena.net/pub">
+
+	<link type="text/plain" rel="author" href="/humans.txt">
+	<meta name="Description" content="It&#39;s very good, does everything I ask it to do">
+
+	
+	<link rel="stylesheet" href="https://jeena.net/assets/application-1be75aad309c0f0326666714d9723f61e4bd44efa4ee5ed42efc71c75d4aa5a0.css" media="all" />
+
+	
+
+	
+	
+	<script src="https://jeena.net/assets/previous-next-80d206d9e9ce25b7b417164ec9eef48dcd5b3971ca10d6fc7f31415d287ce825.js" defer="defer"></script>
+
+	<meta property="og:title" content="Qwen4-35b-a3b first useful local model; on my RTX3060 12 GB VRAM">
+	<meta property="og:image" content="">
+	<meta property="og:type" content="website">
+</head>
+<body>
+<header>
+	<a href="/">home</a> /
+	<a rel="feed" href="/posts">blog</a>
+	 /
+	<a rel="feed" href="/pods">podcasts</a> /
+	<a rel="feed" href="/notes">notes</a>
+	 /
+	<a rel="feed" href="/photos">photos</a>
+	 /
+	<a rel="me" href="/about">about</a> /
+	<a href="/more">more</a>
+</header>
+
+
+
+
+<article class="h-entry h-as-article">
+	<header>
+		<hgroup class="p-name">
+		<h1>
+			<a class="u-url" href="/qwen4-35b-a3b">Qwen4-35b-a3b first useful local model</a>
+		</h1>
+			<h2>on my RTX3060 12 GB VRAM</h2>
+	</hgroup>
+		<p class="details">
+			Posted
+			<time class="dt-published" datetime="2026-12-05T07:35:19Z">2 days ago</time>
+			<time class="dt-updated hidden" datetime="2026-12-05T08:35:20Z">2026-12-05 08:35:20</time>
+			by
+			<span class="h-card p-author">
+				<a rel="author" class="p-name u-url" href="/">Jeena</a>
+				<img width="25" src="/avatar.jpg" alt="Jeena" class="u-photo noborder">
+			</span>
+		</p>
+	</header>
+	<aside class="p-summary">It&#39;s very good, does everything I ask it to do</aside>
+	<div class="e-content">
+		<p>In February 2025 I decided to buy / build a PC. I had local AI in mind but back then there was not much you could run on it, so I didn't want to spend too much, my budget for the whole build was around $1000. Because of that I also only bought 32 GB RAM and thought a year later I can always upgrade ... Anyway I bought the RTX3060 because it was the card with the biggest VRAM (12 GB) which still fit into my budget. Even back then the used ones were almost as expensive as the new ones so I bought it new.</p>
+
+<p><img src="/images/2026/pc-rutherford.jpeg" alt="Inside of my Computer, Geforce RTX, Crossair RM750e" /></p>
+
+<h2>Local AI models</h2>
+
+<p>I've been tinkering with local models ever since but they were always fairly bad and were constantly failing any agentic work in OpenCode and then later Pi. But the last couple of weeks things started changing, the first big thing was <a href="https://prismml.com/news/bonsai-2-27b">Bonsai 2</a> which squeezed Qwen 3.8 27B so much that it fit on my card, it was amazing. Then <a href="https://github.com/Niko1221/Strata">Strata</a> made it possible to run this huge Qwen3.8-Flash-Next on my little card by reshuffling where what was so not everything was necessary to be in VRAM, this blew my mind! Both of them were fairly slow around 20 tokens / second, but come on, it's a small card and I only have 32 GB of RAM, it's a miracle that Strata even started.</p>
+
+<h2>Qwen-4-35B-A3B</h2>
+
+<p>And then yesterday <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen-4-35B-A3B</a> finally arrived, we knew that the new Architecture would be even more sophisticated and pull in all the cool things which have been in development, but I didn't expect it to be so extreme while still running on my 12 GB VRAM + 32 GB RAM computer, let alone at the speed I was able to squeeze out of it and keeping the quality so high that it surpasses all the other models I ever tested.</p>
+
+<h3>What I used it for</h3>
+
+<p>What is so impressive is that it has successfully done any of the tasks I threw at it, tasks like:</p>
+
+<ul>
+<li>Find me the closest place I can buy a christmas tree. It has access to a knowledge base with my adress here in Korea and had to use naver and check the adresses, etc. It found one just 10 minutes away, while my wife was constantly proclaiming that they only sell plastic christmas trees in South Korea.</li>
+<li>Write me a guitar tuner which runs in the browser and uses the microphone, I couldn't find my tuner and the guitar was just too out of tune to tune it by ear. While <code>deepseek-v4.1-flash:1017</code> on ollama cloud did it in a one shot, I had to push it a little when it decided that the microphone in LibreWolf was stuck somehow while it just had a bug in it's code, but then it also did it and it worked fine.</li>
+<li>Add todo's to my CalDav todo, it understood the skill which was already there and used the tools without any problems to do it.</li>
+<li>Check if my <a href="https://git.jeena.net/jeena/jtube-tv/">JTube TV</a> app is compatible with the changes in the new <a href="https://github.com/Chocobozzz/PeerTube/releases/tag/v9.0.0">PeerTube 9.0.0</a> release, because some of the API had breaking changes, it found all the endpoints the app uses and checked the new version for changes since 8.3.2 which we used to test against before and correctly explained that there is no breaking change for us.</li>
+<li>Do research if I can use my RTX3060 at home as a encoding node for my PeerTube instance hosted in Germany. It tested the speed, it correctly explained that the download and upload will take quite some time between the continents but calculated that it's still a win in time because of how long it would take the server to transcode it on CPU. I still need to implement it to test if it's assumptions are correct but it sounds reasonable to be able to start trying it.</li>
+</ul>
+
+
+<h3>The speed 71 t/s</h3>
+
+<p>Oh and I didn't tell you about the speed yet. While <code>deepseek-v4.1-flash:1017</code> on ollama cloud does around 300 tokens / second, when I installed <code>Qwen4-35B-A3B</code> it was with 37 tokens / second already faster than any of the other local models I had, the fastests were up to in the mid 20's token / second.</p>
+
+<p>After using my VRAM as the Mixture of Experts Cache with <code>-cmoe --moe-cache-mib 2800 -ub 1024</code> It went up to 60 tokens / second. And a bit more tinkering to set the KV to <code>q8_0 K / q4_0 V</code> (basically setting the V part to 4 quants or what it is called) and setting the multi token prediction to <code>MTP n=1</code> I was up at around 71 tokens per second for most of the things I was throwing at it.</p>
+
+<h3>1M Context</h3>
+
+<p>One more extreme cool thing about this model is how it deals with the context. Context was with my card always kind of the biggest problem which prevented me from really using any of those models for useful things, ever if they were capable of doing things, they just constantly ran out of context and were compacting and losing important information. But this one can go up to 1M of context which is the same as the frontier models from Anthropic and OpenAI. I tried it and it works as a demo, it just needs too much space on my card so a lot of experts need to move off the VRAM which slows it down, and I really don't need such a big one. But 500K works fine and with 262K there is not much impact on the speed, and anything over 200K I feel works well enough for most of the things I'm usually doing.</p>
+
+<h3>n-gram Table</h3>
+
+<p>Oh let's also quickly mention the n-gram table which is a lookup table for words which usually sit together so you don't need to infer them but there is this big lookup table which just takes them like they are and it doesn't need to sit in VRAM and neither RAM, the SSD is fast enough to deliver them. This makes also a portion of the speed.</p>
+
+<h3>Vision: Images and Video</h3>
+
+<p>It also has vision, both for images and video! My harness sadly only can handle images natively.</p>
+
+<p>For video I had to make a skill which will send the video to the API endpoint directly though a python script. Native mode costs about 32 tokens per frame here, stills about 120, because the video path downscales harder. A minute natively is roughly 8k prompt tokens. But to be honest it is somehow extremely slow. I tested it with a 15s video and it took it 2.5 minutes to look at it and describe what is happening. I was looking at nvtop and saw that most of the things were happening on the CPU, only every couple of seconds there was a spike on the GPU. In the end it described very well what was happening in the video when something changed, and even details about clothes, glasses, beard, etc. It's slow but accurate, but the speed is important for video editing, which I'd like to use it for, so yeah let's see.</p>
+
+<h2>My Setup</h2>
+
+<h3>Hardware</h3>
+
+<ul>
+<li>RTX3060 12 GB VRAM (only used for inference, everything else is on the iGPU)</li>
+<li>i5-14600K</li>
+<li>32 GB RAM</li>
+<li>2 TB NVMe</li>
+</ul>
+
+
+<h3>Runtime</h3>
+
+<p>I'm using the <code>UD-IQ2_XXS</code> quant which is the biggest which fits onto my card. I run it with llama.cpp master, because they just merged everything needed to run it during the last week:</p>
+
+<table>
+  <thead>
+    <tr><th>Flag</th><th>Value</th><th>Why it is there</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--lazy-mode auto</code></td><td>auto</td><td>Keeps the 11.5 GB n-gram table on disk and reads rows on demand</td></tr>
+    <tr><td><code>-cmoe --moe-cache-mib</code></td><td>2800</td><td>Routed experts live in host RAM, the card keeps an LRU cache of the hot ones, 2800 leaves room for the drafter</td></tr>
+    <tr><td><code>-ub</code></td><td>1024</td><td>The largest ubatch that fits beside the cache</td></tr>
+    <tr><td><code>--spec-type draft-mtp</code></td><td>draft-mtp</td><td>Speculative decoding from the model's own MTP block 40</td></tr>
+    <tr><td><code>--spec-draft-n-max</code></td><td>1</td><td>One drafted token per step</td></tr>
+    <tr><td><code>-ctk</code> / <code>-ctv</code></td><td>q8_0 / q4_0</td><td>V at 4 bits frees 1.4 GB at 256k, which pays for the drafter. K stays at 8 bits because it tolerates 4 bits worse.</td></tr>
+    <tr><td><code>--mmproj</code></td><td>mmproj-Qwen4-35B-A3B-Q8_0.gguf</td><td>vision projector</td></tr>
+    <tr><td><code>--no-mmproj-offload</code></td><td>on</td><td>Runs the 614 MB vision encoder on the CPU. Costs about 50 MiB of VRAM instead of 0.6 GB, and images are read a few times a day.</td></tr>
+  </tbody>
+</table>
+
+
+<p>I was testing the numbers up and down and this is what happened to work the best on my hardware. The file is 35B parameters but only about 3B run per token.</p>
+
+<h3>Software</h3>
+
+<ul>
+<li><a href="https://llama-swap.ai/">llama-swap</a> helps me switching between the different engines like strata, and the different llama.cpp forks and builds</li>
+<li><a href="https://pi.dev">pi</a> is my harness of choice</li>
+</ul>
+
+
+<p>All in all I'm extremely happy with it, for the first time I have the feeling that it's possible to use this one for most of the things I'm using my agents for. For coding I will still use deepseek-v4.1-flash:1017 on ollama cloud. But especially for sensitive things like my Knowledge Base work, work on taxes, family documents it's probably my new go-to model. Perhaps I could even use it for work stuff because I often run out of cloud tokens and don't want to send work stuff off my computer to some cloud provider which is not allowed for work things.</p>
+	</div>
+
+	
+
+	<form action="" method="POST" class="webmention-form">
+  <p>Have you written a response? Let me know the URL:</p>
+  <p>
+    <input name="source" placeholder="http://example.com/something.html">
+    <button>Send</button>
+    <input type="hidden" name="target" value="https://jeena.net/qwen4-35b-a3b">
+    <input type="hidden" name="browser" value="true">
+  </p>
+  <p><sub>There's also <a href="http://webmention.org">indie comments (webmentions)</a> support.</sub></p>
+</form>
+
+
+</article>
+
+
+
+</body>
+</html>

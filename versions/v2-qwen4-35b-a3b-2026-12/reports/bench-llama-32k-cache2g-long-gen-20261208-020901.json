@@ -1,0 +1,22 @@
+﻿{
+    "label":  "llama-32k-cache2g-long-gen",
+    "timestamp":  "2026-12-08T02:09:01+08:00",
+    "model":  "qwen4-35b-a3b",
+    "port":  8080,
+    "max_tokens":  192,
+    "temperature":  0,
+    "prompt_chars":  39058,
+    "wall_ms":  51004,
+    "prompt_tokens":  24324,
+    "prompt_ms":  48255.64,
+    "prefill_tok_s":  504.0654315226158,
+    "predicted_tokens":  82,
+    "predicted_ms":  2683.801,
+    "decode_tok_s":  30.181075273464764,
+    "ttft_ms_approx":  48289,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7134,
+    "peak_ram_mib":  16090,
+    "sample_count":  63,
+    "answer":  "我已完整阅读了这份资料。该资料共 508 段，每一段的内容完全相同，均为填充上下文的占位文本，明确声明\"不承载关键信息\"。其描述的唯一内容是：系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态，并将所有读数写入本地日志、不做上传。除此之外，资料中没有任何其他实质性信息。"
+}

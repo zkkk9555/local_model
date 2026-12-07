@@ -1,0 +1,93 @@
+{
+  "url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33789",
+  "repository_url": "https://api.github.com/repos/ggml-org/llama.cpp",
+  "labels_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33789/labels{/name}",
+  "comments_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33789/comments",
+  "events_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33789/events",
+  "html_url": "https://github.com/ggml-org/llama.cpp/issues/33789",
+  "id": 6809633593,
+  "node_id": "I_kwDOJH_K4M8AAAABleLDOQ",
+  "number": 33789,
+  "title": "[Bug]: Qwen4-35B-A3B crashes silently (exit code 1) on Windows when processing longer Chinese prompts (English prompts work fine)",
+  "user": {
+    "login": "RsRensan",
+    "id": 142155780,
+    "node_id": "U_kgDOCHkgBA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/142155780?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/RsRensan",
+    "html_url": "https://github.com/RsRensan",
+    "followers_url": "https://api.github.com/users/RsRensan/followers",
+    "following_url": "https://api.github.com/users/RsRensan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/RsRensan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/RsRensan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/RsRensan/subscriptions",
+    "organizations_url": "https://api.github.com/users/RsRensan/orgs",
+    "repos_url": "https://api.github.com/users/RsRensan/repos",
+    "events_url": "https://api.github.com/users/RsRensan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/RsRensan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 6140422687,
+      "node_id": "LA_kwDOJH_K4M8AAAABbf9qHw",
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/labels/bug-unconfirmed",
+      "name": "bug-unconfirmed",
+      "color": "FEF2C0",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 3,
+  "created_at": "2026-12-05T09:27:08Z",
+  "updated_at": "2026-12-06T04:16:21Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### Name and Version\n\n`b13002` (`llama-b13002-bin-win-cuda-12.4-x64.zip`) and `b13004` (`llama-b13004-bin-win-cuda-12.4-x64.zip`, commit `a105b1924`)\n\n### Operating systems\n\nWindows\n\n### GGML backends\n\nCUDA\n\n### Hardware\n\nWindows 11 x64, AMD Ryzen 7 9700X (8-Core, Zen 5), NVIDIA GeForce RTX 4070 SUPER (12 GB VRAM, Driver 617.42, CUDA UMD 13.4), 32 GB DDR5 RAM\n\n### Models\n\n`unsloth/Qwen4-35B-A3B-GGUF` (`UD-Q3_K_XL`, 2-shard split GGUF: shards `00001-of-00002` + `00002-of-00002`)\n\n### Problem description & steps to reproduce\n\n### Problem Description\nWhen running `unsloth/Qwen4-35B-A3B-GGUF` (`UD-Q3_K_XL`, 2-shard split GGUF) on Windows with CUDA 12.4 and `-ot per_layer_token_embd=CPU`: English prompts (even ~50-word requests) and very short Chinese prompts work normally (~11–25 t/s). Longer Chinese prompts (e.g., `\"你好，请用中文介绍一下你自己，大约50字。\"`) immediately crash `llama-server` / `llama-cli` with exit code 1 and no error message as soon as prompt processing begins.\n\n### Steps to Reproduce\n1. Start `llama-server.exe -m Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf -ot per_layer_token_embd=CPU --n-cpu-moe 36 -np 1 --ctx-size 16384 --host 0.0.0.0 --port 8080`\n2. Send English prompt `\"Hello, please introduce yourself in 50 words.\"` -> Works fine (~11.3 t/s, exit code 0).\n3. Send Chinese prompt `\"你好，请用中文介绍一下你自己，大约50字。\"` via API (UTF-8 JSON) or Web UI -> Server crashes immediately with exit code 1, connection closed, no error printed after `slot launch_slot_: id 0 | task 0 | processing task, is_child = 0`.\n\n### Already Ruled Out\nTested both `b13002` and `b13004`, `--load-mode mmap` and `--load-mode none`, `-fa off`, both `ggml-cpu-haswell.dll` and `ggml-cpu-x64.dll`, verified sufficient VRAM headroom (`--n-cpu-moe 36`, `-np 1`).\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n<details>\n<summary>Logs</summary>\n\n```console\nslot launch_slot_: id 0 | task 0 | processing task, is_child = 0\n# Process exits immediately with exit code 1 and no further error message printed.\n```\n\n</details>",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33789/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33789/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

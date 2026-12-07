@@ -1,0 +1,126 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+magnitudedev
+magnitude
+Repository navigation
+Code
+Issues
+39
+ (39)
+Pull requests
+26
+ (26)
+Discussions
+Actions
+Projects
+Security and quality
+Insights
+CUDA upload: out of memory (2) in a list grid's blocks when loading Qwen4-35B-A3B-NVFP4 on 8 GB RTX 4070 Laptop (Windows WDDM)
+ #375
+New issue
+Backlog
+Description
+ZYismydog
+opened 
+Summary
+
+Loading hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf consistently fails on an 8 GB RTX 4070 Laptop GPU (Windows WDDM) with:
+internal load failure: executor domain: a list grid's blocks: submission failed: CUDA upload: out of memory (2)
+
+Even though magnitude models show assesses the model as fitting (128K context, ~40 tok/s, GPU 4.6 GB / RAM 18.1 GB / SSD 21.9 GB), experts::bank::resize greedily grows the expert bank to consume almost all remaining VRAM (~5.9–6.0 GB used out of 7.8 GB usable), leaving insufficient VRAM for the subsequent a list grid's blocks CUDA upload.
+
+Disabling the DFlash2 drafter (drafter = none) frees ~1.2 GB after weight import, but experts::bank::resize simply grows even more aggressively (from 24 slots up to 40 slots), hitting the exact same OOM at ~5.99 GB VRAM.
+
+Environment
+Magnitude version: 0.3.18 and 0.3.19 (reproduced on both)
+OS: Windows x86-64 (WDDM)
+CPU: Intel Core i7-14700HX (8 P-cores, 28 logical CPUs)
+RAM: 32 GB (~18 GB free before load)
+GPU: NVIDIA GeForce RTX 4070 Laptop GPU (8188 MiB total, ~7948 MiB usable, 0 MiB used before load)
+NVIDIA Driver / CUDA: Driver 616.56 / CUDA UMD 13.4
+Model ID: hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf (revision 6205f4e2717c518d64219e7e67013b1553b12290, with mmproj-BF16.gguf)
+Reproduction & Controlled Comparison
+Ensure GPU VRAM is completely free (0 MiB / 8188 MiB).
+Run magnitude models load hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf.
+Observe inference.log:
+
+Case A — Default (with DFlash2 drafter, 790 MB):
+
+moment="domain allocated": device_allocated_bytes=4840226816 (4.51 GB), device_room_bytes=2160093412 (2.01 GB)
+experts::bank::resize: Grown { holding: Experts, from: 11, to: 24, grown: 905969664 } (+0.84 GB)
+nvidia-smi during load: 5909 MiB / 8188 MiB (2040 MiB free)
+Failure: LoadFailed(Internal { reason: "executor domain: a list grid's blocks: submission failed: CUDA upload: out of memory (2)" })
+
+Case B — Drafter disabled (magnitude models drafter <id> none):
+
+moment="domain allocated": device_allocated_bytes=5593104384 (5.21 GB), device_room_bytes=3519395884 (3.28 GB)
+experts::bank::resize: Grown { holding: Experts, from: 30, to: 40, grown: 679477248 } (+0.63 GB)
+nvidia-smi during load: 5989 MiB / 8188 MiB (1960 MiB free)
+Failure: LoadFailed(Internal { reason: "executor domain: a list grid's blocks: submission failed: CUDA upload: out of memory (2)" })
+Relevant inference.log Excerpt (v0.3.19)
+INFO magnitude_executor::experts::bank::open: BankLayout VRAM raw stage not admitted: using 0 B SM-pull fallback slots=11 host_slots=220 h2d_gb_s=14.27 sm_pull_gb_s=9.60 vram_gb_s=216.2
+INFO magnitude_engine::execution: resident target imported in 50.60 s (908 distinct weights)
+INFO magnitude_engine::execution: state and domain allocation in 0.22 s
+INFO magnitude_engine::execution: load memory record={"moment":"domain allocated","device_allocated_bytes":4840226816,"device_room_bytes":2160093412}
+INFO magnitude_executor::experts::bank::resize: the expert bank's growth ended at 24 slots, a slot's mean over 13: claim 16.265 ms, join 0.169 ms: Grown { holding: Experts, from: 11, to: 24, grown: 905969664, refused: None }
+INFO magnitude_executor::domain: the experts are priced read="measured" lines="measured" pass="measured" tier_copy="measured" convert="measured"
+WARN inference worker ended: LoadFailed(Internal { reason: "executor domain: a list grid's blocks: submission failed: CUDA upload: out of memory (2)" })
+
+Expected Behavior
+
+experts::bank::resize should reserve enough VRAM headroom for a list grid's blocks (or fall back to fewer expert bank slots / smaller served context) so the assessed model loads successfully on 8 GB Windows WDDM GPUs.
+
+Activity
+thrgreenwald
+added a commit that references this issue 
+
+fix(cuda): prevent WDDM VRAM/shared-memory OOM on 8GB Windows GPUs (#375
+
+...
+73dafbf
+thrgreenwald commented 
+thrgreenwald
+Contributor
+
+@ZYismydog Thanks for the report and logs. We reproduced this on an 8 GB Windows GPU and fixed the memory bug on main. It will be in the next release shortly, let us know if Qwen4 35B loads cleanly on your 4070 once it drops
+
+Sign up for free
+ to join this conversation on GitHub. Already have an account? Sign in to comment
+Metadata
+Assignees
+No one assigned
+Labels
+No labels
+Type
+No type
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

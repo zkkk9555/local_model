@@ -1,0 +1,93 @@
+{
+  "url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33970",
+  "repository_url": "https://api.github.com/repos/ggml-org/llama.cpp",
+  "labels_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33970/labels{/name}",
+  "comments_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33970/comments",
+  "events_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33970/events",
+  "html_url": "https://github.com/ggml-org/llama.cpp/issues/33970",
+  "id": 6841454711,
+  "node_id": "I_kwDOJH_K4M8AAAABl8hQdw",
+  "number": 33970,
+  "title": "Misc. bug: default --cache-ram evicts mmap'd --n-cpu-moe experts on RAM-tight machines, requests slow from seconds to minutes",
+  "user": {
+    "login": "sbmthakur",
+    "id": 7949156,
+    "node_id": "MDQ6VXNlcjc5NDkxNTY=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7949156?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/sbmthakur",
+    "html_url": "https://github.com/sbmthakur",
+    "followers_url": "https://api.github.com/users/sbmthakur/followers",
+    "following_url": "https://api.github.com/users/sbmthakur/following{/other_user}",
+    "gists_url": "https://api.github.com/users/sbmthakur/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/sbmthakur/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/sbmthakur/subscriptions",
+    "organizations_url": "https://api.github.com/users/sbmthakur/orgs",
+    "repos_url": "https://api.github.com/users/sbmthakur/repos",
+    "events_url": "https://api.github.com/users/sbmthakur/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/sbmthakur/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 6140422687,
+      "node_id": "LA_kwDOJH_K4M8AAAABbf9qHw",
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/labels/bug-unconfirmed",
+      "name": "bug-unconfirmed",
+      "color": "FEF2C0",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-07T08:20:35Z",
+  "updated_at": "2026-12-07T08:24:58Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### Name and Version\n\n```\n$ llama-server --version\nversion: 1.1.0-dev (build 12973, commit 59b716523)\nbuilt with GNU 13.3.0 for Linux x86_64\n```\n\n`--cache-ram` still defaults to 8192 MiB on master (6606b17).\n\n### Operating systems\n\nLinux\n\n### Which llama.cpp modules do you know to be affected?\n\nllama-server\n\n### Command line\n\n```shell\nllama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --no-mmproj --device ROCm0 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --fit off -ngl 999 --n-cpu-moe 18 -t 6 --ctx-size 65536 --cache-type-k q8_0 --cache-type-v q8_0 -fa on --no-context-shift --parallel 1 --no-cont-batching -b 2048 -ub 2048 --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0\n```\n\n### Problem description & steps to reproduce\n\nwith `--n-cpu-moe` and mmap, the cpu-side experts are page cache, so growing anonymous memory evicts them and they get re-read from disk. the default `--cache-ram` does this on its own: on a 30 GB ram box, a stream of distinct prompts goes from about 3 s per request to several minutes within 20 requests.\n\nhardware is an RX 7900 XT 20 GB with 30 GB ram. repro script, stdlib python, linux only: https://github.com/sbmthakur/bench/blob/3ed190bc411225659af625a0a9593a70ce88006b/experiments/llamacpp-mmap-eviction/repro.py (run logs are in the same folder)\n\n```\n# 1. start llama-server with the command above, then\npython3 repro.py prompts --n 60\n# 2. restart with --cache-ram 0 added, run it again\npython3 repro.py prompts --n 60\n```\n\nwith the default cache only 19 of the 60 requests finished in 25 min, request 19 took 364 s, and `MemAvailable` fell from 25.8 to 21.3 GiB. with `--cache-ram 0` all 60 finished in 3.3 min and `MemAvailable` stayed flat.\n\n\n`--load-mode none` avoids it more generally, since the experts then live in a host buffer that can't be evicted like cache. with `--cache-ram 0` and a separate process holding 14 GiB for 10 s during a request (`repro.py anon --gib 14`), that request took 180 s with mmap and 11 s with `--load-mode none`.\n\nram has to be tight relative to the model to see this. i've only run it on this machine.\n\nthe loader already suggests `--load-mode none` in this setup, but as a speed tip, not as \"these weights can be evicted\":\n\nhttps://github.com/ggml-org/llama.cpp/blob/6606b17dd38199a6320ea788536ab14007ebe60c/src/llama-model-loader.cpp#L1397-L1402\n\na warning when `--cache-ram` is at its default with cpu-overridden mmap'd weights, or rewording that loader warning, would make this much easier to find. #33914 is related but about keeping ram free for other apps.\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n<details>\n<summary>Logs</summary>\n<!-- Copy-pasted short logs go into the \"console\" area here -->\n\nrequest 20 of step 1, default `--cache-ram`:\n\n```console\n18.27.385.708 I slot print_timing: id  0 | task 1157 | prompt processing, n_tokens =   3012, progress = 1.00, t = 343.10 s / 8.78 tokens per second\n```\n</details>\n\n<!-- Long logs that you upload as files go here, outside the \"console\" area -->\n\n_Written with Claude_\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33970/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/33970/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

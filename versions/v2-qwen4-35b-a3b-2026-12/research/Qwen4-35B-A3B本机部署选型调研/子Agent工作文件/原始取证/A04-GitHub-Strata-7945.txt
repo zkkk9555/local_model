@@ -1,0 +1,106 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+Niko1221
+Strata
+Repository navigation
+Code
+Issues
+1.4k
+ (1.4k)
+Pull requests
+1.1k
+ (1.1k)
+Actions
+Projects
+Security and quality
+Insights
+[Engine] Findings: Qwen4-35B-A3B UD-Q4_K_XL on a single RTX 4060 8 GB (Ada, OCuLink x4)
+ #7945
+New issue
+Backlog
+Description
+motobita
+opened 
+
+Qwen4-35B-A3B UD-Q4_K_XL on a single RTX 4060 8 GB via Strata q4_lite — config and measured numbers
+
+Correction (6 Dec 2026) — the decode column. The speed table below was computed client-side (decode = generated tokens ÷ time between the first and the last streamed chunk). On this engine the first content chunk arrives only after generation has finished (its server buffers the answer), so that window is shorter than the real generation and decode came out ~2.5× too high. The engine's own timings (strata serve: prompt N tokens = … read in X ms (…), M generated in Y ms (Z tok/s)) for the same prompts on the same box are: 51.3 tok/s at 9 048, 53.7 at 18 111, 52.2 at 36 283, 54.1 at 54 455, and 55.1 on the 19 040-token / 512-token single shot. Prefill stands as published (1.4–1.55k tok/s); real decode is ~51–55 tok/s, not 101–134. Numbers below are corrected; the two rejected-configuration notes keep their direction but their absolute decode figures were measured with the same client-side method and should be read as estimates.
+
+Hardware: RTX 4060 8 GB in an OCuLink x4 dock (6.7 GB/s host→device measured), 59 GB RAM, Ubuntu 26.04. Engine: Strata 0.2.26 / engine 0.1.74, prebuilt strata-q4-lite CUDA 13 package. Context served: 65 536 tokens.
+
+Weights: Unsloth UD-Q4_K_XL (24.72 GB shard 1 + 11.52 GB shard 2). The published file needs the three conversions from docs/QWEN4_35B.md:
+
+qwen4_split_gguf.py --gguf ...-00001-of-00002.gguf --out qwen4-35b-a3b-trunk40.gguf (40-block trunk view: cuts block_count, nextn_predict_layers, compress_ratios, recurrent_layers, splits the merged tensors; drops blk.40 and the PLE table)
+iq_pack.py --gguf qwen4-35b-a3b-trunk40.gguf --out pack-trunk40 --compat-bf16
+make_profile.py --no-base --n-layer 40 --n-expert 256 --out expert-profile.bin
+
+Engine arguments (served through strata_control, OpenAI-compatible endpoint):
+
+--pack pack-trunk40
+--native qwen4-35b-a3b-trunk40.gguf
+--native-dense-gguf qwen4-35b-a3b-trunk40.gguf
+--ple-gguf Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+--expert-profile expert-profile.bin --expert-cache auto
+--prefill 4096 --spec 2 --max-context 65536 --kv int8 --vram-reserve-mib 512
+
+
+VRAM in steady state: 7.2 / 8.2 GiB — dense native 1.77 GiB (496 projections), IQ4_NL token embedding 273 MiB, Q6_K head 417 MB, the rest is the expert cache (1 645 pairs resident, 218 admitted over the PCIe share).
+
+Measured with distinct prompts (no prefix reuse), 128–160 generated tokens each, engine-reported timings:
+
+prompt	prefill time (engine)	prefill (engine)	decode (engine)
+9 048 tok	6.5 s	1 396 tok/s	51.3 tok/s
+18 111 tok	11.9 s	1 524 tok/s	53.7 tok/s
+36 283 tok	23.4 s	1 551 tok/s	52.2 tok/s
+54 455 tok	35.6 s	1 528 tok/s	54.1 tok/s
+
+Single-shot engine bench, 19 040-token prompt and 512 generated tokens: prefill 1 539 tok/s, decode 55.1 tok/s (--prefill 4096; with --prefill 2048 the same comparison measured +21% prefill and +11% decode for the larger chunk, in client-side terms).
+
+What did not pay off on 8 GB:
+
+--prefill 8192 refuses to start: prefill: device buffers for a chunk of 8192 tokens do not fit (14 MiB free at the failure). 4096 is the ceiling on this card.
+The MTP sidecar converted with mtp_qwen4_rt.py --gguf mtp-Qwen4-35B-A3B-Q8_0.gguf --out mtp/rt, then --mtp mtp/rt --spec 4 --mtp-q4 all: it takes 2 526 MiB of VRAM and pushes the expert cache off the card; draft acceptance in the first window was 0/12 at spec 4, and throughput dropped by roughly a factor of three against the same run without it. Without VRAM headroom the sidecar is a loss, not the +15% reported upstream.
+
+Note for anyone converting: the strata binary in the q4_lite package takes the flags directly (no generate subcommand), and a native IQ pack also requires --spec T (T ≥ 2) and --prefill, otherwise the engine refuses at startup.
+
+Activity
+Sign up for free
+ to join this conversation on GitHub. Already have an account? Sign in to comment
+Metadata
+Assignees
+No one assigned
+Labels
+No labels
+Type
+No type
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

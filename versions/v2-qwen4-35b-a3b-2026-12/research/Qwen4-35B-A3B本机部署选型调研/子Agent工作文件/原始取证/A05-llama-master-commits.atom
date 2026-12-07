@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:/ggml-org/llama.cpp/commits/master</id>
+  <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commits/master"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/ggml-org/llama.cpp/commits/master.atom"/>
+  <title>Recent Commits to llama.cpp:master</title>
+  <updated>2026-12-07T15:01:49Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/a9d9b7e28652799f30aae1dafb540fb4231bf034</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/a9d9b7e28652799f30aae1dafb540fb4231bf034"/>
+    <title>
+        webgpu : use Taylor series for webgpu ELU, XIELU, and EXPM1 (#33867)
+    </title>
+    <updated>2026-12-07T15:01:49Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/114891155?s=30&amp;v=4"/>
+    <author>
+      <name>trisslazaj</name>
+      <uri>https://github.com/trisslazaj</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;webgpu : use Taylor series for webgpu ELU, XIELU, and EXPM1 (#33867)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/ad10e73c02be55c30a95a0ba1e71709fb47721ec</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/ad10e73c02be55c30a95a0ba1e71709fb47721ec"/>
+    <title>
+        jinja : write floats as Python&#39;s str() in {{ x }} (#33820)
+    </title>
+    <updated>2026-12-07T14:51:33Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/183862721?s=30&amp;v=4"/>
+    <author>
+      <name>THuynh-91</name>
+      <uri>https://github.com/THuynh-91</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;jinja : write floats as Python&amp;#39;s str() in {{ x }} (#33820)
+
+Assisted-by: Claude Opus 5.5&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/309dc3403ad7ce504ef0dec3d3cae079d08e0616</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/309dc3403ad7ce504ef0dec3d3cae079d08e0616"/>
+    <title>
+        sycl : support weight scales in MUL_MAT and MUL_MAT_ID (#33385)
+    </title>
+    <updated>2026-12-07T14:00:51Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/15372623?s=30&amp;v=4"/>
+    <author>
+      <name>KeganHollern</name>
+      <uri>https://github.com/KeganHollern</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;sycl : support weight scales in MUL_MAT and MUL_MAT_ID (#33385)
+
+Follow-up to #28898. Add device-side F32 post-scaling for MUL_MAT and MUL_MAT_ID when src0 carries a weight scale, relax supports_op for non-split F32 outputs, and skip GLU fusion when either gate or up has a weight scale.
+
+Assisted-by: Antigravity&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/b40e0def70e260e59b1e065c9877db04197a2b08</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/b40e0def70e260e59b1e065c9877db04197a2b08"/>
+    <title>
+        server : clear the prompt of slots aborted by a failed decode (#33777)
+    </title>
+    <updated>2026-12-07T13:36:49Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2929750?s=30&amp;v=4"/>
+    <author>
+      <name>am17an</name>
+      <uri>https://github.com/am17an</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;server : clear the prompt of slots aborted by a failed decode (#33777)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/aace1f59402c58ada651eb08b736b2edaac597d0</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/aace1f59402c58ada651eb08b736b2edaac597d0"/>
+    <title>
+        vulkan : fix ROUND for values just below 0.5 and large odd integers (…
+    </title>
+    <updated>2026-12-07T12:23:07Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/356476604?s=30&amp;v=4"/>
+    <author>
+      <name>Jazeupoi</name>
+      <uri>https://github.com/Jazeupoi</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;vulkan : fix ROUND for values just below 0.5 and large odd integers (#33528)
+
+* vulkan : fix ROUND for values just below 0.5 and large odd integers
+
+* tests : drop the ROUND edge-value case
+
+WebGPU and et round these values differently from the CPU, so the case
+would fail their CI. This PR now changes only the Vulkan shader.
+
+Assisted-by: Claude Code&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/9ffa84fc828649e7535f5ebb26ac24c32c7d6a78</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/9ffa84fc828649e7535f5ebb26ac24c32c7d6a78"/>
+    <title>
+        Don&#39;t fetch experts with direct I/O if already pinned (#33966)
+    </title>
+    <updated>2026-12-07T12:18:38Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/52341457?s=30&amp;v=4"/>
+    <author>
+      <name>gaugarg-nv</name>
+      <uri>https://github.com/gaugarg-nv</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Don&amp;#39;t fetch experts with direct I/O if already pinned (#33966)
+
+* Don&amp;#39;t fetch experts with direct I/O if already pinned
+
+* Move pinning logic to llama-moe-cache&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/321f8bba09dd4a305606f23f4f4318e45c57ebde</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/321f8bba09dd4a305606f23f4f4318e45c57ebde"/>
+    <title>
+        model : fix grovemoe adjugate experts input and routing weights (#33071)
+    </title>
+    <updated>2026-12-07T12:13:08Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/234872336?s=30&amp;v=4"/>
+    <author>
+      <name>taking-lying-flat</name>
+      <uri>https://github.com/taking-lying-flat</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;model : fix grovemoe adjugate experts input and routing weights (#33071)
+
+* grovemoe : fix adjugate experts input and routing weights
+
+Assisted-by: Claude Code
+
+* grovemoe : validate groups and preserve adjugate top-k
+
+Assisted-by: Codex&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/b3dceabe756c8720ebaf771e2c4dc3d0f80fb71e</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/b3dceabe756c8720ebaf771e2c4dc3d0f80fb71e"/>
+    <title>
+        jinja : fix value_compare ignoring op for other value pairs (#33884)
+    </title>
+    <updated>2026-12-07T11:49:15Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/149370145?s=30&amp;v=4"/>
+    <author>
+      <name>startGalway</name>
+      <uri>https://github.com/startGalway</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;jinja : fix value_compare ignoring op for other value pairs (#33884)
+
+Assisted-by: Qoder&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/5bc3f57a4c96b5dc1e3537404643a969db190c2e</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/5bc3f57a4c96b5dc1e3537404643a969db190c2e"/>
+    <title>
+        model, convert : support untied lm_head for command-r and cohere2 (#3…
+    </title>
+    <updated>2026-12-07T11:31:38Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/215686703?s=30&amp;v=4"/>
+    <author>
+      <name>Parrotools</name>
+      <uri>https://github.com/Parrotools</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;model, convert : support untied lm_head for command-r and cohere2 (#33896)
+
+Co-authored-by: Parrotools &amp;lt;parrotools@users.noreply.github.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/610149b69c60efb6182ec92b3d20fcbe51a58a5e</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/610149b69c60efb6182ec92b3d20fcbe51a58a5e"/>
+    <title>
+        ui: the context gauge shows what fills the context, and changing tool…
+    </title>
+    <updated>2026-12-07T11:24:10Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/37627284?s=30&amp;v=4"/>
+    <author>
+      <name>allozaur</name>
+      <uri>https://github.com/allozaur</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;ui: the context gauge shows what fills the context, and changing tools mid-conversation asks first (#33964)
+
+The context gauge&amp;#39;s panel breaks the context down by what fills it: the
+messages, the system prompt and each group of tools the model is given,
+counted with the model&amp;#39;s tokenizer through /tokenize, and roughly from
+their length until a loaded model counts them.
+
+Tools stay a static list given at the start of a conversation, so turning
+one on or off once the model has answered changes the start of the prompt,
+and the next message processes the whole conversation again. Every tools
+switch now asks first in an alert, once until the next message, and the
+switches show the tools&amp;#39; real state while it asks.
+
+Assisted-by: Claude (Opus 5.5 Medium)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/8387d233a5c1024f236c53ce6d9dea8087deb535</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/8387d233a5c1024f236c53ce6d9dea8087deb535"/>
+    <title>
+        ui: one source of truth for duplicated constants, enums and helpers (…
+    </title>
+    <updated>2026-12-07T10:36:01Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/37627284?s=30&amp;v=4"/>
+    <author>
+      <name>allozaur</name>
+      <uri>https://github.com/allozaur</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;ui: one source of truth for duplicated constants, enums and helpers (#33984)
+
+* ui: keep one KeyboardKey enum, in Llama UI
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: take the Hub constants and headers from the Hugging Face package
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: re-export TOOL_ARG_PATH_KEYS from the harness
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: export the SSE markers from the harness client
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: build UI_DATA_ATTRS on Llama UI&amp;#39;s and use it in the sidebar drag
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: alias AgenticSectionType to the harness&amp;#39;s TraceStepType
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: fold duplicate MIME and entry-type enums, rename the app&amp;#39;s download progress type
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: add HTTP_STATUS and use shared constants for status, JSON header and seconds
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: share isAbortError and memoizeBounded from the harness, rename the file-level isPdfFile
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: merge the SVG and WebP to PNG converters into one image-to-png helper
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: give the repeated UI strings one home
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: name PDF and data URL helpers the way the rest of the app does
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: keep the app&amp;#39;s HEADERS free of the opt-in Hugging Face package
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: fix the chat-only build and type checks after the dedupe
+
+Assisted-by: Claude Code (Sonnet 5.5)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/ebbaef190e5b4d930529f4bff61af9ed7020dfa7</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/ebbaef190e5b4d930529f4bff61af9ed7020dfa7"/>
+    <title>
+        ui: merge near-duplicate components and hooks (#33983)
+    </title>
+    <updated>2026-12-07T10:19:43Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/37627284?s=30&amp;v=4"/>
+    <author>
+      <name>allozaur</name>
+      <uri>https://github.com/allozaur</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;ui: merge near-duplicate components and hooks (#33983)
+
+* ui: build the model download chip and row on Llama UI&amp;#39;s ModelQuantChip and ModelQuantRow
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: share the settings search, API key and device filter between the dialog and the sheet
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: share the model and prompt deep links between the start page and a chat
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: move the add menu&amp;#39;s supported-modality badges into useAttachmentMenu
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: reuse InputWithSuggestions for the MCP prompt arguments
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: share the conversation name search between the export picker and the import result
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: fix the type, format and lint errors CI found in the merged components
+
+Assisted-by: Claude Code (Sonnet 5.5)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/011759fd007e634f50a044be7520214dba1daca8</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/011759fd007e634f50a044be7520214dba1daca8"/>
+    <title>
+        ui: answer the llama-server endpoints in stories and fix a state prox…
+    </title>
+    <updated>2026-12-07T10:19:30Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/37627284?s=30&amp;v=4"/>
+    <author>
+      <name>allozaur</name>
+      <uri>https://github.com/allozaur</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;ui: answer the llama-server endpoints in stories and fix a state proxy comparison (#33982)
+
+Stories ran without a server, so requests for /props, /tools and /v1/* fell
+through to the Vite dev proxy and logged ECONNREFUSED/502 errors. A default
+fake API now answers them, and updateMessageAtIndex no longer compares a
+$state proxy to a raw object.
+
+Assisted-by: Claude Code (Sonnet 5.5)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/8008acea1a4c222e9b0351d05995c54f72b53f9e</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/8008acea1a4c222e9b0351d05995c54f72b53f9e"/>
+    <title>
+        ui: remove dead code (#33980)
+    </title>
+    <updated>2026-12-07T09:54:08Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/37627284?s=30&amp;v=4"/>
+    <author>
+      <name>allozaur</name>
+      <uri>https://github.com/allozaur</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;ui: remove dead code (#33980)
+
+* ui: remove dead utils
+
+Drop portalToBody, ReactiveTTLMap, isFileTypeSupportedByModel,
+generateModalityErrorMessage, normalizeNumber, isTextFileByName,
+getMessageCount, detectThinkingSupportWithReason and the deprecated
+SANDBOX_TOOL_DEFINITION; none has a caller.
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: remove dead constants
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: drop unused PWA constants and file-local exports
+
+Remove APPLE_ASSETS, AppleDeviceKey, PWA_ICON_PATHS and PUBLIC_ENDPOINTS,
+and stop exporting constants only used in their own file.
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: remove unused types and enums
+
+Assisted-by: Claude Code (Sonnet 5.5)
+
+* ui: remove unused store methods
+
+Drop the settings, agentic, chat and models store methods nothing calls.
+Methods that tests call (clearSession, getTotalToolCalls, hasPendingMessage)
+and the tools store stay.
+
+Assisted-by: Claude Code (Sonnet 5.5)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/dd3417bdc5072487e8d3b2e2e631de29eefd3c23</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/dd3417bdc5072487e8d3b2e2e631de29eefd3c23"/>
+    <title>
+        vocab: fix the int32 overflow of the detokenized length (#33802)
+    </title>
+    <updated>2026-12-07T08:36:02Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/4873680?s=30&amp;v=4"/>
+    <author>
+      <name>ServeurpersoCom</name>
+      <uri>https://github.com/ServeurpersoCom</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;vocab: fix the int32 overflow of the detokenized length (#33802)
+
+* vocab: fix the int32 overflow of the detokenized length
+
+detokenize summed the required length of every piece into an int32_t.
+A vocab with oversized token pieces makes the sum wrap to a small
+positive value, which passes the text_len_max check, and clean_spaces
+then rewinds the text pointer before the buffer and reads and writes
+out of bounds.
+
+Accumulate the length in 64-bit. A required size that does not fit
+int32_t returns INT32_MIN, which common_detokenize and the vector
+overload turn into an exception, as tokenize already does.
+
+* llama: document the INT32_MIN return of llama_detokenize
+
+Address review from @ngxson.&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/f10ff3b6aa41c29f3364f78391656225113374af</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/f10ff3b6aa41c29f3364f78391656225113374af"/>
+    <title>
+        ui: tool permission modes under the chat form (#33962)
+    </title>
+    <updated>2026-12-07T07:19:45Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/37627284?s=30&amp;v=4"/>
+    <author>
+      <name>allozaur</name>
+      <uri>https://github.com/allozaur</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;ui: tool permission modes under the chat form (#33962)
+
+* ui: order StickToBottom&amp;#39;s landing fields as lint sorts them
+
+Assisted-by: Claude (Opus 5.5 Medium)
+
+* ui: a 13px caption-lg type size in llama-ui
+
+Assisted-by: Claude (Opus 5.5 Medium)
+
+* ui: tool permission modes under the chat form
+
+Auto, Always ask and Bypass permissions sit across from the folder chip.
+Bypass takes two confirmations, the second typing YOLO; Always ask&amp;#39;s
+approval card offers only Allow once. The chips under the form share the
+xs button, the system message chip shows only for a message other than
+the global one, and a chat&amp;#39;s form sits closer to the window&amp;#39;s bottom.
+
+Assisted-by: Claude (Opus 5.5 Medium)
+
+* ui: the permission mode follows llama-server&amp;#39;s own tools
+
+The picker under the chat form shows only while llama-server&amp;#39;s own tools
+are on; without them every tool call follows Auto, whichever mode was picked.
+
+Assisted-by: Claude (Opus 5.5 Medium)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/05446fd8bd13905421743c10e7311f5915ca9501</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/05446fd8bd13905421743c10e7311f5915ca9501"/>
+    <title>
+        metal : skip FA F16 dequant scratch for non-quantized KV (#33915)
+    </title>
+    <updated>2026-12-07T07:04:47Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/195922773?s=30&amp;v=4"/>
+    <author>
+      <name>Nn1co</name>
+      <uri>https://github.com/Nn1co</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;metal : skip FA F16 dequant scratch for non-quantized KV (#33915)
+
+Assisted-by: Antigravity&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/d7e1e799b8d5c0c510b6656e079df62fe4f889ac</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/d7e1e799b8d5c0c510b6656e079df62fe4f889ac"/>
+    <title>
+        CUDA: use row strides in the CUB cumsum path, reject non-contiguous r…
+    </title>
+    <updated>2026-12-07T07:04:29Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2929750?s=30&amp;v=4"/>
+    <author>
+      <name>am17an</name>
+      <uri>https://github.com/am17an</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;CUDA: use row strides in the CUB cumsum path, reject non-contiguous rows (#33576)
+
+The per-row cub::DeviceScan loop in cumsum_cuda advanced src/dst by
+i * ne00, so a row-strided view (e.g. ggml_view_2d with nb1 &amp;gt; ne0)
+read the stride gap and wrote outside the view. Compute the row offset
+from nb01..nb03 / nb1..nb3 instead.
+
+The fallback kernel ignores the inner strides s00/s0, so a transposed
+input was summed with stride 1. The CPU implementation asserts
+nb[0] == sizeof(float); do the same in supports_op and the op. Also
+restrict supports_op to F32, the only type implemented.
+
+Add non-contiguous-row CUMSUM cases to test-backend-ops.
+
+Fixes #33556
+
+Assisted-by: Claude Opus 5.5&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/f45516e90d1907d640626dde6b9fa0178cb73dbb</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/f45516e90d1907d640626dde6b9fa0178cb73dbb"/>
+    <title>
+        vendor : update cpp-httplib-0.70.0 (#33829)
+    </title>
+    <updated>2026-12-07T07:04:00Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/675645?s=30&amp;v=4"/>
+    <author>
+      <name>cabelo</name>
+      <uri>https://github.com/cabelo</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;vendor : update cpp-httplib-0.70.0 (#33829)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/999c3ff8f69e050cbc1ceea9617582aa64a5e5ef</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ggml-org/llama.cpp/commit/999c3ff8f69e050cbc1ceea9617582aa64a5e5ef"/>
+    <title>
+        vulkan: add IQ4_NL scalar MMQ (integer dot) matmul (#31764)
+    </title>
+    <updated>2026-12-07T07:03:43Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/3987342?s=30&amp;v=4"/>
+    <author>
+      <name>nerun</name>
+      <uri>https://github.com/nerun</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;vulkan: add IQ4_NL scalar MMQ (integer dot) matmul (#31764)
+
+* vulkan: add IQ4_NL scalar MMQ (integer dot) matmul
+
+Assisted-by: Claude Opus 5.5
+
+* vulkan: handle MMQ_SUDOT in IQ4_NL MMQ
+
+Assisted-by: Claude Opus 5.5
+
+* vulkan: count IQ4_NL kvalues in MMQ shmem check
+
+Assisted-by: Claude Opus 5.5
+
+* vulkan: count IQ4_XS, MXFP4 and NVFP4 LUTs in MMQ shmem check
+
+These types also copy lookup tables into shared memory in
+init_iq_shmem (types.glsl). NVFP4 adds the 256-entry ue4m3 float LUT.
+
+Assisted-by: Claude Opus 5.5&lt;/pre&gt;
+    </content>
+  </entry>
+</feed>

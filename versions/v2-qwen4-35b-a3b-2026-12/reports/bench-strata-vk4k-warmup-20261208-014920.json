@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-vk4k-warmup",
+    "timestamp":  "2026-12-08T01:49:20+08:00",
+    "model":  "qwen4-35b-a3b-strata",
+    "port":  8081,
+    "max_tokens":  32,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  20839,
+    "prompt_tokens":  36,
+    "prompt_ms":  9257.597600000001,
+    "prefill_tok_s":  3.8886978626074646,
+    "predicted_tokens":  32,
+    "predicted_ms":  11160.9341,
+    "decode_tok_s":  2.8671435305759934,
+    "ttft_ms_approx":  9591,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  115,
+    "peak_ram_mib":  0,
+    "sample_count":  24,
+    "answer":  "**éå­çº ç¼ ï¼** ä¸¤ä¸ªç²å­å¨çææ¶è¢«èµäºäºä¸ç§ä¸å¯åå²çå\u0085³èç¶æï¼ä½¿å¾å¯¹å\u0085¶ä¸­ä¸ä¸ªç²å­çæµéä¼ç¬é´å³å®å¦ä¸ä¸ªç²å­çç¶æï¼"
+}

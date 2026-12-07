@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-vk16k-mtp2-short-r1",
+    "timestamp":  "2026-12-08T01:56:57+08:00",
+    "model":  "qwen4-35b-a3b-strata",
+    "port":  8081,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2987,
+    "prompt_tokens":  5,
+    "prompt_ms":  160.562,
+    "prefill_tok_s":  31.140618577247416,
+    "predicted_tokens":  128,
+    "predicted_ms":  2441.7009,
+    "decode_tok_s":  52.4224732030037,
+    "ttft_ms_approx":  180,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  7049,
+    "peak_ram_mib":  10186,
+    "sample_count":  5,
+    "answer":  "**量子纠缠：** 两个粒子在特定条件下产生关联后，无论相距多远，测量其中一个的状态会瞬间决定另一个的状态。\n\n**生活类比：** 想象你有一双手套，分别装在两个盒子里，一个寄到东京，一个寄到纽约。在你打开盒子之前，每只手套都处于\"不确定左右\"的叠加态。但一旦你打开东京的盒子看到左手套，纽约那只手套就\"立刻\"确定为右手套——不需要任何通信，关联已经存在。\n\n**关键区别（类比无法完全覆盖之处）：** 量子纠缠比这个类比更奇异——手套在被打开前其实"
+}

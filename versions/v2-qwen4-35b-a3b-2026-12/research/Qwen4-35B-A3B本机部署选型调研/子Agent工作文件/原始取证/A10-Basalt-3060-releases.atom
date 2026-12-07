@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/ildargiv/basalt-3060-12gb/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/ildargiv/basalt-3060-12gb/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/ildargiv/basalt-3060-12gb/releases.atom"/>
+  <title>Release notes from basalt-3060-12gb</title>
+  <updated>2026-12-06T10:19:10Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/1483649370/v0.6.2-sm86-win64-r2</id>
+    <updated>2026-12-06T10:52:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ildargiv/basalt-3060-12gb/releases/tag/v0.6.2-sm86-win64-r2"/>
+    <title>v0.6.2 sm_86 Windows build, second packaging</title>
+    <content type="html">&lt;p&gt;The engine is the same 0.6.2 &lt;code&gt;sm_86&lt;/code&gt; Windows build as &lt;a href=&quot;https://github.com/ildargiv/basalt-3060-12gb/releases/tag/v0.6.2-sm86-win64&quot;&gt;v0.6.2-sm86-win64&lt;/a&gt;. This release exists because that tag&#39;s source tree was incomplete: an unanchored &lt;code&gt;models/&lt;/code&gt; ignore rule in &lt;code&gt;.gitignore&lt;/code&gt; had dropped 689 files from the repository (&lt;code&gt;src/models&lt;/code&gt;, &lt;code&gt;serve/models&lt;/code&gt;, &lt;code&gt;tests/models&lt;/code&gt;, &lt;code&gt;docs/models&lt;/code&gt;, &lt;code&gt;include/basalt/models&lt;/code&gt;), so a fresh clone could neither build nor run &lt;code&gt;basalt serve&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Use this release (or the current &lt;code&gt;main&lt;/code&gt;) instead of the first one.&lt;/p&gt;
+&lt;h2&gt;Assets&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Asset&lt;/th&gt;
+&lt;th&gt;What it is&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;basalt.exe&lt;/code&gt;, &lt;code&gt;basalt-bench.exe&lt;/code&gt;, &lt;code&gt;basalt-probe.exe&lt;/code&gt;, &lt;code&gt;basalt-vision.exe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The same engine binaries as the first release&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;basalt-0.6.2-sm86-win64-portable.zip&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Binaries + &lt;code&gt;serve/&lt;/code&gt; + &lt;code&gt;configs/&lt;/code&gt; + &lt;code&gt;scripts/&lt;/code&gt;: put a model pack in &lt;code&gt;models/&lt;/code&gt; and run it (see &lt;code&gt;RUNNING.md&lt;/code&gt; inside)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;SHA256SUMS&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Checksums of everything above&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;Fixed since v0.6.2-sm86-win64&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Restored the 689 model sources; &lt;code&gt;.gitignore&lt;/code&gt; now anchors &lt;code&gt;/models/&lt;/code&gt; so &lt;code&gt;src/models&lt;/code&gt; and friends stay tracked.&lt;/li&gt;
+&lt;li&gt;Restored the executable bit on the &lt;code&gt;tools/*.sh&lt;/code&gt; scripts.&lt;/li&gt;
+&lt;li&gt;Compile fixes for &lt;code&gt;sm_120&lt;/code&gt;/&lt;code&gt;sm_121&lt;/code&gt; under &lt;code&gt;--Werror&lt;/code&gt;: the FP4 host pass, and the arch-gated FP4/MXFP8 fallback helpers.&lt;/li&gt;
+&lt;li&gt;The server no longer exits 0 when Ctrl+C races a failed start.&lt;/li&gt;
+&lt;li&gt;The converter tests build the current CLI&#39;s argument namespace.&lt;/li&gt;
+&lt;li&gt;Docs: model paths are &lt;code&gt;../models/...&lt;/code&gt; from &lt;code&gt;configs/&lt;/code&gt;, Python 3.10+ is enough.&lt;/li&gt;
+&lt;li&gt;The Pages deploy retries the backend&#39;s flaky first attempt.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Model pack&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-sm86-3060-12gb&quot; rel=&quot;nofollow&quot;&gt;https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-sm86-3060-12gb&lt;/a&gt; (weights are not in this release)&lt;/p&gt;</content>
+    <author>
+      <name>ildargiv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/246060585?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1483649370/v0.6.2-sm86-win64</id>
+    <updated>2026-12-06T09:13:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ildargiv/basalt-3060-12gb/releases/tag/v0.6.2-sm86-win64"/>
+    <title>v0.6.2 sm_86 Windows x64 (unofficial)</title>
+    <content type="html">&lt;p&gt;Windows x64 binaries for one RTX 3060 12 GB (Ampere, &lt;code&gt;sm_86&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;Built natively on Windows 10 with MSVC 19.44 and CUDA 13.0.48 from&lt;br&gt;
+&lt;code&gt;giocom/basalt-3060X2&lt;/code&gt; @ &lt;code&gt;6b354c3&lt;/code&gt; (branch &lt;code&gt;sm86-rtx3060&lt;/code&gt;), engine 0.6.2,&lt;br&gt;
+&lt;code&gt;-DCMAKE_CUDA_ARCHITECTURES=86 -DBASALT_MODELS=qwen4exp&lt;/code&gt;.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;File&lt;/th&gt;
+&lt;th align=&quot;right&quot;&gt;Size&lt;/th&gt;
+&lt;th&gt;SHA-256&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;basalt.exe&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;160.6 MB&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;ca77ef30f2665b8cfbe9633b20e53c7cd9de55b29ecb4b28dc7ab9a0417b391c&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;basalt-bench.exe&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;0.5 MB&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;cda359fb4dc86b6abe15f5b2713d9d74715aa164bd69761b53ff50326b0793dc&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;basalt-probe.exe&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;0.3 MB&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;20a9c493007012dd87ba8d91288de4161a7e863ea594981d8b7f580a2f18b56b&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;basalt-vision.exe&lt;/code&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;0.8 MB&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;3b5e8ebabd5f4a29e5d81d765b948ebd5500ef050b3f2dade989813504e1bf6f&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;Ready model pack (no conversion needed)&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Hugging Face: &lt;a href=&quot;https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-sm86-3060-12gb&quot; rel=&quot;nofollow&quot;&gt;https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-sm86-3060-12gb&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;File: &lt;code&gt;Qwen4-35B-A3B-UD-Q4_K_M-MTP.basalt&lt;/code&gt; (33.65 GiB, MTP drafter included)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Measured (1x RTX 3060 12 GB, 32 GB RAM, Xeon E5-2673 v3, AVX2, n=1)&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Test&lt;/th&gt;
+&lt;th align=&quot;right&quot;&gt;MTP spec 2&lt;/th&gt;
+&lt;th align=&quot;right&quot;&gt;Baseline spec 0&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;conv&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;&lt;strong&gt;56.1 tok/s&lt;/strong&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;43.9 tok/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;struct&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;&lt;strong&gt;83.6 tok/s&lt;/strong&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;51.9 tok/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;prose&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;&lt;strong&gt;61.3 tok/s&lt;/strong&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;51.5 tok/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;prefill 16K&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;&lt;strong&gt;2183 tok/s&lt;/strong&gt;&lt;/td&gt;
+&lt;td align=&quot;right&quot;&gt;2165 tok/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;NVIDIA driver with CUDA 13 support (tested on 616.92).&lt;/li&gt;
+&lt;li&gt;CUDA 13 runtime DLLs &lt;code&gt;cublas64_13.dll&lt;/code&gt; and &lt;code&gt;cublasLt64_13.dll&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Visual C++ 2015-2022 x64 runtime.&lt;/li&gt;
+&lt;li&gt;32 GB RAM recommended.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;MIT, same as upstream. Weights are not included.&lt;br&gt;
+&lt;strong&gt;Server note.&lt;/strong&gt; &lt;code&gt;basalt.exe&lt;/code&gt; runs the Python server from the repository (&lt;code&gt;serve/&lt;/code&gt;), so the&lt;br&gt;
+engine binary alone is not enough: clone the repo, &lt;code&gt;pip install -r requirements.txt&lt;/code&gt;, then start&lt;br&gt;
+it as in the quick start. The &lt;code&gt;serve/models&lt;/code&gt; package was missing from the v0.6.2 tree and is&lt;br&gt;
+restored in &lt;code&gt;74627ba&lt;/code&gt;; re-clone or &lt;code&gt;git pull&lt;/code&gt; before serving.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Known issue, fixed on main.&lt;/strong&gt; Fresh clones before &lt;code&gt;74627ba&lt;/code&gt; had no &lt;code&gt;src/models&lt;/code&gt; or&lt;br&gt;
+&lt;code&gt;serve/models&lt;/code&gt; because an unanchored &lt;code&gt;models/&lt;/code&gt; ignore rule dropped 689 files. Build and&lt;br&gt;
+&lt;code&gt;serve&lt;/code&gt; both failed. Use the current &lt;code&gt;main&lt;/code&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>ildargiv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/246060585?s=60&amp;v=4"/>
+  </entry>
+</feed>

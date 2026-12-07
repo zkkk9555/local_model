@@ -1,0 +1,4 @@
+[01:40:09] listening on http://127.0.0.1:8081/ (models folder: C:\Users\24310\AppData\Local\rusting_strata\models)
+[01:40:09] loading C:\Project\local_model\models\Qwen4-35B-A3B\UD-Q3_K_XL\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf
+[01:40:10] cuda device 0: NVIDIA GeForce RTX 4060 Ti, sm_89
+[01:40:10] compiling CUDA kernels for sm_89 with NVRTC 12.6 (first run only, ~15 s)

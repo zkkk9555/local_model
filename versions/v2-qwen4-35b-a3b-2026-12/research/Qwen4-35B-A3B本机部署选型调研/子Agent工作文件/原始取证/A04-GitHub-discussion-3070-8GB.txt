@@ -1,0 +1,77 @@
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+ildargiv
+basalt-3060-12gb
+Repository navigation
+Code
+Issues
+3
+ (3)
+Pull requests
+Discussions
+Actions
+Projects
+Security and quality
+Insights
+RTX 3070 8 GB — bench journal (sm_86) #6
+Unanswered
+ildargiv asked this question in Bench results
+ildargiv
+Maintainer
+
+Journal for RTX 3070 8 GB (sm_86).
+
+Same VRAM ceiling as 3060 Ti (8 GB) but more CUDA cores / bandwidth. The interesting comparison is
+3070 vs 3060 Ti vs 3060 12 GB: does the faster GPU matter when decode is RAM/CPU-bound?
+
+What we need
+Date	CPU	RAM	OS	Driver/CUDA	Model	spec	conv	struct	prose	prefill 16k (eng/wall)	Notes
+your run											
+Command
+bin\basalt-bench.exe --model <model.basalt> --gpu 0 ^
+  -t conv,struct,prose -p 16384 --spec 2 --kv int8 --ram-reserve-mib 512 -o md
+Especially useful to report
+Head-to-head vs 3060 12 GB on the same host (if you can swap cards).
+VRAM/RAM split and whether SSD spill appears.
+Power limit; 3070 can throttle differently than 3060.
+
+How to post
+
+Run the command above (or your own variant) and paste the raw basalt-bench output.
+State: GPU VRAM + power limit, CPU (AVX2/AVX-512), RAM size/speed, OS/driver/CUDA, model/quant, --spec, --kv, prefill length, n=1/n=3.
+Note SSD spill / RAM-guard / throttling / background load.
+If you want the row in the consolidated table, also file the Bench report form — it lands in Bench matrix #1.
+
+Compare like-with-like: spec 0 vs spec 0, spec 2 vs spec 2, same prefill length.
+
+1
+Replies:
+0 comments
+Sign up for free to join this conversation on GitHub. Already have an account? Sign in to comment
+Category
+#️⃣
+Bench results
+Labels
+None yet
+1 participant
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

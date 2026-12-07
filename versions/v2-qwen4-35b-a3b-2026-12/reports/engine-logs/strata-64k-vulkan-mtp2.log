@@ -1,0 +1,60 @@
+[01:59:44] listening on http://127.0.0.1:8081/ (models folder: C:\Users\24310\AppData\Local\rusting_strata\models)
+[01:59:44] loading C:\Project\local_model\models\Qwen4-35B-A3B\UD-Q3_K_XL\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf
+[01:59:44] vulkan device 0: NVIDIA GeForce RTX 4060 Ti
+[01:59:44] note: not calibrated on this machine, the defaults are used. Run `rustingstrata calibrate --model C:\Project\local_model\models\Qwen4-35B-A3B\UD-Q3_K_XL\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf` once to tune them.
+[01:59:45] expert profile: C:\Users\24310\AppData\Local\rusting_strata\profile-qwen4exp-40x256-912.f32 (none yet: written when the run ends)
+[01:59:46] GPU memory: 3764 MB for weights and state (KV 680 MB for 65536 tokens, prefill 346 MB), 1999 of 10496 experts on the GPU in 3014 MB
+[01:59:47] settings: ctx 65536, kv q8, chunk 1024 (flag), mtp 2 (flag), short 32 (default), threads 8 (default), cache-ram 1024 MB
+[01:59:49] warm-up: 512 tokens in 2.1 s
+[01:59:49] loaded qwen4-35b-a3b-strata
+[02:00:26] request: POST /v1/chat/completions key=open model=qwen4-35b-a3b-strata prompt=54928 tok stream=false tools=0
+[02:00:26] sampling: temp=0 top_k=0 top_p=1 min_p=0 presence=0 frequency=0 repeat=1/64 dry=0/1.75/2
+[02:00:28] prefill: 6.2 tok/s, 13 tok
+[02:00:30] prefill: 500.1 tok/s, 2061 tok
+[02:00:32] prefill: 503.2 tok/s, 3085 tok
+[02:00:34] prefill: 630.5 tok/s, 5133 tok
+[02:00:36] prefill: 606.6 tok/s, 6157 tok
+[02:00:38] prefill: 590.5 tok/s, 7181 tok
+[02:00:40] prefill: 651.2 tok/s, 9229 tok
+[02:00:42] prefill: 633.6 tok/s, 10253 tok
+[02:00:44] prefill: 619.9 tok/s, 11277 tok
+[02:00:46] prefill: 659.6 tok/s, 13325 tok
+[02:00:48] prefill: 646.0 tok/s, 14349 tok
+[02:00:50] prefill: 634.7 tok/s, 15373 tok
+[02:00:52] prefill: 625.1 tok/s, 16397 tok
+[02:00:54] prefill: 653.1 tok/s, 18445 tok
+[02:00:56] prefill: 643.5 tok/s, 19469 tok
+[02:00:58] prefill: 635.1 tok/s, 20493 tok
+[02:01:00] prefill: 627.8 tok/s, 21517 tok
+[02:01:02] prefill: 621.2 tok/s, 22541 tok
+[02:01:04] prefill: 615.4 tok/s, 23565 tok
+[02:01:06] prefill: 610.1 tok/s, 24589 tok
+[02:01:08] prefill: 605.3 tok/s, 25613 tok
+[02:01:10] prefill: 601.0 tok/s, 26637 tok
+[02:01:12] prefill: 619.1 tok/s, 28685 tok
+[02:01:14] prefill: 614.6 tok/s, 29709 tok
+[02:01:16] prefill: 610.4 tok/s, 30733 tok
+[02:01:18] prefill: 606.5 tok/s, 31757 tok
+[02:01:20] prefill: 603.0 tok/s, 32781 tok
+[02:01:22] prefill: 599.6 tok/s, 33805 tok
+[02:01:24] prefill: 596.5 tok/s, 34829 tok
+[02:01:28] prefill: 574.5 tok/s, 35853 tok
+[02:01:30] prefill: 572.5 tok/s, 36877 tok
+[02:01:32] prefill: 570.6 tok/s, 37901 tok
+[02:01:34] prefill: 568.8 tok/s, 38925 tok
+[02:01:36] prefill: 567.1 tok/s, 39949 tok
+[02:01:38] prefill: 565.5 tok/s, 40973 tok
+[02:01:40] prefill: 564.0 tok/s, 41997 tok
+[02:01:42] prefill: 562.6 tok/s, 43021 tok
+[02:01:45] prefill: 561.2 tok/s, 44045 tok
+[02:01:47] prefill: 559.9 tok/s, 45069 tok
+[02:01:49] prefill: 558.7 tok/s, 46093 tok
+[02:01:53] prefill: 544.6 tok/s, 47117 tok
+[02:01:55] prefill: 543.8 tok/s, 48141 tok
+[02:01:57] prefill: 543.0 tok/s, 49165 tok
+[02:01:59] prefill: 542.3 tok/s, 50189 tok
+[02:02:01] prefill: 541.6 tok/s, 51213 tok
+[02:02:05] prefill: 529.8 tok/s, 52237 tok
+[02:02:07] prefill: 529.4 tok/s, 53261 tok
+[02:02:09] prefill: 529.0 tok/s, 54285 tok
+[02:02:10] done: key=open model=qwen4-35b-a3b-strata prompt=54928 tok (0 cached) -> 10 tok in 0.26 s, decode 38.9 tok/s, prefill 530.2 tok/s, expert hit rate 25.9%, MTP drafts accepted 5/10 (50.0%), finish=stop

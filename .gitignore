@@ -1,5 +1,6 @@
 # 大件一律不入库（引擎、权重、DLL、下载包、抓取缓存）
 engine/
+engines/
 models/
 pack/
 incoming/

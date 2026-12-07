@@ -1,61 +1,91 @@
-# local_model — 8 GB 显存上的本地 27B 模型（RTX 4060 Ti · Windows）
+# local_model · 本地模型部署岁月史书
 
-**这是一份「能重建」的存档**：脚本、工具、文档、实测报告、校验值全在这里；<br>
-引擎与权重太大（0.8 GB / 6.4 GB），不放仓库，下载地址与 SHA-256 全在 [RESTORE.md](RESTORE.md)。
+> 一台 **RTX 4060 Ti 8 GB** 的 Windows 机器，从 2026 年开始，每次模型换代就在这里加一个版本：
+> 当时电脑是什么样、跑了什么模型、用什么引擎、能开多大上下文、实际多快、踩了哪些坑。
+>
+> 不是“最新版教程”，而是**带日期的存档**。旧版本保留原样，新版本另起目录；每个数字都能追到某次实测。
 
----
+## 现在（v2）
 
-## 一分钟看懂这个项目在干什么
+| 项 | 内容 |
+|---|---|
+| 版本 | **v2 · 2026-12** |
+| 模型 | **Qwen4-35B-A3B**（35B 总参 / 3B 激活 MoE），`unsloth` `UD-Q3_K_XL` |
+| 引擎 | **llama.cpp b13045** Windows CUDA 12.4；RustingStrata v1.7.0 作为 A/B |
+| 上下文 | 16K 首跑 → 32K 日常候选 → 64K 边界 |
+| 权重 | 19.36 GB 主体 + 11.52 GB Engram（mmap 懒加载） |
+| 硬件 | Ryzen 7 7800X3D / 32 GB DDR5-6000 / RTX 4060 Ti 8 GB / Win11 26300 / 驱动 560.94 |
+| 实测 | llama.cpp：16K **50.3 tok/s**、32K 长文 **30.2 tok/s**；Strata Vulkan：16K **58.4**、32K 长文 **54.1 tok/s**、55K token 检索正确 |
+| 结论 | 8 GB 卡可以跑，但必须 CPU MoE + PLE/Engram 外置；日常用 llama.cpp，长文用 Strata Vulkan；Strata CUDA 会冻死整机，禁用 |
 
-在**一张 8 GB 显存的 4060 Ti** 上，用 [NInfer KVMem](https://github.com/1314521gjy/ninfer-fusion-kvmem)（sm_89 预编译引擎）
-跑 **Bonsai-2-27B 三元 1-bit 量化（PTQ1）**，并把「上下文能有多大」当成一道算术题啃到底：
+**从零重放 v2**：
 
-| 路线 | 可信上下文 | 生成速度 | 首字 | 代价 |
-| --- | --- | --- | --- | --- |
-| **40K 日常档**（池 40,000 + MTP draft4） | 40,000 token 单遍可信 | **108** tok/s（计数）/ 74（代码）/ **38**（散文） | 0.2–0.5 s | 显存 7,459 / 8,188 MiB（峰值） |
-| **72K 长文档档**（关 MTP，池 72,000） | 72,000 单遍 8/8；94K 掉 1 针 | 36 tok/s | 0.3 s | 显存 7,301 MiB |
-| **分片注入 150K–200K**（8086 代理） | 150K / 200K 都 8/8 可重复 | 150K ≈135 s、200K ≈211 s 整篇 | — | 每片 ≤26K，逐片取证 |
-| **llama.cpp 262K 窗口** | 150K 单遍实测 8/8 | decode 12.6 tok/s、prefill 583 tok/s | 4.5 min @150K | 显存 7,798 MiB |
+```powershell
+cd C:\Project\local_model
 
-> 一眼结论：**8 GB 卡单遍可信上限 = 88,618 token**（池 88,000，剩 33 MiB）；再往上要么分片、要么换 llama.cpp 的 host-tail 分页。
-> 150K 单遍在 NInfer 上算术不可能——权重 5.96 GiB + 150K×0.84 MiB 的 KV = 9.0 GiB > 8.19 GB。
+# 1) 下模型（ModelScope，约 30.9 GB，两片，带 SHA256 校验）
+powershell -ExecutionPolicy Bypass -File .\versions\v2-qwen4-35b-a3b-2026-12\scripts\download-models.ps1
 
----
+# 2) 下 llama.cpp b13045 CUDA 12.4（见 v2 部署手册 §2.2）
 
-## 仓库里有什么
+# 3) 起 16K 首跑
+powershell -ExecutionPolicy Bypass -File .\versions\v2-qwen4-35b-a3b-2026-12\scripts\start-llamacpp.ps1 -Profile q3-16k
 
+# 4) 测
+powershell -ExecutionPolicy Bypass -File .\versions\v2-qwen4-35b-a3b-2026-12\scripts\bench.ps1 -Label short-zh -MaxTokens 256
 ```
-RESTORE.md      从零重建：要下的件、字节数、SHA-256、起服、验收、DSH 接入、十个坑
-README.md       本文件
-NOTICE.md       第三方归属与许可（引擎/权重/llama.cpp）
-LICENSE         MIT（本仓库自己写的代码与文档）
-config/         DSH provider 样例、环境变量模板、控制台快捷方式
-scripts/        起服 / 换档 / 分片 / 实验脚本（serve2.sh 是引擎入口）
-tools/          控制台(8090)、护栏网关(8081)、超池分片代理(8086)、长文探针、恢复自检
-docs/           22 篇中文文档（部署方案、上下文手册、DSH 接入、结论索引）
-reports/        50 篇实测报告（每个数字都能追溯到某次跑）
+
+## 版本时间线
+
+| 版本 | 时间 | 模型 / 引擎 | 真实上下文 | 一句话 |
+|---|---|---|---|---|
+| **v1** | 2026-10 | Bonsai-2-27B ternary PTQ1 + NInfer KVMem | 40,000 | 8 GB 上把三元 27B 的上下文和速度啃到极限；107.6 tok/s（计数） |
+| **v2** | 2026-12 | Qwen4-35B-A3B `UD-Q3_K_XL` + llama.cpp b13045 / Strata v1.7.0 Vulkan | 16K / 32K / 64K（Strata） | 换到 35B/3B MoE，走公开 GGUF + 官方引擎；短问答 50–58 tok/s，32K 长文 54 tok/s，55K token 检索正确 |
+
+完整对照、每版硬件与目录约定：[VERSIONS.md](VERSIONS.md)。
+
+## 仓库结构
+
+```text
+local_model/
+├── README.md                 ← 本文件：总索引
+├── VERSIONS.md               ← 版本时间线 + 跨版本对比
+├── hardware/                 ← 每台机器/每个时期的硬件档案（只增不改）
+│   ├── README.md
+│   └── 2026-12-08-rtx4060ti-8g.md
+├── versions/
+│   ├── v1-bonsai-27b-ninfer-2026-10/   ← v1 原始仓库内容（文档/脚本/报告/DLL）
+│   └── v2-qwen4-35b-a3b-2026-12/
+│       ├── README.md          ← v2 总览
+│       ├── 01-deploy.md       ← 下载、引擎、启动参数、排错
+│       ├── 02-benchmarks.md   ← 本机实测
+│       ├── 03-findings.md     ← 结论、A/B、边界
+│       ├── scripts/           ← 下载/启动/基准/监控
+│       ├── reports/           ← 原始 JSON / CSV / 日志
+│       └── research/          ← Qwen4 选型调研全文（20 路检索）
+├── models/                   ← 权重（.gitignore，不入库）
+├── engines/                  ← llama.cpp / Strata（.gitignore，不入库）
+└── logs/                     ← 运行日志（.gitignore）
 ```
 
-## 已经验证过的事（挑几条最硬的）
+## 这台机器的边界
 
-- **超池就不可信，而且是静默的**：prompt ≤ 池 → 8/8 命中；1.31× 池 → 7/8；2.37× → 1/8；3.17× → 0/8，全程 HTTP 200、答案看着正常。⇒ 唯一可靠的护栏是分片（每片 ≤ 池）。
-- **AUTO 检索**：`NINFER_KV_RETRIEVE` 留空时引擎自动给「池的一半」作为证据预算（500 页 @ 池 1000 页）；我们过去写死 8192 只有 128 页，白丢 3.9 倍。
-- **MTP 是真的**：解码步频恒定 ≈24 步/秒，命中率高时每步吐 4.5 个 token（计数 108 tok/s），散文只吐 1.6 个（38 tok/s）。所以「同一张卡有人报 100、有人报 40」不是谁装错了。
-- **GPU 解锁（UEFI / 驱动级）不值得**：被钳的 A16 通路只占 prefill 时间 36.4%，解锁上限 ×1.163；decode 与显存零收益，而代价是每次冷启动插 U 盘 + 蓝屏风险。见 `reports/UEFI解锁-Windows-对首字影响.md`。
-- **llama.cpp 的 host-tail 分页可信**：故意只钉 16,384 个 KV cell（45% 上下文在内存里），30K 提示仍然 8/8。
+- **8 GB 显存不是“全部装下”**：35B 的权重必须在 CPU / NVMe 和 GPU 之间分层。
+- **32 GB 内存是第二道墙**：Q3 主体 19.36 GB，加上 Windows、KV、页缓存，余量不大。
+- **16K 是安全起点，32K 是候选，64K 是边界**；128K/1M 不作为本机稳定能力。
+- **MTP 不是稳赚**：8 GB + CPU experts 下必须同机 A/B，不能把大显存的倍数搬过来。
+- **所有未实测的格子都标“未验证”**，不把公开近似机数据当成本机承诺。
 
-## 快速开始
+## 数据口径
 
-```bash
-# 1) 下件（详见 RESTORE.md §3）
-# 2) 自检
-python tools/restore_check.py
-# 3) 起服务 + 打开控制台
-bash scripts/switch.sh ninfer
-bash scripts/console.sh open
-```
+- “已验证”指本机实际运行并留下日志/JSON，不是“理论上支持”。
+- 速度单位 tok/s；prefill 与 decode 分开记；TTFT 为近似值（prefill 时间 + 首 token）。
+- 峰值显存由 `nvidia-smi` 在请求期间采样，峰值内存为 `llama-server` 工作集。
+- 每个版本的硬件档案、引擎版本、模型哈希都写在对应目录里。
 
 ## 许可
 
-本仓库的脚本、文档、报告：MIT（见 [LICENSE](LICENSE)）。<br>
-引擎与权重的许可归原作者，见 [NOTICE.md](NOTICE.md)。**仓库不含任何二进制**。
+- 本仓库自己的文档、脚本、报告：MIT（[LICENSE](LICENSE)）。
+- 模型权重：Apache-2.0（Qwen4 官方 / Unsloth GGUF）；仓库不分发权重。
+- llama.cpp：MIT；RustingStrata：RustingStrata License 1.0（非 OSI，见 [v1 NOTICE](versions/v1-bonsai-27b-ninfer-2026-10/NOTICE.md) 的同类说明）。
+- v1 的第三方归属与许可见 [versions/v1-bonsai-27b-ninfer-2026-10/NOTICE.md](versions/v1-bonsai-27b-ninfer-2026-10/NOTICE.md)。
