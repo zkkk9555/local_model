@@ -23,3 +23,7 @@ config/env.local.sh
 # ä¾‹å¤–ï¼šå¼•æ“è¿è¡ŒæœŸ DLL å¿…é¡»éš clone ä¸€èµ·ä¸‹æ¥ï¼ˆè§ engine-dlls/README.mdï¼‰
 !engine-dlls/
 !engine-dlls/*.dll
+
+# v1 ¹éµµ£ºÔËĞĞÆÚ DLL ±ØĞëËæ clone Ò»ÆğÏÂÀ´
+!versions/v1-bonsai-27b-ninfer-2026-10/engine-dlls/
+!versions/v1-bonsai-27b-ninfer-2026-10/engine-dlls/*.dll
