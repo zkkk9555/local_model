@@ -27,3 +27,5 @@ config/env.local.sh
 # v1 归档：运行期 DLL 必须随 clone 一起下来
 !versions/v1-bonsai-27b-ninfer-2026-10/engine-dlls/
 !versions/v1-bonsai-27b-ninfer-2026-10/engine-dlls/*.dll
+
+packs/

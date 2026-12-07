@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-vk16k-mtp2-long-gen",
+    "timestamp":  "2026-12-08T01:57:16+08:00",
+    "model":  "qwen4-35b-a3b-strata",
+    "port":  8081,
+    "max_tokens":  192,
+    "temperature":  0,
+    "prompt_chars":  8027,
+    "wall_ms":  8557,
+    "prompt_tokens":  4967,
+    "prompt_ms":  7018.6142,
+    "prefill_tok_s":  707.6895607112868,
+    "predicted_tokens":  66,
+    "predicted_ms":  1153.8014,
+    "decode_tok_s":  57.202218683388665,
+    "ttft_ms_approx":  7036,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7066,
+    "peak_ram_mib":  13874,
+    "sample_count":  13,
+    "answer":  "已完整阅读。该资料共105段，每段内容完全相同，均为填充上下文的占位文本，说明系统在夜间进行例行检查（记录温度、功耗、风扇转速与链路状态），并将读数写入本地日志、不做上传。资料中未包含任何实质性的关键技术信息或独特内容。"
+}

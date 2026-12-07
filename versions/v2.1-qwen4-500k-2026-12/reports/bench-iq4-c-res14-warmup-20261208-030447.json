@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-c-res14-warmup",
+    "timestamp":  "2026-12-08T03:04:47+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  32,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  3258,
+    "prompt_tokens":  36,
+    "prompt_ms":  1524.9,
+    "prefill_tok_s":  23.6,
+    "predicted_tokens":  32,
+    "predicted_ms":  1310.2,
+    "decode_tok_s":  24.4,
+    "ttft_ms_approx":  1567,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6236,
+    "peak_ram_mib":  11676,
+    "sample_count":  4,
+    "answer":  "**量子纠缠：** 两个粒子在生成时被设定为一种关联态，此后无论相距多远，对其中一个粒子的测量会瞬间决定另一个粒子的"
+}

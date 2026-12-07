@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtpq4emb-short-r1",
+    "timestamp":  "2026-12-08T03:45:16+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2394,
+    "prompt_tokens":  5,
+    "prompt_ms":  75.8,
+    "prefill_tok_s":  66.0,
+    "predicted_tokens":  128,
+    "predicted_ms":  1932.3,
+    "decode_tok_s":  66.2,
+    "ttft_ms_approx":  91,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6892,
+    "peak_ram_mib":  15897,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在产生时便形成一个不可分割的整体系统，对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双魔法手套，分别放进两个盒子里，一个寄到北京，一个寄到纽约。在打开盒子之前，每只手套都处于\"不确定左右\"的叠加态。一旦你打开北京的盒子看到左手手套，纽约那只**瞬间**就确定为右手——不需要任何通讯，它们\"知道\"彼此的状态。\n\n\u003e ⚠️ 类比有局限：真实量子纠缠中，单个粒子"
+}

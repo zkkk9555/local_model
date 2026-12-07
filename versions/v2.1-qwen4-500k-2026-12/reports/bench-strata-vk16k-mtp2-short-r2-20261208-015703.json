@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-vk16k-mtp2-short-r2",
+    "timestamp":  "2026-12-08T01:57:03+08:00",
+    "model":  "qwen4-35b-a3b-strata",
+    "port":  8081,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2729,
+    "prompt_tokens":  5,
+    "prompt_ms":  157.4661,
+    "prefill_tok_s":  31.752866172465055,
+    "predicted_tokens":  128,
+    "predicted_ms":  2189.9343,
+    "decode_tok_s":  58.44924206173674,
+    "ttft_ms_approx":  175,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  7049,
+    "peak_ram_mib":  10786,
+    "sample_count":  5,
+    "answer":  "**量子纠缠：** 两个粒子在生成时被赋予了一种不可分割的关联状态，使得对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双手套，随机分成两份分别寄给地球两端的两个人。在每人打开盒子之前，每只手套的状态都是\"未定\"的——就像一枚还没翻开的硬币。但当其中一人打开盒子看到左手套时，另一人立刻就知道自己拿到的是右手套，哪怕对方还在月球另一面。量子纠缠的\"诡异\"之处在于：它不像这双手套那样在分装"
+}

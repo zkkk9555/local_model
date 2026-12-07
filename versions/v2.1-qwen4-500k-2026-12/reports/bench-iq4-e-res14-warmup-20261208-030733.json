@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-e-res14-warmup",
+    "timestamp":  "2026-12-08T03:07:33+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  32,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2508,
+    "prompt_tokens":  36,
+    "prompt_ms":  1004.1,
+    "prefill_tok_s":  35.9,
+    "predicted_tokens":  32,
+    "predicted_ms":  1095.9,
+    "decode_tok_s":  29.2,
+    "ttft_ms_approx":  1039,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6218,
+    "peak_ram_mib":  11001,
+    "sample_count":  4,
+    "answer":  "**量子纠缠：** 两个粒子在相互作用后形成一个不可分割的整体系统，对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距"
+}

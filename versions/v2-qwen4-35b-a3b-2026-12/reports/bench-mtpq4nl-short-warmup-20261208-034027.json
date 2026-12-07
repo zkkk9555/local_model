@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtpq4nl-short-warmup",
+    "timestamp":  "2026-12-08T03:40:27+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  32,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  1842,
+    "prompt_tokens":  36,
+    "prompt_ms":  721.7,
+    "prefill_tok_s":  49.9,
+    "predicted_tokens":  32,
+    "predicted_ms":  722.1,
+    "decode_tok_s":  44.3,
+    "ttft_ms_approx":  744,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6817,
+    "peak_ram_mib":  14212,
+    "sample_count":  5,
+    "answer":  "**量子纠缠：** 两个粒子在生成时被赋予了一种不可分割的关联状态，使得对其中一个粒子的测量会瞬间决定另一个粒子的状态，"
+}

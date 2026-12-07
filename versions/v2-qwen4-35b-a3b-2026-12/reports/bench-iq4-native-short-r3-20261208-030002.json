@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-native-short-r3",
+    "timestamp":  "2026-12-08T03:00:02+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  5236,
+    "prompt_tokens":  5,
+    "prompt_ms":  232.4,
+    "prefill_tok_s":  21.5,
+    "predicted_tokens":  128,
+    "predicted_ms":  4605.6,
+    "decode_tok_s":  27.8,
+    "ttft_ms_approx":  268,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6831,
+    "peak_ram_mib":  8174,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在共同产生后形成一个不可分割的整体系统，对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双手套，分别装进两个信封后随机寄往地球两端。在打开信封之前，每只手套的状态是\"不确定的\"——既不是确定的左手也不是确定的右手。但一旦你打开其中一个信封看到左手手套，你立刻就知道另一只一定是右手——不需要任何通讯，结果已经\"关联\"好了。\n\n**但比这个类比更神奇的是：** 真正量子纠缠的\"手套"
+}

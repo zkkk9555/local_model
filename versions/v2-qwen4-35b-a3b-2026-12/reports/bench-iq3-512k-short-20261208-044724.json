@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq3-512k-short",
+    "timestamp":  "2026-12-08T04:47:24+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq3_xxs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  3857,
+    "prompt_tokens":  36,
+    "prompt_ms":  822.8,
+    "prefill_tok_s":  43.8,
+    "predicted_tokens":  128,
+    "predicted_ms":  2623.2,
+    "decode_tok_s":  48.8,
+    "ttft_ms_approx":  843,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6821,
+    "peak_ram_mib":  6973,
+    "sample_count":  6,
+    "answer":  "量子纠缠是指两个粒子在形成后便建立起一种不可分割的关联，使得对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双特殊的手套——一只被锁在盒子里寄到北京，另一只寄到纽约。在两个人各自打开盒子之前，每只手套都处于\"既左又右\"的叠加态。但当北京的人打开盒子看到左手套的那一刻，纽约的人立刻就知道自己手里一定是右手套——不需要任何通信，结果已经确定。量子纠缠比这更神奇之处在于：手套在被\"看\"之前"
+}

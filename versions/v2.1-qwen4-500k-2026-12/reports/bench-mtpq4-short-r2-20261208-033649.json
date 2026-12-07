@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtpq4-short-r2",
+    "timestamp":  "2026-12-08T03:36:49+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  3446,
+    "prompt_tokens":  5,
+    "prompt_ms":  148.0,
+    "prefill_tok_s":  33.8,
+    "predicted_tokens":  128,
+    "predicted_ms":  2915.8,
+    "decode_tok_s":  43.9,
+    "ttft_ms_approx":  171,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6813,
+    "peak_ram_mib":  13911,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在生成时被赋予了一种关联状态，使得对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双特殊的手套，分别装进两个信封，一封寄到北京，一封寄到纽约。在你打开北京那个信封之前，两只手套都处于\"不确定哪只是左、哪只是右\"的叠加态。但一旦你打开看到是左手套，你立刻就知道纽约那只一定是右手套——这种关联在你\"观测\"之前就已经存在，而不是打开信封那一刻才产生的。量子纠缠的诡异之处在于"
+}

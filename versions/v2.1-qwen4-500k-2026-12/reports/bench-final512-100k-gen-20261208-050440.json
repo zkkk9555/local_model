@@ -1,0 +1,22 @@
+﻿{
+    "label":  "final512-100k-gen",
+    "timestamp":  "2026-12-08T05:04:40+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160054,
+    "wall_ms":  56568,
+    "prompt_tokens":  100158,
+    "prompt_ms":  54861.8,
+    "prefill_tok_s":  1825.6,
+    "predicted_tokens":  61,
+    "predicted_ms":  1284.3,
+    "decode_tok_s":  47.5,
+    "ttft_ms_approx":  54883,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7069,
+    "peak_ram_mib":  15882,
+    "sample_count":  56,
+    "answer":  "已完整阅读全部 2065 段内容。该资料在系统夜间执行例行检查，持续记录温度、功耗、风扇转速与链路状态等运行指标，并将所有读数写入本地日志，不进行上传。全文未包含任何需要回答的具体问题或关键业务信息。"
+}

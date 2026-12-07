@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtpq4nl-short-r2",
+    "timestamp":  "2026-12-08T03:40:38+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2929,
+    "prompt_tokens":  5,
+    "prompt_ms":  122.4,
+    "prefill_tok_s":  40.8,
+    "predicted_tokens":  128,
+    "predicted_ms":  2423.2,
+    "decode_tok_s":  52.8,
+    "ttft_ms_approx":  141,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6817,
+    "peak_ram_mib":  14288,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在特定条件下产生关联后，无论相距多远，对其中一个粒子的测量会瞬间决定另一个粒子的状态——它们共享同一份\"命运\"，无法被拆分描述。\n\n**生活类比：** 想象你有一双手套，分别装进两个信封，一个寄到东京，一个寄到纽约。在打开之前，每只信封里的手套都是\"随机的\"——你不知道是左手还是右手。但一旦你在东京打开信封看到左手，你立刻就知道纽约那只一定是右手，尽管你从未打开过它。量子纠缠的奇异之处在于：在打开信封（"
+}

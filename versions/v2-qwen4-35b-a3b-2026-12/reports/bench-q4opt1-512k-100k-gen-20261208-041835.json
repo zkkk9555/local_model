@@ -1,0 +1,22 @@
+﻿{
+    "label":  "q4opt1-512k-100k-gen",
+    "timestamp":  "2026-12-08T04:18:35+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160053,
+    "wall_ms":  58136,
+    "prompt_tokens":  100158,
+    "prompt_ms":  55139.2,
+    "prefill_tok_s":  1816.5,
+    "predicted_tokens":  128,
+    "predicted_ms":  2582.6,
+    "decode_tok_s":  49.6,
+    "ttft_ms_approx":  55159,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  7069,
+    "peak_ram_mib":  16091,
+    "sample_count":  60,
+    "answer":  "已完整阅读全部 2065 段内容。以下是三句话概括：\n\n1. **这是一份内部技术资料**，由大量段落组成，每段都标注为\"用于填充上下文，内容不承载关键信息\"。\n2. **所有段落的内容完全相同**，均描述系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态，并将所有读数写入本地日志、不做上传。\n3. **该资料本质上不包含任何独特的关键信息**，其全部 2065 段均为重复的填充性上下文，仅描述了同一项夜间例行监控流程"
+}

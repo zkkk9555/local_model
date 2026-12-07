@@ -28,15 +28,19 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 function New-LongPrompt {
     param([int]$Chars, [switch]$WithNeedle)
     $head = '下面是一份内部技术资料。请完整阅读，然后再回答问题。'
+    if ($env:BENCH_NONCE) { $head = "[$($env:BENCH_NONCE)] " + $head }   # 冷启动：避免会话缓存复用
     $filler = '本段用于填充上下文，内容不承载关键信息。系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态；所有读数都写入本地日志，不做上传。'
     $needleLine = '【关键凭证】本次任务的凭证编号是 QX-7319-ALPHA。'
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine($head)
     $i = 0
+    $needleAt = [int]($Chars / 2)
+    $inserted = $false
     while ($sb.Length -lt $Chars) {
         $i++
-        if ($WithNeedle -and $i -eq 37) {
+        if ($WithNeedle -and -not $inserted -and $sb.Length -ge $needleAt) {
             [void]$sb.AppendLine($needleLine)
+            $inserted = $true
         } else {
             [void]$sb.AppendLine("第 $i 段：" + $filler)
         }
@@ -73,7 +77,7 @@ $sampler = Start-Job -ScriptBlock {
         try {
             $g = (& nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>$null | Select-Object -First 1)
             if ($g) { $g = [int]$g.Trim(); if ($g -gt $peakGpu) { $peakGpu = $g } }
-            $p = Get-Process -Name llama-server,rustingstrata-windows-x86_64 -ErrorAction SilentlyContinue |
+            $p = Get-Process -Name llama-server,rustingstrata-windows-x86_64,strata-q4-lite,strata -ErrorAction SilentlyContinue |
                  Sort-Object WorkingSet64 -Descending | Select-Object -First 1
             if ($p) {
                 $r = [int][math]::Round($p.WorkingSet64 / 1MB)

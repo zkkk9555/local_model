@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-vk16k-mtp2-warmup",
+    "timestamp":  "2026-12-08T01:56:51+08:00",
+    "model":  "qwen4-35b-a3b-strata",
+    "port":  8081,
+    "max_tokens":  32,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  3036,
+    "prompt_tokens":  36,
+    "prompt_ms":  1460.7973000000002,
+    "prefill_tok_s":  24.64407621782981,
+    "predicted_tokens":  32,
+    "predicted_ms":  1175.6516,
+    "decode_tok_s":  27.218948198598973,
+    "ttft_ms_approx":  1498,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  7049,
+    "peak_ram_mib":  9218,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在特定条件下产生关联后，无论相距多远，测量其中一个的状态会瞬间决定另一个的状态。\n\n**生活类比：**"
+}

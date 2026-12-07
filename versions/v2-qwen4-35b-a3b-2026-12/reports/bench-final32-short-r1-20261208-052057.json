@@ -1,0 +1,22 @@
+﻿{
+    "label":  "final32-short-r1",
+    "timestamp":  "2026-12-08T05:20:57+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2916,
+    "prompt_tokens":  36,
+    "prompt_ms":  564.0,
+    "prefill_tok_s":  63.8,
+    "predicted_tokens":  128,
+    "predicted_ms":  1955.0,
+    "decode_tok_s":  65.5,
+    "ttft_ms_approx":  579,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6817,
+    "peak_ram_mib":  14482,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在产生时便形成一个不可分割的整体系统，使得对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双魔法手套，被分别装进两个盒子，随机寄到地球两端。在你打开盒子之前，每只盒子里的手套都处于\"既是左手又是右手\"的叠加态；而一旦你打开一个盒子看到左手，另一只盒子里的手套就**瞬间**确定为右手——不需要任何通信，它们仿佛\"知道\"彼此的结果。这就是纠缠的核心：两个粒子共享同一个命运，"
+}

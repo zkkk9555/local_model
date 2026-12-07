@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-vk4k-long",
+    "timestamp":  "2026-12-08T01:51:38+08:00",
+    "model":  "qwen4-35b-a3b-strata",
+    "port":  8081,
+    "max_tokens":  64,
+    "temperature":  0,
+    "prompt_chars":  5633,
+    "wall_ms":  10352,
+    "prompt_tokens":  3484,
+    "prompt_ms":  9454.8763,
+    "prefill_tok_s":  368.48710543151157,
+    "predicted_tokens":  10,
+    "predicted_ms":  494.1358,
+    "decode_tok_s":  20.237351756339045,
+    "ttft_ms_approx":  9505,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  6927,
+    "peak_ram_mib":  0,
+    "sample_count":  14,
+    "answer":  "QX-7319-ALPHA"
+}

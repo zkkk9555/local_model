@@ -1,0 +1,22 @@
+﻿{
+    "label":  "32k-long-needle",
+    "timestamp":  "2026-12-08T01:38:37+08:00",
+    "model":  "qwen4-35b-a3b",
+    "port":  8080,
+    "max_tokens":  64,
+    "temperature":  0,
+    "prompt_chars":  39103,
+    "wall_ms":  63192,
+    "prompt_tokens":  24339,
+    "prompt_ms":  62502.172,
+    "prefill_tok_s":  389.4104672074436,
+    "predicted_tokens":  11,
+    "predicted_ms":  658.839,
+    "decode_tok_s":  15.178215011558208,
+    "ttft_ms_approx":  62569,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7145,
+    "peak_ram_mib":  16712,
+    "sample_count":  61,
+    "answer":  "QX-7319-ALPHA"
+}

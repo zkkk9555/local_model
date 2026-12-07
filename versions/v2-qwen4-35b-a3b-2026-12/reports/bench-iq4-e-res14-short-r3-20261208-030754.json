@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-e-res14-short-r3",
+    "timestamp":  "2026-12-08T03:07:54+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  3554,
+    "prompt_tokens":  5,
+    "prompt_ms":  130.6,
+    "prefill_tok_s":  38.3,
+    "predicted_tokens":  128,
+    "predicted_ms":  3042.2,
+    "decode_tok_s":  42.1,
+    "ttft_ms_approx":  154,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  6218,
+    "peak_ram_mib":  11268,
+    "sample_count":  4,
+    "answer":  "**量子纠缠：** 两个粒子在生成时被绑定为一个整体，对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双手套，随机分成两半，分别封进两个信封，一个寄到北京，一个寄到纽约。在你打开北京那个信封之前，两只手套的状态是\"未定\"的——但你一旦看到左手套，就立刻知道纽约那只一定是右手套，不需要任何通讯。量子纠缠比这更神奇：在打开信封之前，手套的状态真的还没有确定，而不是\"已经确定只是你不知道\"。"
+}

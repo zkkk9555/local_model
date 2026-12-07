@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtp-512k-short",
+    "timestamp":  "2026-12-08T03:59:42+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  4374,
+    "prompt_tokens":  36,
+    "prompt_ms":  930.1,
+    "prefill_tok_s":  38.7,
+    "predicted_tokens":  128,
+    "predicted_ms":  3016.2,
+    "decode_tok_s":  42.4,
+    "ttft_ms_approx":  954,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6823,
+    "peak_ram_mib":  13604,
+    "sample_count":  7,
+    "answer":  "**量子纠缠：** 两个粒子在特定条件下产生关联后，无论相距多远，测量其中一个的状态会瞬间决定另一个的状态——这种关联无法用经典信息传递来解释。\n\n**生活类比：** 想象你有一双手套，分别装进两个信封，随机寄到地球两端。你还没打开信封时，不知道自己是左手套还是右手套。但一旦你打开一看——是左手套——你立刻就知道对方那只一定是右手套。量子纠缠比这更神奇：在打开之前，两只手套的状态并不是\"已经定好的\"，而是你的\"打开\"行为本身才让它们同时确定下来，"
+}

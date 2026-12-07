@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-native-short-r2",
+    "timestamp":  "2026-12-08T02:59:53+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  5148,
+    "prompt_tokens":  5,
+    "prompt_ms":  224.2,
+    "prefill_tok_s":  22.3,
+    "predicted_tokens":  128,
+    "predicted_ms":  4537.1,
+    "decode_tok_s":  28.2,
+    "ttft_ms_approx":  260,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6827,
+    "peak_ram_mib":  8171,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在生成时被绑定为同一个量子态，无论相距多远，对其中一个进行测量，另一个的状态会瞬间确定——这种关联无法用任何经典信息传递来解释。\n\n**生活类比：** 想象你有一双魔法手套，被分别装进两个盒子，随机寄往地球两端。在你打开盒子之前，每只盒子里的手套都处于\"既是左手又是右手\"的叠加态；但一旦你打开看到左手，远在另一端的盒子会**同时**确定为右手——不需要任何通信，关联已经存在。量子纠缠的诡异之处在于，这种\"同时确定\"不是"
+}

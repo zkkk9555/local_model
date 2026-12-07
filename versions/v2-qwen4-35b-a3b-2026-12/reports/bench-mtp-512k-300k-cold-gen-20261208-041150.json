@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtp-512k-300k-cold-gen",
+    "timestamp":  "2026-12-08T04:11:50+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  480086,
+    "wall_ms":  215179,
+    "prompt_tokens":  301207,
+    "prompt_ms":  213173.1,
+    "prefill_tok_s":  1413.0,
+    "predicted_tokens":  62,
+    "predicted_ms":  1520.9,
+    "decode_tok_s":  40.8,
+    "ttft_ms_approx":  213197,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7037,
+    "peak_ram_mib":  14208,
+    "sample_count":  213,
+    "answer":  "已完整阅读全部 6168 段内容。该资料的所有段落均为相同的填充文本，不承载任何关键信息，因此无法从中提取实质性的技术内容来进行概括。如果您有具体的问题或需要分析的实际资料，请提供包含真实内容的文本，我将很乐意为您解答。"
+}

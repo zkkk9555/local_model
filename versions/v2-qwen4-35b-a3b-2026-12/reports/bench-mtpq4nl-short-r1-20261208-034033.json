@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtpq4nl-short-r1",
+    "timestamp":  "2026-12-08T03:40:33+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  3055,
+    "prompt_tokens":  5,
+    "prompt_ms":  112.3,
+    "prefill_tok_s":  44.5,
+    "predicted_tokens":  128,
+    "predicted_ms":  2561.0,
+    "decode_tok_s":  50.0,
+    "ttft_ms_approx":  132,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6817,
+    "peak_ram_mib":  14284,
+    "sample_count":  7,
+    "answer":  "**量子纠缠：** 两个粒子在特定条件下产生关联后，无论相距多远，对其中一个粒子的测量会瞬间决定另一个粒子的状态——它们共享同一个量子态，无法被单独描述。\n\n**生活类比：** 想象你有一双魔法手套，分别放进两个盒子里，一个寄到东京，一个寄到纽约。在打开之前，每只手套都处于\"不确定左右\"的叠加态。一旦你在东京打开盒子看到左手手套，纽约那只手套会\"立刻\"确定为右手——不需要任何通讯，它们的结果天然同步。\n\n**关键区别（类比无法完全覆盖之处）：** "
+}

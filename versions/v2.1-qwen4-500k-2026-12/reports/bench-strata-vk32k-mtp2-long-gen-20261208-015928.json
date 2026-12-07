@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-vk32k-mtp2-long-gen",
+    "timestamp":  "2026-12-08T01:59:28+08:00",
+    "model":  "qwen4-35b-a3b-strata",
+    "port":  8081,
+    "max_tokens":  192,
+    "temperature":  0,
+    "prompt_chars":  39058,
+    "wall_ms":  40012,
+    "prompt_tokens":  24311,
+    "prompt_ms":  37063.584800000004,
+    "prefill_tok_s":  655.9268384638282,
+    "predicted_tokens":  138,
+    "predicted_ms":  2552.5526,
+    "decode_tok_s":  54.06352840681912,
+    "ttft_ms_approx":  37082,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7056,
+    "peak_ram_mib":  12503,
+    "sample_count":  52,
+    "answer":  "我已完整阅读了这份资料。全文共 508 段，每一段的内容完全相同，均为填充上下文的占位文本，明确标注\"不承载关键信息\"。\n\n用三句话概括：\n\n1. 这是一份内部技术资料，共 508 段，但所有段落内容完全一致，均为重复的占位填充文本。\n2. 每段描述的唯一内容是：系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态，并将读数写入本地日志、不做上传。\n3. 该资料本身不承载任何关键信息，本质上是一份用于填充上下文的测试或占位文档。"
+}

@@ -1,0 +1,22 @@
+﻿{
+    "label":  "cache3g-short-r1",
+    "timestamp":  "2026-12-08T01:35:23+08:00",
+    "model":  "qwen4-35b-a3b",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  4860,
+    "prompt_tokens":  4,
+    "prompt_ms":  145.561,
+    "prefill_tok_s":  27.4798881568552,
+    "predicted_tokens":  128,
+    "predicted_ms":  4691.154,
+    "decode_tok_s":  27.07222998861261,
+    "ttft_ms_approx":  183,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6869,
+    "peak_ram_mib":  11565,
+    "sample_count":  6,
+    "answer":  "**量子纠缠：** 两个粒子在生成时便形成一个不可分割的整体系统，对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双手套，分别装进两个信封后随机寄往地球两端。在打开信封之前，每只手套都处于\"不确定左右\"的叠加态。一旦你在北京打开信封看到左手手套，上海的信封里**瞬间**就确定为右手手套——不需要任何通信，关联已经存在。量子纠缠比这更神奇的地方在于：在打开之前，手套并非\"已经定好只是你不知道\"，而是"
+}

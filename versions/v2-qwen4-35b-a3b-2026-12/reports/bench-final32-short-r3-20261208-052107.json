@@ -1,0 +1,22 @@
+﻿{
+    "label":  "final32-short-r3",
+    "timestamp":  "2026-12-08T05:21:07+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2288,
+    "prompt_tokens":  5,
+    "prompt_ms":  72.7,
+    "prefill_tok_s":  68.8,
+    "predicted_tokens":  128,
+    "predicted_ms":  1834.0,
+    "decode_tok_s":  69.8,
+    "ttft_ms_approx":  87,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6817,
+    "peak_ram_mib":  14360,
+    "sample_count":  5,
+    "answer":  "**量子纠缠**是指两个或多个粒子在特定条件下形成一个整体系统，使得对其中一个粒子的测量会瞬间决定其他粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你有一双特殊的手套，分别装在两个盒子里，一个寄到北京，一个寄到纽约。在没人打开盒子之前，每个盒子里的手套都处于\"既不确定左右\"的叠加态。一旦有人在北京打开盒子看到左手手套，纽约那只手套就\"立刻\"确定为右手——不需要任何通讯，它们之间仿佛有着超越空间的默契。\n\n当然，这个类比有局限：手套在装箱时"
+}

@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtp1-warmup",
+    "timestamp":  "2026-12-08T01:39:39+08:00",
+    "model":  "qwen4-35b-a3b",
+    "port":  8080,
+    "max_tokens":  32,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  11603,
+    "prompt_tokens":  36,
+    "prompt_ms":  6981.224,
+    "prefill_tok_s":  5.1566888557078245,
+    "predicted_tokens":  32,
+    "predicted_ms":  4601.231,
+    "decode_tok_s":  6.737327467366885,
+    "ttft_ms_approx":  7124,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  7931,
+    "peak_ram_mib":  10529,
+    "sample_count":  12,
+    "answer":  "**量子纠缠：** 两个粒子在生成时便形成一个不可分割的整体系统，对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们"
+}

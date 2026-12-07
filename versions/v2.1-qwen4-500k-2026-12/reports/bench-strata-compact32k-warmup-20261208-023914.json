@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-compact32k-warmup",
+    "timestamp":  "2026-12-08T02:39:14+08:00",
+    "model":  "qwen4-35b-a3b-compact",
+    "port":  8080,
+    "max_tokens":  32,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2495,
+    "prompt_tokens":  36,
+    "prompt_ms":  422.0,
+    "prefill_tok_s":  85.3,
+    "predicted_tokens":  32,
+    "predicted_ms":  1647.2,
+    "decode_tok_s":  19.4,
+    "ttft_ms_approx":  475,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6453,
+    "peak_ram_mib":  11027,
+    "sample_count":  4,
+    "answer":  "## 量子纠缠\n\n**一句话解释：** 两个粒子在某种条件下被\"绑定\"在一起，无论它们相距多远，测量其中一个粒子的状态会"
+}

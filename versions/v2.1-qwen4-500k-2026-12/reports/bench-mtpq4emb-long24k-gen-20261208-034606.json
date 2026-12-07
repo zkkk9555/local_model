@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtpq4emb-long24k-gen",
+    "timestamp":  "2026-12-08T03:46:06+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  192,
+    "temperature":  0,
+    "prompt_chars":  39058,
+    "wall_ms":  14007,
+    "prompt_tokens":  24324,
+    "prompt_ms":  11488.6,
+    "prefill_tok_s":  2117.2,
+    "predicted_tokens":  163,
+    "predicted_ms":  2123.0,
+    "decode_tok_s":  76.8,
+    "ttft_ms_approx":  11502,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  6892,
+    "peak_ram_mib":  18798,
+    "sample_count":  20,
+    "answer":  "我已完整阅读了这份资料。该资料共 508 段，每一段的内容完全相同，均为填充上下文的占位文本，明确标注\"不承载关键信息\"。其描述的唯一内容是：系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态，并将所有读数写入本地日志，不做上传。\n\n**三句话概括：**\n\n1. 这是一份内部技术资料，共 508 段，但所有段落内容完全一致，均为填充上下文的占位文本，不承载任何关键信息。\n2. 每段描述的唯一场景是：系统在夜间执行例行检查，采集温度、功耗、风扇转速和链路状态等指标。\n3. 所有采集到的读数仅写入本地日志，不进行上传。"
+}

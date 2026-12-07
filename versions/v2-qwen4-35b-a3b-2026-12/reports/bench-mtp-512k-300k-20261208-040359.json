@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtp-512k-300k",
+    "timestamp":  "2026-12-08T04:03:59+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  64,
+    "temperature":  0,
+    "prompt_chars":  480091,
+    "wall_ms":  22132,
+    "prompt_tokens":  22672,
+    "prompt_ms":  21227.1,
+    "prefill_tok_s":  1068.1,
+    "predicted_tokens":  11,
+    "predicted_ms":  410.4,
+    "decode_tok_s":  26.8,
+    "ttft_ms_approx":  21264,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7037,
+    "peak_ram_mib":  14490,
+    "sample_count":  23,
+    "answer":  "QX-7319-ALPHA"
+}

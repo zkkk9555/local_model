@@ -1,0 +1,22 @@
+﻿{
+    "label":  "mtp-256k-200k-gen",
+    "timestamp":  "2026-12-08T03:57:28+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  320069,
+    "wall_ms":  104862,
+    "prompt_tokens":  177634,
+    "prompt_ms":  102168.5,
+    "prefill_tok_s":  1738.6,
+    "predicted_tokens":  125,
+    "predicted_ms":  2245.4,
+    "decode_tok_s":  55.7,
+    "ttft_ms_approx":  102186,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7146,
+    "peak_ram_mib":  16558,
+    "sample_count":  113,
+    "answer":  "我已完整阅读了这份资料。以下是用三句话概括其内容：\n\n1. 该文档共包含 4117 个段落，每一段都明确标注为\"填充上下文\"用途，声明其内容不承载关键信息。\n2. 所有段落的内容完全相同，均描述系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态等指标。\n3. 这些检查读数仅写入本地日志，不做上传，整份文档本质上是用大量重复的填充段落来撑满上下文窗口，并未包含任何实质性的技术资料或独特信息。"
+}

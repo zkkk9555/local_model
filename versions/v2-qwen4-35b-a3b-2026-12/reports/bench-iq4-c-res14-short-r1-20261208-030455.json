@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-c-res14-short-r1",
+    "timestamp":  "2026-12-08T03:04:55+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  4335,
+    "prompt_tokens":  5,
+    "prompt_ms":  180.6,
+    "prefill_tok_s":  27.7,
+    "predicted_tokens":  128,
+    "predicted_ms":  3770.5,
+    "decode_tok_s":  33.9,
+    "ttft_ms_approx":  210,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6236,
+    "peak_ram_mib":  11685,
+    "sample_count":  5,
+    "answer":  "**量子纠缠：** 两个粒子在特定条件下产生关联后，无论相距多远，对其中一个粒子的测量会瞬间决定另一个粒子的状态——它们像一个不可拆分的整体，而非两个独立个体。\n\n**生活类比：** 想象你有一双魔法手套，被分别放进两个盒子里，一个寄到东京，一个寄到纽约。在你打开任何盒子之前，每只手套都处于\"既不确定是左手还是右手\"的叠加态。但一旦你打开东京的盒子看到左手，纽约那只手套就\"立刻\"确定为右手——不需要任何通讯，不需要时间传递，关联已经在那里了。"
+}

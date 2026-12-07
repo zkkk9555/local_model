@@ -1,0 +1,22 @@
+﻿{
+    "label":  "strata-compact32k-short-r1",
+    "timestamp":  "2026-12-08T02:39:25+08:00",
+    "model":  "qwen4-35b-a3b-compact",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  6986,
+    "prompt_tokens":  36,
+    "prompt_ms":  426.1,
+    "prefill_tok_s":  84.5,
+    "predicted_tokens":  128,
+    "predicted_ms":  6113.2,
+    "decode_tok_s":  20.9,
+    "ttft_ms_approx":  474,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6465,
+    "peak_ram_mib":  11208,
+    "sample_count":  8,
+    "answer":  "## 量子纠缠\n\n**一句话解释：** 两个粒子在某种条件下被\"绑定\"在一起，无论它们相距多远，测量其中一个粒子的状态会瞬间决定另一个粒子的状态——这种关联超越了任何经典物理信号所能解释的范围。\n\n---\n\n**生活类比：**\n\n想象一对\"心灵感应手套\"——你有一双手套，你的搭档也有一双。当你在北京翻开左手手套，发现它是红色的，你的搭档在上海翻开右手手套时，必然得到一只蓝色的手套。这不是巧合，也不是通过某种信号传递的——它们之间有一种超越空间的\"约定\"，仿佛它们共享同一本\"秘密"
+}

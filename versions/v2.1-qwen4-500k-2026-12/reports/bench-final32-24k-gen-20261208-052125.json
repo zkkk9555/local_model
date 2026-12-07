@@ -1,0 +1,22 @@
+﻿{
+    "label":  "final32-24k-gen",
+    "timestamp":  "2026-12-08T05:21:25+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  192,
+    "temperature":  0,
+    "prompt_chars":  39097,
+    "wall_ms":  15187,
+    "prompt_tokens":  24361,
+    "prompt_ms":  12660.4,
+    "prefill_tok_s":  1924.2,
+    "predicted_tokens":  155,
+    "predicted_ms":  2134.6,
+    "decode_tok_s":  72.6,
+    "ttft_ms_approx":  12674,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  6817,
+    "peak_ram_mib":  15689,
+    "sample_count":  20,
+    "answer":  "我已完整阅读了这份资料。全文共 508 段，每一段的内容完全相同，均为填充上下文的占位文本，明确标注\"不承载关键信息\"。\n\n用三句话概括：\n\n1. **这是一份纯填充性文档**，全部 508 段内容完全一致，没有任何实质性的技术资料或关键信息。\n2. **每段重复描述的内容是**：系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态，并将所有读数写入本地日志，不做上传。\n3. **文档本身未提出任何问题或需求**，而您在阅读完这份资料后，也尚未提出具体的问题——如果您有想了解的内容，请告诉我，我很乐意为您解答。"
+}
