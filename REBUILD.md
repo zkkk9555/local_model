@@ -16,7 +16,7 @@
 | 显卡 | RTX 4060 Ti **8 GB**（sm_89，8,188 MiB） | 35B 权重装不下，必须分层 |
 | PCIe | **4.0 x8**（实测 13.4 GB/s） | 长上下文专家 miss 的上传带宽减半 |
 | 系统 | Windows 11 26300 x64，Secure Boot 关闭 | WDDM 在 ~7,770 MiB 会静默分页 |
-| 显卡驱动 | **591.86**（报告 CUDA 12.6） | CUDA 13 引擎包要求 ≥ 576.02；**560.94 会被安装器直接拒绝** |
+| 显卡驱动 | **591.86**（报告 CUDA 12.6） | 0.1.76-cuda13 引擎的 `engine-component.json` 写 **min_driver 580.65**；560.94 会被安装器直接拒绝 |
 | 页面文件 | `C:\pagefile.sys` 已分配 11,379 MB | 不能补显存，但影响 commit 上限 |
 | 磁盘 | 模型 32 GB + 引擎 8.5 GB，建议放 NVMe（本机 `E:`） | 权重与 PLE 表都在这条盘上被流式读 |
 | 启动前空闲内存 | **≥ 20 GB** | 低于此值 `--resident-budget-gib 14` 会被钳到 10.9 GiB，甚至 `pinned-memory-exhausted` |
@@ -83,10 +83,20 @@ E:\AI\123\Qwen4-35B-A3B\StrataData\   ← 由 setup 生成的 pack / prepared / 
 `setup.py` 认 "自备 GGUF" 路径（`--gguf-dir`），Qwen4 家族名 `qwen4-35b-a3b`，arch `qwen4exp_q4_lite`：
 
 ```powershell
-cd <终端目录>\control
-.\python\python.exe setup.py --family qwen4-35b-a3b --model UD-IQ4_XS ^
+# 推荐：terminal 的 install 子命令（自动区分 shard1/shard2，写 prepared / pack / profile）
+cd <终端目录>
+.\bin\strata.cmd install --family qwen4-35b-a3b --model UD-IQ4_XS ^
     --gguf-dir "E:\AI\123\Qwen4-35B-A3B\UD-IQ4_XS" ^
-    --context 524288 --resident-budget-gib 14 --vision no --no-start
+    --data-dir "E:\AI\123\Qwen4-35B-A3B\StrataData" ^
+    --context 524288 --mtp off --vision yes --yes --no-start
+```
+
+等价的底层两步（不经过 setup 的包装时）：
+
+```powershell
+cd <终端目录>\control
+.\python\python.exe tools\qwen4_split_gguf.py --gguf "<shard1>" --out "<prepared>\trunk40-UD-IQ4_XS.gguf"
+.\python\python.exe tools\iq_pack.py --gguf "<trunk40>" --out "<StrataData>\packs\qwen4-35b-a3b-ud-iq4_xs" --compat-bf16
 ```
 
 它会产出：
@@ -98,9 +108,11 @@ cd <终端目录>\control
 | `…\prepared\UD-IQ4_XS\expert-profile-40x256.bin` | 专家热度画像 | setup |
 | `StrataData\mtp\mtp-Qwen4-35B-A3B-Q8_0.gguf` | **2,006,805,984 B**，sha256 `397b01d27efe1fc0f3f53bafb33f9d4f065cb1c22d7e4b5d042823e03b571f89` | setup 从 checkpoint 生成 |
 
-> ⚠️ 未验证：`--family qwen4-35b-a3b --model UD-IQ4_XS` 这组参数在本机没有"从零跑过"
-> （本机是分步落地的），但 `setup.py` 的 argparse choices、`qwen4_family.FAMILY/GGUF_BUILDS`
-> 都支持这两个值；若报错，用 `strata launch` 的交互界面走同一路径。
+> 说明：`--family qwen4-35b-a3b` 与 `--model UD-IQ4_XS` 由 `strata_control/qwen4_family.py` 的
+> `FAMILY` / `GGUF_BUILDS` 保证（本机没有"从零整套跑过"，是分步落地的）；报错时用 `strata launch` 走同一路径。
+>
+> **MTP sidecar 不在 setup 的自动下载清单里**：`MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf` 要自己从
+> 模型仓库的 `MTP/` 目录取（本机 sha256 `397b01d2…1f89`）。
 
 ---
 
@@ -190,7 +202,7 @@ Get-Content versions\v2.1-qwen4-500k-2026-12\reports\summary.csv -Tail 5
 
 1. **两端权重不混拼**：整套来自 ModelScope（或整套来自 HF）。
 2. **必须 CUDA 13 引擎**：CUDA 12 在 8 GB 卡上约慢 9 倍。
-3. **驱动 ≥ 576.02**，否则安装器拒绝；升级后要重启以免 WDDM 分页。
+3. **驱动 ≥ 580.65**（0.1.76-cuda13 的 `min_driver`），否则安装器拒绝；升级后要重启以免 WDDM 分页。
 4. **启动前留 ≥ 20 GB 空闲内存**，否则专家预算被钳到 10.9 GiB 或 `pinned-memory-exhausted`。
 5. **一次只改一个变量**；视觉 / 长上下文 / MTP / DFlash2 不同时开。
 6. **路径纯 ASCII**，模型放 NVMe。

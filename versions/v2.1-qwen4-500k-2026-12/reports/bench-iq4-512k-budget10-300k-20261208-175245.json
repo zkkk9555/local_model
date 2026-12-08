@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-512k-budget10-300k",
+    "timestamp":  "2026-12-08T17:52:45+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  64,
+    "temperature":  0,
+    "prompt_chars":  477084,
+    "wall_ms":  185592,
+    "prompt_tokens":  299321,
+    "prompt_ms":  183821.6,
+    "prefill_tok_s":  1628.3,
+    "predicted_tokens":  11,
+    "predicted_ms":  1252.3,
+    "decode_tok_s":  8.8,
+    "ttft_ms_approx":  183933,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7086,
+    "peak_ram_mib":  8645,
+    "sample_count":  165,
+    "answer":  "QX-7319-ALPHA"
+}

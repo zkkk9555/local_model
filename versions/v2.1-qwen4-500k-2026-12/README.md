@@ -85,6 +85,24 @@
 
 \* 峰值内存字段只统计了 server 进程，未包含 engine 子进程；实际驻留 10.94GiB。
 
+### 补充实测：冷启动 vs 稳态，以及 RAM 才是第一杠杆（2026-12-08 傍晚）
+
+同一份 512k-iq4-fast 配置、同一个引擎，两种状态下 decode 差 **1.8 倍**：
+
+| 状态 | resident RAM | decode 显存命中率 | decode | prefill |
+|---|---|---:|---:|---:|
+| 冷启动首个请求（299,321 tok） | 11.57 GiB | 9.9% | **30.5 tok/s** | 1566.8 |
+| 同上 + expert-cache-per-layer | 13.34 GiB | 9.8% | 35.5 tok/s | 1617.3 |
+| **热缓存稳态**（同引擎先跑过 100K/301K，再跑 482,145 tok） | 14.00 GiB | 55.9% | **53.7 tok/s** | 1476.8 |
+| 预算被钳到 5.88 GiB（起跑时只有 ~16 GB 空闲） | 5.88 GiB | 10.6% | **8.8 tok/s** | 1628.3 |
+
+结论（三条都很硬）：
+
+1. **53.7 tok/s 是热缓存稳态数字**，不是冷启动数字。冷引擎的第一个 300K 请求只有 ~30 tok/s；命中率从 9.9% 涨到 55.9% 是引擎的专家缓存 / 自适应层学出来的，不是配置差异。引用本页数字时务必说明是第几个请求。
+2. **RAM 里的专家副本是第一杠杆**：预算被钳到 5.88 GiB 时 decode 直接掉到 8.8 tok/s，而 prefill 仍是 1628 —— 只有 decode 崩，因为 decode 的每个 token 都要约 3,800 次专家路由。启动前空闲内存 >= 20 GB 不是建议，是硬要求（见 REBUILD.md 第 0 节）。
+3. expert-cache-per-layer 在本机没有证明收益：5.88 GiB 预算下它让 prefill 直接失败（报 the token id upload failed，空闲显存只剩 379 MiB）；13.34 GiB 下能跑，但那一臂的 resident RAM 同时多了 1.77 GiB，变量不干净，不能归因。
+
+=> 优化 500K 的正确优先级是「让专家进 RAM + 让缓存热起来」，而不是调 VRAM 侧的槽位策略。后续方向见 research/2026-12-08-strata-500k-survey.md：expert-profile-save（把学到的热点持久化，冷启动也热）、spec 4、prefill-head-alias、prefill auto:32768。
 ## 关键参数与坑
 
 - `--ple-io direct`：0.1.76 的 direct 探针 113k rows/s，实测可用并释放 page cache，
@@ -117,6 +135,9 @@
 - `scripts/bench.ps1`：基准脚本；`BENCH_NONCE` 避免会话缓存污染冷启动。
 
 ## 复现步骤
+
+> **从零重装（C 盘全毁）请走仓库根的 REBUILD.md** —— 引擎来源、权重 SHA256、MTP 压缩链、验收标准都在那里；
+> 本节是「已经有权重与引擎」时的日常流程。
 
 1. 模型放到 E:（PCIe 4.0 NVMe）：
    `E:\AI\123\Qwen4-35B-A3B\UD-IQ4_XS`、`StrataData`、`mtp\rt-iq4nl-q4emb`。

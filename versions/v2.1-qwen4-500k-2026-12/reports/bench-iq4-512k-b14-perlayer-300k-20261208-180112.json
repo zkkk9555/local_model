@@ -1,0 +1,22 @@
+﻿{
+    "label":  "iq4-512k-b14-perlayer-300k",
+    "timestamp":  "2026-12-08T18:01:12+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  64,
+    "temperature":  0,
+    "prompt_chars":  477084,
+    "wall_ms":  185917,
+    "prompt_tokens":  299320,
+    "prompt_ms":  185068.2,
+    "prefill_tok_s":  1617.3,
+    "predicted_tokens":  11,
+    "predicted_ms":  309.6,
+    "decode_tok_s":  35.5,
+    "ttft_ms_approx":  185096,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7049,
+    "peak_ram_mib":  16497,
+    "sample_count":  196,
+    "answer":  "QX-7319-ALPHA"
+}
