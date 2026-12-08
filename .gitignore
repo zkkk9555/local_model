@@ -24,8 +24,12 @@ config/env.local.sh
 !engine-dlls/
 !engine-dlls/*.dll
 
-# v1 ¹éµµ£ºÔËĞĞÆÚ DLL ±ØĞëËæ clone Ò»ÆğÏÂÀ´
+# v1 å½’æ¡£ï¼šè¿è¡ŒæœŸ DLL å¿…é¡»éš clone ä¸€èµ·ä¸‹æ¥
 !versions/v1-bonsai-27b-ninfer-2026-10/engine-dlls/
 !versions/v1-bonsai-27b-ninfer-2026-10/engine-dlls/*.dll
 
 packs/
+
+# å®éªŒè¿‡ç¨‹çš„ä¸´æ—¶äº§ç‰©ï¼ˆä¸å±äºä»»ä½•ç‰ˆæœ¬å­˜æ¡£ï¼‰
+_exp/
+scratch/
