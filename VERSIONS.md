@@ -10,6 +10,7 @@
 | **v1** | 2026-10 | RTX 4060 Ti 8 GB · Ryzen 7 7800X3D · 32 GB DDR5-6000 · Win11 26100 · 驱动 616.92 | Bonsai-2-27B ternary PTQ1 + NInfer KVMem；另有 llama.cpp 262K | 40,000（日常档） | 107.6 tok/s（计数）/ 45.7（散文） | 第一版：8 GB 卡上用三元 27B + KVMem 把上下文和速度都啃出来。 | [versions/v1-bonsai-27b-ninfer-2026-10](versions/v1-bonsai-27b-ninfer-2026-10/README.md) |
 | **v2** | 2026-12 | RTX 4060 Ti 8 GB · Ryzen 7 7800X3D · 32 GB DDR5-6000 · Win11 26300 · 驱动 560.94 | Qwen4-35B-A3B `UD-Q3_K_XL` + llama.cpp b13045；Strata v1.7.0 Vulkan | 16K 日常 / 32K 长文 / 64K 边界（Strata） | llama.cpp 50.3（16K）/ 30.2（32K 长文）；Strata 58.4（16K）/ 54.1（32K）/ 38.9（55K） | 第二版：千问更新到 Qwen4-35B-A3B，换成 35B/3B MoE；公开 GGUF + 官方引擎，长文用 Strata Vulkan。 | [versions/v2-qwen4-35b-a3b-2026-12](versions/v2-qwen4-35b-a3b-2026-12/README.md) |
 | **v2.1** | 2026-12-08 | RTX 4060 Ti 8 GB · Ryzen 7 7800X3D · 32 GB DDR5-6000 · Win11 26300 · 驱动 591.86 | Qwen4-35B-A3B `UD-IQ4_XS` + Strata 0.1.76 CUDA13 native pack + 压缩 MTP | 32K 日常 / 256K 长文 / 512K 上限（实测 482K） | 65–71（32K）；54–56（100K）；43–56（200K）；53.7（482K / 512K 档，TAIL_SKIP=7） | 第三版：补齐 MTP + `--ple-io` + `--prefill auto`，把 MTP 从 1.96GB 压到 1.07GB；8 GB 上第一次把 300K 上下文跑通。 | [versions/v2.1-qwen4-500k-2026-12](versions/v2.1-qwen4-500k-2026-12/README.md) |
+| **v2.1.1** | 2026-12-08 | 同 v2.1 | 同 v2.1 | 128K 档实测 100K；512K 实测 482K | 128K 档 100K **63.3–65.6**（`--pcie-frac 0`）；32K 65–71；512K 53.7（482K） | 增补：128K 档把专家 miss 改成 CPU 计算，100K decode 从 56 提到 63–66；量化 PCIe x8 对 100K/500K 的影响。 | [versions/v2.1-qwen4-500k-2026-12](versions/v2.1-qwen4-500k-2026-12/README.md) |
 
 ## 硬件档案
 

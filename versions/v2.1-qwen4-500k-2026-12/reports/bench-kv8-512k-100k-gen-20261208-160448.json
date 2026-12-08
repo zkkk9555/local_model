@@ -1,0 +1,22 @@
+﻿{
+    "label":  "kv8-512k-100k-gen",
+    "timestamp":  "2026-12-08T16:04:48+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160052,
+    "wall_ms":  59820,
+    "prompt_tokens":  100162,
+    "prompt_ms":  56966.6,
+    "prefill_tok_s":  1758.3,
+    "predicted_tokens":  90,
+    "predicted_ms":  2386.1,
+    "decode_tok_s":  37.7,
+    "ttft_ms_approx":  56993,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7065,
+    "peak_ram_mib":  14405,
+    "sample_count":  55,
+    "answer":  "已完整阅读全部 2065 段内容。以下是三句话概括：\n\n1. 该文档是一份内部技术资料，但全部段落均为重复的填充内容，未承载任何实质性关键信息。\n2. 每一段描述的都是同一件事：系统在夜间执行例行检查，记录温度、功耗、风扇转速与链路状态等指标。\n3. 所有检查读数仅写入本地日志，不进行上传。"
+}

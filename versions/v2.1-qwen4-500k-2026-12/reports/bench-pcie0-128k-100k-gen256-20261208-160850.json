@@ -1,0 +1,22 @@
+﻿{
+    "label":  "pcie0-128k-100k-gen256",
+    "timestamp":  "2026-12-08T16:08:50+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  256,
+    "temperature":  0,
+    "prompt_chars":  160055,
+    "wall_ms":  56316,
+    "prompt_tokens":  100158,
+    "prompt_ms":  53419.7,
+    "prefill_tok_s":  1874.9,
+    "predicted_tokens":  157,
+    "predicted_ms":  2481.0,
+    "decode_tok_s":  63.3,
+    "ttft_ms_approx":  53436,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  6821,
+    "peak_ram_mib":  16896,
+    "sample_count":  55,
+    "answer":  "已完整阅读全部 2065 段内容。该资料在概括层面可以这样描述：\n\n1. **这是一份系统夜间例行检查的内部技术资料**，检查项目涵盖温度、功耗、风扇转速与链路状态等硬件运行指标。\n2. **所有检查产生的读数均写入本地日志**，不进行远程上传，数据保留在本地。\n3. **文档的绝大部分段落（第 1 段至第 2065 段）均为重复的填充内容**，每段文字完全相同，未包含任何差异化的关键信息或实质性技术细节。\n\n简而言之：这份资料在实质内容上仅说明了\"系统夜间例行检查并将结果记录在本地\"这一件事，其余均为重复填充。"
+}

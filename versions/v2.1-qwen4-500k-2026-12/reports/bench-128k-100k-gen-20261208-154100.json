@@ -1,0 +1,22 @@
+﻿{
+    "label":  "128k-100k-gen",
+    "timestamp":  "2026-12-08T15:41:00+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160053,
+    "wall_ms":  60185,
+    "prompt_tokens":  100163,
+    "prompt_ms":  57472.7,
+    "prefill_tok_s":  1742.8,
+    "predicted_tokens":  128,
+    "predicted_ms":  2278.4,
+    "decode_tok_s":  56.2,
+    "ttft_ms_approx":  57491,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6821,
+    "peak_ram_mib":  15425,
+    "sample_count":  64,
+    "answer":  "已完整阅读全部 2065 段内容。该资料在概括层面可以这样总结：\n\n1. **文档性质**：这是一份内部技术资料，但其全部段落均为重复的填充性上下文，明确标注\"不承载关键信息\"。\n2. **唯一描述的内容**：所有段落都在叙述同一件事——系统在夜间进行例行检查，记录温度、功耗、风扇转速与链路状态，并将所有读数写入本地日志、不做上传。\n3. **结论**：该文档实际上不包含任何独特的、可供提取的关键技术信息或业务数据，本质上是一份以重复填充内容构成的占"
+}

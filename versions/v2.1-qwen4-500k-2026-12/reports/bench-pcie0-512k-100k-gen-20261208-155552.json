@@ -1,0 +1,22 @@
+﻿{
+    "label":  "pcie0-512k-100k-gen",
+    "timestamp":  "2026-12-08T15:55:52+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160055,
+    "wall_ms":  60187,
+    "prompt_tokens":  100160,
+    "prompt_ms":  57114.4,
+    "prefill_tok_s":  1753.7,
+    "predicted_tokens":  94,
+    "predicted_ms":  2585.0,
+    "decode_tok_s":  36.4,
+    "ttft_ms_approx":  57142,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7065,
+    "peak_ram_mib":  14280,
+    "sample_count":  56,
+    "answer":  "已完整阅读全部 2065 段内容。该资料在概括层面仅表达了一个意思：系统在夜间执行例行检查，记录温度、功耗、风扇转速与链路状态，并将所有读数写入本地日志、不做上传。每一段都明确标注自身\"用于填充上下文，内容不承载关键信息\"，因此整份文档不包含任何实质性的技术细节、数据或结论，仅由大量重复的占位段落构成。"
+}

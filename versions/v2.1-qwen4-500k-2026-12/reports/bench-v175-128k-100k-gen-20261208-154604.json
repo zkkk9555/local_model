@@ -1,0 +1,22 @@
+﻿{
+    "label":  "v175-128k-100k-gen",
+    "timestamp":  "2026-12-08T15:46:04+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160053,
+    "wall_ms":  56729,
+    "prompt_tokens":  100164,
+    "prompt_ms":  54985.6,
+    "prefill_tok_s":  1821.6,
+    "predicted_tokens":  72,
+    "predicted_ms":  1280.3,
+    "decode_tok_s":  56.2,
+    "ttft_ms_approx":  55003,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  6821,
+    "peak_ram_mib":  16577,
+    "sample_count":  55,
+    "answer":  "已完整阅读该资料。全文共 2065 段，每一段内容完全相同，均为填充上下文的占位文本，声明系统在夜间进行例行检查（记录温度、功耗、风扇转速与链路状态），并将读数写入本地日志、不做上传。除此之外，该资料不包含任何实质性的关键技术信息或独特内容。"
+}

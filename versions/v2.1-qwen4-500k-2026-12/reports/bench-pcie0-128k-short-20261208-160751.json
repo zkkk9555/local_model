@@ -1,0 +1,22 @@
+﻿{
+    "label":  "pcie0-128k-short",
+    "timestamp":  "2026-12-08T16:07:51+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  23,
+    "wall_ms":  2988,
+    "prompt_tokens":  36,
+    "prompt_ms":  544.0,
+    "prefill_tok_s":  66.2,
+    "predicted_tokens":  128,
+    "predicted_ms":  2025.1,
+    "decode_tok_s":  63.2,
+    "ttft_ms_approx":  560,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6821,
+    "peak_ram_mib":  15303,
+    "sample_count":  5,
+    "answer":  "**量子纠缠**是指两个或多个粒子在共同产生后形成一种不可分割的关联态，使得对其中一个粒子的测量会瞬间决定其他粒子的状态，无论它们相距多远。\n\n**生活类比：** 想象你把手套分成两只，随机装入两个密封盒子，分别寄给地球两端的两个人。在盒子打开之前，每只手套的状态（左手/右手）并未确定。一旦你打开自己的盒子看到左手套，对方盒子里的手套就\"立刻\"确定为右手套——尽管对方远在地球另一端，从未被任何人触碰过他的盒子。量子纠缠比这更奇特：在打开"
+}

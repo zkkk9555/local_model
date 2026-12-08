@@ -1,0 +1,22 @@
+﻿{
+    "label":  "pcie03-512k-100k-gen",
+    "timestamp":  "2026-12-08T16:12:53+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160052,
+    "wall_ms":  61956,
+    "prompt_tokens":  100158,
+    "prompt_ms":  58703.8,
+    "prefill_tok_s":  1706.2,
+    "predicted_tokens":  95,
+    "predicted_ms":  2519.7,
+    "decode_tok_s":  37.7,
+    "ttft_ms_approx":  58730,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7065,
+    "peak_ram_mib":  14236,
+    "sample_count":  49,
+    "answer":  "已完整阅读。该资料共 2065 段，每一段内容完全相同，均为填充性占位文本，声明\"本段用于填充上下文，内容不承载关键信息\"，描述的是系统在夜间进行例行检查（记录温度、功耗、风扇转速与链路状态），并将所有读数写入本地日志、不做上传。整份文档不包含任何实质性的技术资料或关键信息，仅由大量重复的占位段落组成。"
+}

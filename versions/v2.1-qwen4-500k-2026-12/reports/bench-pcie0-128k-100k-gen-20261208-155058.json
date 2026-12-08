@@ -1,0 +1,22 @@
+﻿{
+    "label":  "pcie0-128k-100k-gen",
+    "timestamp":  "2026-12-08T15:50:58+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  128,
+    "temperature":  0,
+    "prompt_chars":  160054,
+    "wall_ms":  56446,
+    "prompt_tokens":  100160,
+    "prompt_ms":  54013.8,
+    "prefill_tok_s":  1854.3,
+    "predicted_tokens":  128,
+    "predicted_ms":  1951.0,
+    "decode_tok_s":  65.6,
+    "ttft_ms_approx":  54029,
+    "finish_reason":  "length",
+    "peak_gpu_mib":  6821,
+    "peak_ram_mib":  16803,
+    "sample_count":  51,
+    "answer":  "已完整阅读全部 2065 段内容。该资料在概括层面可以这样理解：\n\n1. **文档性质：** 这是一份标记为\"内部技术资料\"的文档，标识符为 `pcie0-9dbc562fc9f948f8867c27ea93ad2c53`，暗示与 PCIe 相关。\n2. **实际内容：** 全部 2065 段均为完全相同的填充文本，每一段都明确声明\"本段用于填充上下文，内容不承载关键信息\"，描述的是系统在"
+}

@@ -1,0 +1,22 @@
+﻿{
+    "label":  "pcie0-512k-100k-needle",
+    "timestamp":  "2026-12-08T15:56:53+08:00",
+    "model":  "qwen4-35b-a3b-ud-iq4_xs",
+    "port":  8080,
+    "max_tokens":  64,
+    "temperature":  0,
+    "prompt_chars":  160100,
+    "wall_ms":  57388,
+    "prompt_tokens":  100193,
+    "prompt_ms":  56650.5,
+    "prefill_tok_s":  1768.6,
+    "predicted_tokens":  11,
+    "predicted_ms":  321.6,
+    "decode_tok_s":  34.2,
+    "ttft_ms_approx":  56680,
+    "finish_reason":  "stop",
+    "peak_gpu_mib":  7069,
+    "peak_ram_mib":  14284,
+    "sample_count":  54,
+    "answer":  "QX-7319-ALPHA"
+}
