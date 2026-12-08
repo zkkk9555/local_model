@@ -43,6 +43,9 @@
 5. **编码纪律（本仓库已被这个坑咬过两次）**：
    - 中文文件**只能**用 Write 工具或 `[System.IO.File]::WriteAllText(path, text, (New-Object System.Text.UTF8Encoding($false)))` 写；
    - **禁止** `Out-File`、`>`、`Set-Content`（默认编码会产出 GBK 字节或双重编码乱码）；
+   - **控制台显示乱码 ≠ 文件乱码**：PowerShell 5.1 的 `Get-Content` 默认按 ANSI 读 UTF-8 文件，
+     中文会显示成 `鎻愮ず` 这类假乱码。判断文件是否真的坏，要看**字节**（`e6 8f 90` = 提）或用能按 UTF-8 解码的读取器，
+     不能用控制台输出下结论（这个坑已经让两个人白查过一轮）。
    - 每次提交前自检（用 Unicode 转义写，避免把检测模式本身写进文件）：
      `Get-ChildItem -Recurse -Include *.md,*.txt,*.json,*.ps1 | ? { (Get-Content $_.FullName -Raw) -match "\u951F\u951B\u6D93\u9544" }` 结果必须为空。
 6. **收敛配置双轨**：`engines\...\install\`（活动、不入库）与 `versions\<ver>\configs\`（入库快照）要能对上；
