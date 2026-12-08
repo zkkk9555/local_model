@@ -45,6 +45,10 @@ irm -TimeoutSec 120 https://github.com/Niko1221/Strata/releases/latest/download/
 | `engine/` | 旧的 **0.1.75.1**（CUDA 12.9）——**注意：文档说"0.1.76"只对 components 成立** |
 | `install/*.json` | 各档位运行配置（由 setup 写入） |
 
+> **精确身份已钉进仓库**：[`engine-manifest/`](versions/v2.1-qwen4-500k-2026-12/engine-manifest/README.md)
+> 存了 BUILD.json、engine-component.json（每个文件的 sha256）、control BUNDLE/COMMIT、
+> feed 状态（stable / sequence 150）以及当时的 11 份活动运行配置。重建后逐条比对即可确认"一模一样"。
+
 引擎来源与更新（签名 feed）：
 
 - feed 地址：`https://github.com/Niko1221/Strata/releases/latest/download/strata-feed.json`
@@ -68,6 +72,17 @@ irm -TimeoutSec 120 https://github.com/Niko1221/Strata/releases/latest/download/
 > HuggingFace 上同仓库的 shard1 大小一样（20,516,282,464）但 SHA256 是 `9ac1d6d2…1832`
 > （该仓库 2026-12-07 修订）；shard2 两端一致（`419b9385…`）。
 > **整套只能来自同一端。本机用的是 ModelScope 那套。** 混拼会加载失败或算出垃圾。
+
+**一键下载 + 校验**（仓库自带脚本，ModelScope 直连）：
+
+```powershell
+powershell -File versions\v2.1-qwen4-500k-2026-12\scripts\download-models.ps1
+# 数据根目录不同时：
+powershell -File versions\v2.1-qwen4-500k-2026-12\scripts\download-models.ps1 -DataRoot 'D:\AI\Qwen4-35B-A3B'
+```
+
+脚本会断点续传、核对字节数、核对 SHA256；哈希清单也单独存在
+[`engine-manifest/model-sha256.txt`](versions/v2.1-qwen4-500k-2026-12/engine-manifest/model-sha256.txt)。
 
 落到本机路径（v2.1 的 configs 里是硬编码的，别改名）：
 
@@ -222,3 +237,35 @@ Get-Content versions\v2.1-qwen4-500k-2026-12\reports\summary.csv -Tail 5
 | `logs/` | 116 个文件 | 运行时生成 |
 
 其余（文档、脚本、配置、实测报告 JSON）全部在库里，按 `git clone` → 本文 §1–§6 即可重建。
+---
+
+## 9. 恢复点与核对清单
+
+本仓库的「可恢复存档」状态对应 git tag **`v2.1.2-20261208`**（2026-12-08 收尾）。
+重装后按下面的顺序核对，任何一步不符就先停下来查，不要继续往后叠加变量：
+
+| 步 | 核对命令 | 期望 |
+|---|---|---|
+| 1 | `git clone https://github.com/zkkk9555/local_model` | 仓库里能看到 REBUILD.md / VERSIONS.md / versions/v2.1-* |
+| 2 | `powershell -File versions\v2.1-qwen4-500k-2026-12\scripts\download-models.ps1` | 4 个文件全部「校验通过」 |
+| 3 | 装 Strata Terminal + `strata update` | `components/shapes/q4_lite/engine/` 出现 `0.1.76-windows-x86_64-cuda-cuda13` |
+| 4 | 比对 [engine-manifest/BUILD-0.1.76-cuda13.json](versions/v2.1-qwen4-500k-2026-12/engine-manifest/BUILD-0.1.76-cuda13.json) | version `0.1.76`、commit `f0ba0f79a39f`、cuda `13.0` |
+| 5 | `strata.cmd install ...`（本文 §3） | 产出 pack / trunk40 / expert-profile |
+| 6 | MTP 压缩三步（§4） | `rt-iq4nl-q4emb` 里 experts.bin ≈ 432 MB、dense.bin ≈ 610 MB |
+| 7 | `start-profile.ps1 -Profile 32k` | `READY`，且 `/metrics` 的 expert_slots > 600 |
+| 8 | `bench.ps1 -Label rebuild-32k -MaxTokens 128` | decode 落在 60–75 tok/s |
+| 9 | 冷启动 482K（`-PromptChars 768000 -Needle`） | 针答对；decode 冷启动 30–40、热稳态 50–55 tok/s |
+
+> 第 9 步别拿冷启动数字下结论：同一引擎再跑第二次才是稳态（见 [v2.1 README](versions/v2.1-qwen4-500k-2026-12/README.md) 的「冷启动 vs 稳态」表）。
+
+### 恢复时的最短路径（按时间）
+
+1. 装系统 + 驱动 **591.86**（≥ 580.65）+ 关掉浏览器留出 ≥ 20 GB 内存
+2. `git clone` 仓库，读本文件
+3. 装 Terminal（一行命令）→ `strata update`（拿 0.1.76-cuda13）
+4. `download-models.ps1`（32 GB，本机 ModelScope 测速 14–28 MB/s，约 25–40 分钟）
+5. `strata.cmd install`（生成 pack/prepared，写盘约 +20 GB，峰值内存 ~21 GB）
+6. MTP 压缩三步（约 3 GB 读写，几分钟）
+7. `start-profile.ps1 -Profile 512k-iq4 -Restart` → 按上表核对
+
+**总计**：下载 32 GB + 生成 20 GB + 3 GB，主要成本是下载和一次 pack 生成；没有编译、没有 pip、没有 HuggingFace 账号。

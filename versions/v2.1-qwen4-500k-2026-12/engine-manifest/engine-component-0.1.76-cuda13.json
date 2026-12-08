@@ -1,0 +1,89 @@
+{
+ "schema_version": 2,
+ "id": "strata-q4-lite",
+ "name": "strata-q4-lite",
+ "version": "0.1.76",
+ "platform": "windows-x86_64",
+ "backend": "cuda",
+ "archs": [
+  "sm_75",
+  "sm_86",
+  "sm_89",
+  "sm_120",
+  "compute_120"
+ ],
+ "min_driver": {
+  "nvidia": "580.65"
+ },
+ "build_id": "f0ba0f79a39f+cuda13.0",
+ "entrypoint": "strata.exe",
+ "files": [
+  {
+   "path": "strata.exe",
+   "sha256": "b75f0e17f19bc085200a06c8686ec4313472fe8ed27366a87778bee73795726d",
+   "bytes": 243635712
+  },
+  {
+   "path": "BUILD.json",
+   "sha256": "ede951261e2e808af6e27c3ef76dc8eac092c6a106a612f38b92ced2a1452a53",
+   "bytes": 262
+  },
+  {
+   "path": "strata-q4-lite.exe",
+   "sha256": "12795d2ec936f3257ab3b25a0c277db9195e540b4e74bb10257db2e86b260bb4",
+   "bytes": 387245568
+  },
+  {
+   "path": "strata-vision.exe",
+   "sha256": "d268ba43633c6f8c9708e567f55c85fcc70caa32d7424d91bcee701b030be27d",
+   "bytes": 1271808
+  },
+  {
+   "path": "cublas64_13.dll",
+   "sha256": "b5846446f2a151ca24b74b8113d4ca32c52105ad89d4c2f1bc56a4ccffa9ea61",
+   "bytes": 51776624
+  },
+  {
+   "path": "cublasLt64_13.dll",
+   "sha256": "680561bdc5d8a8c921e9ae974e6b60a6608c9d9fca8c0fd125e9da08c5c33ff1",
+   "bytes": 478140016
+  },
+  {
+   "path": "MSVCP140.dll",
+   "sha256": "20076bc0e3fcb1842cab77dfe8ef816bc099b887c25329847a83e71c98765639",
+   "bytes": 557496
+  },
+  {
+   "path": "VCRUNTIME140.dll",
+   "sha256": "b23a5c9ee132fbb72d970165de052f332209992eb4568616b7802052edc4f398",
+   "bytes": 124272
+  },
+  {
+   "path": "VCRUNTIME140_1.dll",
+   "sha256": "c3feb5700b1cbe6ace93e64e286b6394970e52d36b3b643d8243a1771077d210",
+   "bytes": 49592
+  },
+  {
+   "path": "licenses/microsoft-vc-runtime.txt",
+   "sha256": "e02e451759799a067911e6212514f734ed00f4a9b42d6808614f6b836b732725",
+   "bytes": 1270
+  },
+  {
+   "path": "licenses/nvidia-cuda-runtime.txt",
+   "sha256": "119821dbcfec261b8874373d9110615e93c0409aab5526fecdda0b0078289d9e",
+   "bytes": 137241
+  },
+  {
+   "path": "licenses/strata-static-components.txt",
+   "sha256": "f97bbda06aaa8aac6160b93afbbf02f92b7982e02f837d5dcea71d8481e88107",
+   "bytes": 4867
+  }
+ ],
+ "signature": {
+  "alg": "ed25519",
+  "key_id": "5d1bc23abbeffd0d",
+  "value": "F03AdnDx+iX7jF6ITfIlmIEmTqrXS6/zW0SceY0MHMstYCuWVZdVFptRkWH8wWK88njxAqs7+1pJFUyC5LCzBA=="
+ },
+ "shape": "q4_lite",
+ "variant": "cuda13"
+}

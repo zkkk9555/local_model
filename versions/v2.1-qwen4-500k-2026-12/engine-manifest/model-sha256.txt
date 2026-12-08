@@ -1,0 +1,11 @@
+# 本机权重实测 SHA256（2026-12-08 全量重算，非引用）
+# 用途：重建后逐条核对；与 ModelScope 发布值一致，与 HuggingFace 的 shard1 不一致。
+
+513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c  20516282464  UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4  11520258240  UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
+db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e   902822144  UD-IQ4_XS/mmproj-BF16.gguf
+397b01d27efe1fc0f3f53bafb33f9d4f065cb1c22d7e4b5d042823e03b571f89  2006805984  StrataData/mtp/mtp-Qwen4-35B-A3B-Q8_0.gguf
+
+# 对照：HuggingFace 上同名 shard1 的 LFS oid 是
+#   9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832（大小相同 20516282464）
+# 所以两端不可混拼；本机整套来自 ModelScope。

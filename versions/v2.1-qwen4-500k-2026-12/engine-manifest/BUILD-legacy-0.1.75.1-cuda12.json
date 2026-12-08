@@ -1,0 +1,20 @@
+{
+ "version": "0.1.75.1",
+ "source": "packaging/build_cuda_windows.py",
+ "commit": "ecd2427a19c2",
+ "archs": [
+  60,
+  61,
+  70,
+  75,
+  80,
+  86,
+  120,
+  89
+ ],
+ "ptx": true,
+ "cuda": "12.9",
+ "vision": "gpu-cuda12",
+ "portable": true,
+ "vision_archs": "60;61;70;75;80;86;89;120"
+}

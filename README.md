@@ -24,6 +24,10 @@
 **从零重建（C 盘全毁也照做）**：见 **[REBUILD.md](REBUILD.md)** ——
 引擎 / 权重 / MTP / pack / 配置 / 验收，含全部公开来源与 SHA256。
 
+- 一键取权重：`versions/v2.1-qwen4-500k-2026-12/scripts/download-models.ps1`（ModelScope 直连 + 逐文件 SHA256 校验）
+- 引擎身份物证：[engine-manifest/](versions/v2.1-qwen4-500k-2026-12/engine-manifest/README.md)（BUILD.json / 组件 sha256 / feed sequence / 当时的活动配置）
+- 恢复点：git tag **`v2.1.2-20261208`**
+
 ## 版本时间线
 
 | 版本 | 时间 | 模型 / 引擎 | 真实上下文 | 一句话 |

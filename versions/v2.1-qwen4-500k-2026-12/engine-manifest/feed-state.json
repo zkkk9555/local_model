@@ -1,0 +1,10 @@
+{
+ "feed": {
+  "channel": "stable",
+  "checked_at": "2026-12-07T20:38:54.356713+00:00",
+  "key_id": "5d1bc23abbeffd0d",
+  "sequence": 150,
+  "source": "https://github.com/Niko1221/Strata/releases/latest/download/strata-feed.json"
+ },
+ "schema_version": 1
+}
