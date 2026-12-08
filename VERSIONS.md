@@ -12,7 +12,7 @@
 | **v2.1** | 2026-12-08 | RTX 4060 Ti 8 GB · Ryzen 7 7800X3D · 32 GB DDR5-6000 · Win11 26300 · 驱动 591.86 | Qwen4-35B-A3B `UD-IQ4_XS` + Strata 0.1.76 CUDA13 native pack + 压缩 MTP | 32K 日常 / 256K 长文 / 512K 上限（实测 482K） | 65–71（32K）；54–56（100K）；43–56（200K）；53.7（482K / 512K 档，TAIL_SKIP=7） | 第三版：补齐 MTP + `--ple-io` + `--prefill auto`，把 MTP 从 1.96GB 压到 1.07GB；8 GB 上第一次把 300K 上下文跑通。 | [versions/v2.1-qwen4-500k-2026-12](versions/v2.1-qwen4-500k-2026-12/README.md) |
 | **v2.1.1** | 2026-12-08 | 同 v2.1（驱动 591.86） | 同 v2.1 | 128K 档实测 100K；512K 实测 482K | 128K 档 100K **63.3–65.6**（`--pcie-frac 0`）；32K 65–71；512K 53.7（482K） | 增补：128K 档把专家 miss 改成 CPU 计算，100K decode 从 56 提到 63–66；量化 PCIe x8 对 100K/500K 的影响。 | [versions/v2.1-qwen4-500k-2026-12](versions/v2.1-qwen4-500k-2026-12/README.md) |
 
-| **v2.1.2** | 2026-12-08 | 同 v2.1 | 同 v2.1（无新性能数据） | — | 存档加固版：新增 [REBUILD.md](REBUILD.md) 从零重建手册、`download-models.ps1` 一键取权重、`engine-manifest/` 引擎身份物证；修复 hardware 档案双重编码与 .gitignore 混合编码；补 500K 档冷/热实测。**重装系统后从这里恢复。** | 本文件 + [REBUILD.md](REBUILD.md) |
+| **v2.1.2** | 2026-12-08 | 同 v2.1 | 同 v2.1（无新性能数据） | — | 存档加固版：新增 [REBUILD.md](REBUILD.md) 从零重建手册、`download-models.ps1` 一键取权重、`engine-manifest/` 引擎身份物证；修复 hardware 档案双重编码与 .gitignore 混合编码；补 500K 档冷/热实测；新增 `PROMPT-备份至GitHub.md`（可复用备份提示词）与 `NEXT.md`（续做队列）。**重装系统后从这里恢复。** | 本文件 + [REBUILD.md](REBUILD.md) |
 
 ## 硬件档案
 

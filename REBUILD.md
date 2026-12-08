@@ -246,7 +246,7 @@ Get-Content versions\v2.1-qwen4-500k-2026-12\reports\summary.csv -Tail 5
 
 | 步 | 核对命令 | 期望 |
 |---|---|---|
-| 1 | `git clone https://github.com/zkkk9555/local_model` | 仓库里能看到 REBUILD.md / VERSIONS.md / versions/v2.1-* |
+| 1 | `git -c http.proxy=http://127.0.0.1:7897 clone --depth 1 https://github.com/zkkk9555/local_model` | 能看到 REBUILD.md / VERSIONS.md / versions/v2.1-*（**GitHub 直连不通，必须带代理**；或直接下 GitHub 的 zip） |
 | 2 | `powershell -File versions\v2.1-qwen4-500k-2026-12\scripts\download-models.ps1` | 4 个文件全部「校验通过」 |
 | 3 | 装 Strata Terminal + `strata update` | `components/shapes/q4_lite/engine/` 出现 `0.1.76-windows-x86_64-cuda-cuda13` |
 | 4 | 比对 [engine-manifest/BUILD-0.1.76-cuda13.json](versions/v2.1-qwen4-500k-2026-12/engine-manifest/BUILD-0.1.76-cuda13.json) | version `0.1.76`、commit `f0ba0f79a39f`、cuda `13.0` |
@@ -269,3 +269,13 @@ Get-Content versions\v2.1-qwen4-500k-2026-12\reports\summary.csv -Tail 5
 7. `start-profile.ps1 -Profile 512k-iq4 -Restart` → 按上表核对
 
 **总计**：下载 32 GB + 生成 20 GB + 3 GB，主要成本是下载和一次 pack 生成；没有编译、没有 pip、没有 HuggingFace 账号。
+---
+
+## 10. 这套备份本身的用法（每次要做一次新备份时）
+
+把 [`PROMPT-备份至GitHub.md`](PROMPT-备份至GitHub.md) 里 `---` 之间的内容整段发给 Agent 即可。
+它规定了：哪些进仓库、哪些只留来源、必须固定哪些身份（引擎组件 sha256 / 模型 SHA256 / feed sequence）、
+编码纪律（PowerShell 默认编码会写坏中文）、打 tag、推送后如何自证（浅克隆恢复测试），以及完成判据。
+
+重装后的恢复提示词也在那个文件末尾；重装后想接着调模型，打开
+[`versions/v2.1-qwen4-500k-2026-12/NEXT.md`](versions/v2.1-qwen4-500k-2026-12/NEXT.md)。
